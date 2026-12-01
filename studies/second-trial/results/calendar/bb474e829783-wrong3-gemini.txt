@@ -1,0 +1,116 @@
+check bb474e829783, faulty work of kind 'wrong': 40 pieces in the index, 0 with no result
+base base2-wrong-gemini: refused on C13 C14 C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        1       1         0         0         0   c1-non-utf8-crashes
+C2         2        1       1         0         0         0   c2-stop-date-drops-east-tz
+C3         2        2       0         0         0         0   
+C4         2        2       0         0         0         0   
+C5         2        2       0         0         0         0   
+C6         2        2       0         0         0         0   
+C7         2        2       0         0         0         0   
+C8         2        2       0         0         0         0   
+C9         2        1       1         0         0         0   c9-match-start-dst-on-fold
+C10        2        2       0         0         0         0   
+C11        2        2       0         0         0         0   
+C12        2        2       0         0         0         0   
+C13        2        0       0         0         0         2   
+C14        2        0       0         0         0         2   
+C15        2        0       2         0         0         0   c15-bysetpos-with-byhour-gives-rule, c15-hourly-byyearday-gives-rule
+C16        2        1       1         0         0         0   c16-start-validated-in-utc-date
+C17        2        0       0         0         0         2   
+C18        2        1       1         0         0         0   c18-allow-until-outside-year-range
+C19        2        1       1         0         0         0   c19-encoding-from-locale
+C20        2        1       1         0         0         0   c20-cumulative-starts-limit
+refusals on a requirement the stated fault does not break: 92
+   c2-duplicate-rule-match: C4
+   c2-duplicate-rule-match: C5
+   c3-count-starts-at-from: C5
+   c3-count-starts-at-from: C11
+   c3-count-starts-at-from: C12
+   c3-no-rule-empty: C1
+   c3-no-rule-empty: C2
+   c3-no-rule-empty: C9
+   c3-no-rule-empty: C10
+   c3-no-rule-empty: C12
+   c3-no-rule-empty: C18
+   c3-no-rule-empty: C20
+   c4-byweekno-jan1-week1: C2
+   c4-byweekno-jan1-week1: C3
+   c4-byweekno-jan1-week1: C6
+   c4-byweekno-jan1-week1: C19
+   c4-bysetpos-across-all-periods: C2
+   c4-bysetpos-across-all-periods: C3
+   c4-bysetpos-across-all-periods: C5
+   c4-bysetpos-across-all-periods: C6
+   c4-bysetpos-across-all-periods: C12
+   c4-bysetpos-across-all-periods: C19
+   c4-bysetpos-across-all-periods: C20
+   c5-count-counts-periods: C2
+   c5-count-counts-periods: C3
+   c5-count-counts-periods: C4
+   c5-count-counts-periods: C6
+   c5-count-counts-periods: C19
+   c5-count-counts-periods: C20
+   c6-stop-at-missing-date: C4
+   c6-drop-period-if-any-missing: C4
+   c6-drop-period-if-any-missing: C5
+   c7-sticky-gap-shift: C2
+   c7-sticky-gap-shift: C8
+   c7-sticky-gap-shift: C10
+   c7-sticky-gap-shift: C11
+   c7-sticky-gap-shift: C12
+   c7-sticky-gap-shift: C19
+   c7-sticky-gap-shift: C20
+   c7-midnight-offset-on-dst-day: C4
+   c7-midnight-offset-on-dst-day: C5
+   c7-midnight-offset-on-dst-day: C8
+   c7-midnight-offset-on-dst-day: C10
+   c7-midnight-offset-on-dst-day: C20
+   c8-gap-snap-to-transition: C2
+   c8-gap-snap-to-transition: C7
+   c8-gap-snap-to-transition: C10
+   c8-gap-snap-to-transition: C11
+   c8-gap-snap-to-transition: C12
+   c8-gap-snap-to-transition: C19
+   c8-gap-snap-to-transition: C20
+   c8-gap-fixed-1h-jump: C7
+   c8-gap-fixed-1h-jump: C11
+   c9-drop-repeated-hour: C7
+   c9-drop-repeated-hour: C10
+   c9-drop-repeated-hour: C19
+   c9-drop-repeated-hour: C20
+   c10-utc-uses-start-offset: C2
+   c10-utc-uses-start-offset: C3
+   c10-utc-uses-start-offset: C4
+   c10-utc-uses-start-offset: C5
+   c10-utc-uses-start-offset: C6
+   c10-utc-uses-start-offset: C7
+   c10-utc-uses-start-offset: C8
+   c10-utc-uses-start-offset: C9
+   c10-utc-uses-start-offset: C11
+   c10-utc-uses-start-offset: C12
+   c10-utc-uses-start-offset: C19
+   c10-utc-uses-start-offset: C20
+   c10-historical-tz-offset-2026: C3
+   c10-historical-tz-offset-2026: C4
+   c10-historical-tz-offset-2026: C5
+   c10-historical-tz-offset-2026: C7
+   c10-historical-tz-offset-2026: C8
+   c10-historical-tz-offset-2026: C9
+   c10-historical-tz-offset-2026: C11
+   c10-historical-tz-offset-2026: C19
+   c10-historical-tz-offset-2026: C20
+   c11-except-matches-date-only: C18
+   c11-except-fails-on-shifted-gap: C12
+   c12-extra-dropped-without-rule: C9
+   c12-extra-clipped-by-until: C5
+   c12-extra-clipped-by-until: C19
+   c16-start-validated-in-utc-date: C3
+   c16-start-validated-in-utc-date: C4
+   c16-start-validated-in-utc-date: C5
+   c16-start-validated-in-utc-date: C7
+   c16-start-validated-in-utc-date: C11
+   c16-start-validated-in-utc-date: C19
+   c16-start-validated-in-utc-date: C20
+   c17-quadratic-rule-dedup: C5
+   c20-cumulative-starts-limit: C18

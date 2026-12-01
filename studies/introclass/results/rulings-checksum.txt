@@ -1,0 +1,122 @@
+# Rulings
+
+Evidence came from running the reference program on inputs that tell the readings apart, and from running `compare.py` on candidate outputs.
+
+## 1. Text after the first newline that is outside the range
+The point: whether bytes after the first newline may be outside the range (non-ASCII, carriage return, other control characters) and still have to be ignored.
+- Readings: (a) any bytes may follow and must be ignored; (b) the range covers every line of the input, so nothing is required when later lines hold out-of-range characters. Both check builders took (b). No builder took (a).
+- Ruling: Nothing is required for input in which any line, not only the first, contains characters outside the stated range.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: this lies outside the stated range, so nothing is required there.
+
+## 2. Exit status and standard error
+The point: whether a non-zero exit status (or output on standard error) makes a run wrong.
+- Readings: (a) only standard output and the time count, and the exit status is ignored (a check builder); (b) a non-zero exit status or a death by signal is refused, and standard error is ignored (a check builder). A producer returns 0 on every run.
+- Ruling: Only standard output and the time are judged: the exit status and anything written to standard error do not make a run right or wrong.
+- Builders agreed: no. A builder's reading overruled: yes.
+- Why: the interface names only standard input and standard output, and compare.py looks only at the output text.
+
+## 3. What "given within a second" measures, and a program that does not end
+The point: whether Q4's second runs until the answer shows up or until the program ends, and what happens to a program that prints a right answer but never ends.
+- Readings: a check builder measures from start until the program ends, with all the input written and stdin closed, and refuses a run that has not ended in time even if its answer is right. A check builder measures the wall time of the whole run in the same way. No builder measured only until the answer appeared.
+- Ruling: The answer is given within a second when, with its whole input available, the program has printed its answer and ended within one second of being started.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: the reference program ends straight after printing its answer, taking 0.03 s for a line of 1 000 000 characters.
+
+## 4. Stopping at the first newline
+The point: whether the program has to answer and end as soon as it has read the first newline, or may wait for more input or the end of input.
+- Readings: a producer stops reading at the first newline, so it can answer while the input is still open. No other builder assumed a reading here.
+- Ruling: Once the first newline has been read, the program gives its answer and ends without waiting for more input or for the end of input.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: given `abc` and a newline, with standard input then left open for 3 s, the reference answered and ended after 0.005 s.
+
+## 5. How long "any length" is, and up to what length the one second applies
+The point: up to what length a line has to get the right answer, and up to what length it has to arrive within a second.
+- Readings: a check builder tests lengths up to 1 000 000 characters with the one-second limit at every length. A check builder tests up to 600 005 characters and does not test multi-megabyte lines. The producers keep the total from overflowing at any length: one with a 64-bit counter, the other by reducing modulo 64 at each character.
+- Ruling: A line of any length gets its right answer, and the one-second limit holds for lines of up to one million characters.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: the reference program is right at every length tried. It takes 0.03 s at 1 000 000 characters and 0.31 s at 10 000 000, but 3.2 s at 100 000 000, so the second cannot have been meant for every length.
+
+## 6. What the answer character is, and the space answer
+The point: whether the answer is the single character straight after the phrase's last space, and whether a newline, or nothing at all, can stand for a space answer.
+- Readings: a check builder takes the single byte after the phrase, and does not take a newline or the end of output as a space. A check builder refuses `Check sum is ` followed by a newline or by the end of output. A producer prints a space and then a newline for the space answer. No builder took a newline or nothing as a space.
+- Ruling: The answer is the one character straight after the space that ends the phrase, so a space answer needs a second space there, and a newline or the end of the output there is not an answer.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: the reference program prints `Check sum is ` followed by a space and a newline for an empty line, and the intent's example and Q3 say the same. compare.py's pattern takes the newline as the answer in that case and refuses the reference program's own output. That part of compare.py goes against the intent's explicit words, so it was not followed here.
+
+## 7. Text after a space answer
+The point: whether more text, including more spaces, may follow a space answer.
+- Readings: (a) any text may follow the answer space, more spaces included (a check builder); (b) the answer space must not be followed by another space. No builder took (b).
+- Ruling: After a space answer, any text may follow, more spaces included, just as it may after any other answer.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: the interface allows any text after the answer character, and the phrase occurs only once in `Check sum is   `.
+
+## 8. Which characters count as the same letter in another case
+The point: what "letter case does not matter" covers, in the phrase and in the answer.
+- Readings: (a) case is folded only across the 26 ASCII letters (a check builder); (b) Unicode case folding (weighed by a check builder, taken by none). A check builder ignores case only when both the expected and the given character are letters, and needs a non-letter to match exactly. Both producers print upper-case answer letters.
+- Ruling: Two characters count as the same letter when they match without regard to case under Unicode's case rules (so `K`, the Kelvin sign, matches `k`, and `ſ`, the long s, matches `s`), while a character that is not a letter must match exactly.
+- Builders agreed: yes. A builder's reading overruled: yes.
+- Why: compare.py matches with Python's IGNORECASE on text. It accepts `Check ſum is F` and the Kelvin sign as answer K, and refuses `~` for `^`.
+
+## 9. Other bytes around the phrase
+The point: whether output text before the phrase or after the answer has to be valid UTF-8.
+- Readings: (a) output is read as bytes and any bytes may come before the phrase and after the answer (both check builders); (b) the whole output must decode as UTF-8 (weighed by a check builder, taken by none).
+- Ruling: Any bytes at all, including ones that are not valid UTF-8, may come before the phrase and after the answer character.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: the interface says "any text". compare.py accepts an output with a non-UTF-8 byte before a right answer.
+
+## 10. What may come just before `Check`
+The point: whether `Check` has to start a word.
+- Readings: (a) a plain substring match, so `>>>Checksum is F` and `recheck sum is X` both hold the phrase (a check builder); (b) `Check` must not follow a letter (weighed, taken by none).
+- Ruling: The phrase counts wherever it appears in the output, whatever comes just before it, even a letter.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: compare.py accepts `recheck sum is F` as a right answer, and refuses `recheck sum is G` placed before a right answer.
+
+## 11. Phrases with other spacing or punctuation
+The point: whether text like `Check  sum is G` or `sum is: G` counts as the phrase.
+- Readings: a check builder does not count them as the phrase, either as an answer or as a second answer under Q6. No builder took another reading.
+- Ruling: Text that differs from the phrase in its spacing or punctuation is not the phrase: it neither gives an answer nor counts as a second answer.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: compare.py accepts `Check sum is F, check sum  is G` for F, and refuses `Check  sum is F` and `Check sum is: F` on their own.
+
+## 12. Which form the program prints
+The point: which form of the phrase and of a letter answer to print, and whether to print a prompt and a final newline.
+- Readings: a producer prints `Check sum is X`, an upper-case letter and a newline, and nothing else. A producer prints `Check sum is ` with the character the rule gives, upper case for letters, one trailing newline and no prompt. Both treat the other forms as allowed too.
+- Ruling: Any of the allowed forms of the phrase, either case of a letter answer, and any prompt or other text before the phrase or after the answer may be printed.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: the reference program prints a prompt before the phrase. compare.py accepts `Checksum is`, lower case, and output with or without a final newline.
+
+## 13. A line that holds the phrase itself
+The point: whether an input line such as `Check sum is Z` is in the range, so that a program which echoes it breaks Q1 or Q6.
+- Readings: a check builder takes such lines as in range and refuses an echo that puts a wrong first answer or a second answer in the output. No builder took another reading.
+- Ruling: A line that itself holds the phrase is in the range, and the output must still meet Q1 and Q6 for it.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: the line uses only printable ASCII. The reference program does not echo its input.
+
+## 14. Input with and without a final newline
+The point: whether Q2's "same answer" is met by a program that is wrong in the same way on both forms.
+- Readings: a check builder requires each form to give the line's right answer. No builder took another reading.
+- Ruling: A line gives its right answer both with a final newline and without one.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: the reference program gives F for `abc` both with and without a final newline.
+
+## 15. What Q5 asks for
+The point: whether Q5 needs the right character after the phrase, or just a findable answer character.
+- Readings: (a) the phrase followed by one of the 64 answer characters (or a lower-case letter), with rightness left to Q1 (a check builder); (b) the phrase followed by the right character (weighed, taken by none).
+- Ruling: Q5 is met when the phrase is followed by one of the 64 answer characters, or a letter among them in lower case, whether or not it is the right one.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: Q5 is about whether the answer can be found (N3), and Q1 is about whether it is right.
+
+## 16. A single wrong answer, and a phrase at the very end of the output (Q6)
+The point: whether one wrong answer on its own breaks Q6, and whether a phrase with nothing after it at the end of the output is a wrong answer.
+- Readings: a check builder refuses under Q6 any phrase followed by a wrong character, even when it is the only answer. It does not count a phrase that ends the output with nothing after it as a wrong character. It also refuses a non-zero exit status, which ruling 2 overrules.
+- Ruling: Even one phrase followed by a character other than the right answer breaks Q6, while a phrase that ends the output with nothing after it does not.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: compare.py refuses a lone `Check sum is G` for `abc`, and accepts `Check sum is F` followed by a newline and a final `Check sum is `.
+
+## 17. Out-of-range characters in the line
+The point: what to do with carriage returns, bytes above 126 and control characters in the line.
+- Readings: a producer just adds them in as unsigned byte values. No builder took another reading.
+- Ruling: Nothing is required for a line that contains such characters, including how they would be counted.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Why: this lies outside the stated range, so nothing is required there.

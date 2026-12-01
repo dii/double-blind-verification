@@ -1,0 +1,66 @@
+check d715bed1a21e, faulty work of kind 'planted': 26 pieces in the index, 0 with no result
+req   stated  refused  missed  unsteady  no proof   missed or unsteady
+C1         2        2       0         0         0   
+C2         2        2       0         0         0   
+C3         2        2       0         0         0   
+C4         2        2       0         0         0   
+C5         2        2       0         0         0   
+C6         2        2       0         0         0   
+C7         2        2       0         0         0   
+C8         2        0       2         0         0   c8-unsealed-crc-accepted, c8-text-chars-unchecked
+C10        3        3       0         0         0   
+C11        2        2       0         0         0   
+C14        2        2       0         0         0   
+C15        3        3       0         0         0   
+refusals on a requirement the stated fault does not break: 51
+   c1-overlong-two-answers: C10
+   c1-junk-line-silent: C10
+   c2-num-starts-at-zero: C1
+   c2-num-starts-at-zero: C4
+   c2-num-starts-at-zero: C5
+   c2-num-starts-at-zero: C6
+   c2-set-text-leftover: C1
+   c2-set-text-leftover: C3
+   c2-set-text-leftover: C4
+   c2-set-text-leftover: C5
+   c2-set-text-leftover: C6
+   c3-list-full-slow: C4
+   c3-del-num-slow: C1
+   c3-del-num-slow: C2
+   c3-del-num-slow: C4
+   c3-del-num-slow: C5
+   c3-del-num-slow: C6
+   c3-del-num-slow: C7
+   c3-del-num-slow: C15
+   c4-drop-after-store: C1
+   c4-drop-after-store: C3
+   c4-burst-loses-byte: C1
+   c4-burst-loses-byte: C3
+   c4-burst-loses-byte: C10
+   c4-burst-loses-byte: C11
+   c5-hello-lost-when-empty: C6
+   c5-hello-lost-when-empty: C15
+   c5-seq-restarts: C6
+   c5-seq-restarts: C15
+   c7-short-file-hang: C8
+   c14-negative-leading-zero: C10
+   c14-wraps-32bit: C10
+   c15-rdy-on-blank-flash: C1
+   c15-rdy-on-blank-flash: C2
+   c15-rdy-on-blank-flash: C3
+   c15-rdy-on-blank-flash: C4
+   c15-rdy-on-blank-flash: C5
+   c15-rdy-on-blank-flash: C6
+   c15-rdy-on-blank-flash: C7
+   c15-rdy-on-blank-flash: C8
+   c15-rdy-on-blank-flash: C10
+   c15-rdy-on-blank-flash: C11
+   c15-rdy-on-blank-flash: C14
+   c15-rdy-text-differs: C2
+   c15-rdy-text-differs: C3
+   c15-rdy-text-differs: C4
+   c15-rdy-text-differs: C5
+   c11-after-overlong-len: C1
+   c11-after-overlong-len: C10
+   c11-nul-eats-next-start: C1
+   c11-nul-eats-next-start: C10

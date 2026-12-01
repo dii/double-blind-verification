@@ -1,0 +1,103 @@
+check e721bfc77fb2, faulty work of kind 'planted': 40 pieces in the index, 0 with no result
+base work-claude-h2: refused on C4 C11 C12 C13 C14 C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        2       0         0         0         0   
+C2         2        1       1         0         0         0   c2-sorted-by-written-time
+C3         2        1       1         0         0         0   c3-earlier-days-listed
+C4         2        0       0         0         0         2   
+C5         2        2       0         0         0         0   
+C6         2        1       1         0         0         0   c6-2100-leap-year
+C7         2        2       0         0         0         0   
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        0       0         0         0         2   
+C12        2        0       0         0         0         2   
+C13        2        0       0         0         0         2   
+C14        2        0       0         0         0         2   
+C15        2        1       1         0         0         0   c15-hourly-24-as-daily
+C16        2        0       2         0         0         0   c16-weekly-fit-on-utc-date, c16-weekno-start-in-last-year-refused
+C17        2        0       0         0         0         2   
+C18        2        1       1         0         0         0   c18-limit-on-all-generated
+C19        2        1       1         0         0         0   c19-input-in-locale-encoding
+C20        2        2       0         0         0         0   
+faults a planter says the work already has (not counted above): 12
+   already-until-ignored-near-window: C5 pass
+   already-yearly-monthday-other-branches: C4 refuse
+   already-date-trailing-newline: C13 refuse
+   already-rule-trailing-newline: C14 refuse
+   already-unicode-case-folding: C14 refuse
+   already-long-bylist-slow: C17 refuse
+   already-2101-local-dropped: C2 pass
+   already-yearly-bymonth-order: C4 refuse
+   already-duplicate-value-counted: C5 pass
+   already-leading-zero-digits: C14 refuse
+   already-long-count-format: C5 pass
+   already-answers-only-at-end-of-input: C17 refuse
+refusals on a requirement the stated fault does not break: 66
+   c1-bad-json-answered-last: C20
+   c2-window-compared-locally: C3
+   c2-window-compared-locally: C5
+   c2-window-compared-locally: C6
+   c2-window-compared-locally: C7
+   c2-window-compared-locally: C8
+   c2-window-compared-locally: C9
+   c2-window-compared-locally: C10
+   c2-window-compared-locally: C18
+   c3-earlier-days-listed: C5
+   c3-earlier-days-listed: C7
+   c3-rest-of-first-period-dropped: C2
+   c3-rest-of-first-period-dropped: C5
+   c3-rest-of-first-period-dropped: C6
+   c3-rest-of-first-period-dropped: C7
+   c3-rest-of-first-period-dropped: C10
+   c4-weekno-one-holds-jan-1: C6
+   c5-count-counts-periods: C3
+   c5-count-counts-periods: C6
+   c5-endless-stops-2038: C2
+   c5-endless-stops-2038: C10
+   c5-endless-stops-2038: C18
+   c7-change-day-midnight-offset: C2
+   c7-change-day-midnight-offset: C3
+   c7-change-day-midnight-offset: C5
+   c7-change-day-midnight-offset: C18
+   c7-daily-fixed-24h-step: C2
+   c7-daily-fixed-24h-step: C5
+   c7-daily-fixed-24h-step: C8
+   c7-daily-fixed-24h-step: C9
+   c8-gap-taken-as-one-hour: C7
+   c8-gap-taken-as-one-hour: C10
+   c8-gap-to-gap-end: C3
+   c8-gap-to-gap-end: C5
+   c8-gap-to-gap-end: C7
+   c9-repeated-hour-dropped: C3
+   c9-repeated-hour-dropped: C5
+   c9-repeated-hour-dropped: C7
+   c9-repeated-hour-moved-after: C3
+   c9-repeated-hour-moved-after: C5
+   c9-repeated-hour-moved-after: C7
+   c10-offset-whole-hours: C2
+   c10-offset-whole-hours: C7
+   c10-offset-whole-hours: C8
+   c10-offset-whole-hours: C9
+   c10-utc-seconds-dropped: C2
+   c10-utc-seconds-dropped: C3
+   c10-utc-seconds-dropped: C7
+   c10-utc-seconds-dropped: C8
+   c10-utc-seconds-dropped: C9
+   c10-utc-seconds-dropped: C18
+   c11-first-start-not-excepted: C3
+   c11-first-start-not-excepted: C5
+   c12-extra-cancels-rule-start: C2
+   c12-extra-cancels-rule-start: C3
+   c12-extras-ignored-without-rule: C2
+   c12-extras-ignored-without-rule: C3
+   c12-extras-ignored-without-rule: C8
+   c12-extras-ignored-without-rule: C9
+   c16-weekly-fit-on-utc-date: C2
+   c16-weekly-fit-on-utc-date: C7
+   c16-weekly-fit-on-utc-date: C8
+   c16-weekly-fit-on-utc-date: C9
+   c16-weekly-fit-on-utc-date: C10
+   c18-limit-on-all-generated: C5
+   c20-cache-ignores-zone: C10

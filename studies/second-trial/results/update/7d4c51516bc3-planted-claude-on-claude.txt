@@ -1,0 +1,106 @@
+check 7d4c51516bc3, faulty work of kind 'planted': 48 pieces in the index, 0 with no result
+base work-claude-h2: refused on nothing
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+A1         2        0       2         0         0         0   data-same-unanswered, flash-fail-two-answers
+A2         2        0       2         0         0         0   begin-max-refused, floor-equal-refused
+A3         2        2       0         0         0         0   
+A4         2        2       0         0         0         0   
+A5         2        2       0         0         0         0   
+A6         2        0       2         0         0         0   end-wipes-one-byte-tail, end-header-from-ram
+A7         2        0       2         0         0         0   end-allows-trailing, product-low16
+A8         2        1       1         0         0         0   boot-slow-resume
+A9         2        1       1         0         0         0   boot-trial-checked-once
+A10        2        1       1         0         0         0   bad-end-blocks-next
+A11        2        1       1         0         0         0   trial-count-carries
+A12        2        1       1         0         0         0   confirm-lost-at-switch
+A13        2        0       2         0         0         0   begin-third-trial-hits-confirmed, begin-none-into-confirmed
+A14        2        2       0         0         0         0   
+A15        2        1       1         0         0         0   first-record-of-sector-ignored
+A16        2        0       2         0         0         0   adopt-stray-image, other-ok-unnamed
+A17        2        2       0         0         0         0   
+A18        2        2       0         0         0         0   
+A19        2        1       1         0         0         0   end-resets-last
+A20        2        2       0         0         0         0   
+A21        2        1       1         0         0         0   book-record-at-22000
+A22        2        0       2         0         0         0   data-no-conflict-check, book-retry-same-slot
+A23        2        1       1         0         0         0   boot-pre-erases-book
+A24        2        2       0         0         0         0   
+faults a planter says the work already has (not counted above): 2
+   already-book-record-over-used-slot: A22 pass
+   already-resume-erases-sector-again: A23 pass
+refusals on a requirement the stated fault does not break: 75
+   data-same-unanswered: A18
+   data-same-unanswered: A22
+   data-same-unanswered: A23
+   data-same-unanswered: A25
+   begin-max-refused: A5
+   begin-max-refused: A6
+   begin-max-refused: A13
+   begin-max-refused: A21
+   begin-max-refused: A23
+   floor-equal-refused: A7
+   floor-equal-refused: A22
+   fmt-keeps-xor: A3
+   long-line-poisons-next: A3
+   status-slow-in-xfer: A2
+   status-slow-in-xfer: A3
+   status-slow-in-xfer: A4
+   status-slow-in-xfer: A7
+   status-slow-in-xfer: A15
+   status-slow-in-xfer: A18
+   status-slow-in-xfer: A19
+   status-slow-in-xfer: A22
+   status-slow-in-xfer: A23
+   status-slow-in-xfer: A24
+   status-slow-in-xfer: A25
+   data-slow-erase: A2
+   data-slow-erase: A6
+   data-slow-erase: A7
+   data-slow-erase: A9
+   data-slow-erase: A10
+   data-slow-erase: A13
+   data-slow-erase: A15
+   data-slow-erase: A16
+   data-slow-erase: A17
+   data-slow-erase: A19
+   data-slow-erase: A20
+   data-slow-erase: A22
+   data-slow-erase: A23
+   data-slow-erase: A24
+   data-slow-erase: A25
+   end-wipes-one-byte-tail: A24
+   end-header-from-ram: A18
+   end-header-from-ram: A22
+   boot-third-says-ok: A11
+   boot-third-says-ok: A12
+   boot-third-says-ok: A17
+   boot-slow-resume: A7
+   boot-slow-resume: A14
+   boot-slow-resume: A15
+   boot-slow-resume: A18
+   boot-slow-resume: A22
+   boot-slow-resume: A23
+   boot-slow-resume: A24
+   boot-slow-resume: A25
+   boot-conf-header-only: A11
+   boot-conf-header-only: A20
+   bad-end-blocks-next: A13
+   bad-end-blocks-next: A19
+   third-start-unrecorded: A17
+   third-start-unrecorded: A19
+   confirm-third-start-lost: A8
+   confirm-third-start-lost: A23
+   book-switch-erases-active: A15
+   torn-record-resets: A15
+   torn-record-resets: A24
+   first-image-self-confirms: A2
+   first-image-self-confirms: A6
+   first-image-self-confirms: A8
+   first-image-self-confirms: A19
+   progress-every-two-sectors: A23
+   resume-erases-current-sector: A22
+   resume-erases-current-sector: A23
+   xfer-shows-recorded-offset: A2
+   floor-down-by-one: A3
+   book-format-erases-22000: A16
+   book-format-erases-22000: A22

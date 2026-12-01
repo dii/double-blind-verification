@@ -1,0 +1,180 @@
+check b85f927c6fca, faulty work of kind 'planted': 48 pieces in the index, 0 with no result
+base work-gemini-h1: refused on nothing
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+A1         2        2       0         0         0         0   
+A2         2        2       0         0         0         0   
+A3         2        1       1         0         0         0   data-one-byte-past-total
+A4         2        2       0         0         0         0   
+A5         2        2       0         0         0         0   
+A6         2        2       0         0         0         0   
+A7         2        1       1         0         0         0   end-before-last-data
+A8         2        0       2         0         0         0   trial-count-one-behind, boot-version-16-bit
+A9         2        1       1         0         0         0   trial-not-rechecked
+A10        2        2       0         0         0         0   
+A11        2        2       0         0         0         0   
+A12        2        1       1         0         0         0   boot-prefers-higher-version
+A13        2        2       0         0         0         0   
+A14        2        0       2         0         0         0   book-wrap-erases-live-sector, unended-transfer-runs
+A15        2        1       1         0         0         0   last-record-place-ignored
+A16        2        1       1         0         0         0   unrecorded-other-reported
+A17        2        2       0         0         0         0   
+A18        2        2       0         0         0         0   
+A19        2        2       0         0         0         0   
+A20        2        2       0         0         0         0   
+A21        2        0       2         0         0         0   book-wrap-to-third-sector, record-past-sector-end
+A22        2        1       1         0         0         0   blank-check-first-byte
+A23        2        1       1         0         0         0   start-erases-spare-book
+A24        2        0       2         0         0         0   slot-program-failure-ignored, book-wrap-erase-failure-ignored
+faults a planter says the work already has (not counted above): 2
+   already-begin-refused-confirmed-unusable: A17 pass
+   already-rollback-below-floor-runs-nothing: A11 pass
+refusals on a requirement the stated fault does not break: 149
+   double-ok-at-sector-end: A2
+   double-ok-at-sector-end: A3
+   double-ok-at-sector-end: A4
+   double-ok-at-sector-end: A6
+   double-ok-at-sector-end: A7
+   double-ok-at-sector-end: A8
+   double-ok-at-sector-end: A9
+   double-ok-at-sector-end: A10
+   double-ok-at-sector-end: A11
+   double-ok-at-sector-end: A12
+   double-ok-at-sector-end: A13
+   double-ok-at-sector-end: A14
+   double-ok-at-sector-end: A15
+   double-ok-at-sector-end: A18
+   double-ok-at-sector-end: A19
+   double-ok-at-sector-end: A20
+   double-ok-at-sector-end: A23
+   double-ok-at-sector-end: A24
+   cr-only-line-unanswered: A2
+   cr-only-line-unanswered: A3
+   cr-only-line-unanswered: A4
+   empty-other-with-letter: A1
+   empty-other-with-letter: A3
+   empty-other-with-letter: A4
+   empty-other-with-letter: A6
+   empty-other-with-letter: A8
+   empty-other-with-letter: A10
+   empty-other-with-letter: A12
+   empty-other-with-letter: A15
+   empty-other-with-letter: A18
+   empty-other-with-letter: A19
+   empty-other-with-letter: A20
+   empty-other-with-letter: A23
+   floor-at-running-version-refused: A1
+   floor-at-running-version-refused: A3
+   floor-at-running-version-refused: A4
+   floor-at-running-version-refused: A6
+   floor-at-running-version-refused: A7
+   floor-at-running-version-refused: A8
+   floor-at-running-version-refused: A9
+   floor-at-running-version-refused: A10
+   floor-at-running-version-refused: A11
+   floor-at-running-version-refused: A12
+   floor-at-running-version-refused: A13
+   floor-at-running-version-refused: A14
+   floor-at-running-version-refused: A15
+   floor-at-running-version-refused: A18
+   floor-at-running-version-refused: A19
+   floor-at-running-version-refused: A20
+   floor-at-running-version-refused: A23
+   floor-at-running-version-refused: A24
+   long-line-eats-next: A3
+   line-split-at-1024: A1
+   end-mark-clears-last-byte: A1
+   end-mark-clears-last-byte: A2
+   end-mark-clears-last-byte: A3
+   end-mark-clears-last-byte: A4
+   end-mark-clears-last-byte: A7
+   end-mark-clears-last-byte: A8
+   end-mark-clears-last-byte: A9
+   end-mark-clears-last-byte: A10
+   end-mark-clears-last-byte: A11
+   end-mark-clears-last-byte: A12
+   end-mark-clears-last-byte: A13
+   end-mark-clears-last-byte: A14
+   end-mark-clears-last-byte: A15
+   end-mark-clears-last-byte: A16
+   end-mark-clears-last-byte: A17
+   end-mark-clears-last-byte: A18
+   end-mark-clears-last-byte: A19
+   end-mark-clears-last-byte: A20
+   end-mark-clears-last-byte: A23
+   end-mark-clears-last-byte: A24
+   end-erases-from-last-sector: A1
+   end-erases-from-last-sector: A2
+   end-erases-from-last-sector: A3
+   end-erases-from-last-sector: A4
+   end-erases-from-last-sector: A7
+   end-erases-from-last-sector: A8
+   end-erases-from-last-sector: A9
+   end-erases-from-last-sector: A10
+   end-erases-from-last-sector: A11
+   end-erases-from-last-sector: A12
+   end-erases-from-last-sector: A13
+   end-erases-from-last-sector: A14
+   end-erases-from-last-sector: A15
+   end-erases-from-last-sector: A16
+   end-erases-from-last-sector: A17
+   end-erases-from-last-sector: A18
+   end-erases-from-last-sector: A19
+   end-erases-from-last-sector: A20
+   end-erases-from-last-sector: A23
+   end-erases-from-last-sector: A24
+   magic-fourth-byte-unchecked: A2
+   magic-fourth-byte-unchecked: A8
+   magic-fourth-byte-unchecked: A9
+   magic-fourth-byte-unchecked: A19
+   magic-fourth-byte-unchecked: A20
+   trial-count-one-behind: A11
+   trial-count-one-behind: A14
+   trial-count-one-behind: A15
+   trial-count-one-behind: A24
+   confirmed-body-not-checked: A8
+   new-at-floor-not-trialled: A20
+   same-version-not-trialled: A20
+   two-trial-starts: A15
+   trial-count-after-line: A15
+   confirm-keeps-old-confirmed: A1
+   confirm-keeps-old-confirmed: A2
+   confirm-keeps-old-confirmed: A3
+   confirm-keeps-old-confirmed: A4
+   confirm-keeps-old-confirmed: A6
+   confirm-keeps-old-confirmed: A7
+   confirm-keeps-old-confirmed: A8
+   confirm-keeps-old-confirmed: A9
+   confirm-keeps-old-confirmed: A10
+   confirm-keeps-old-confirmed: A11
+   confirm-keeps-old-confirmed: A13
+   confirm-keeps-old-confirmed: A14
+   confirm-keeps-old-confirmed: A15
+   confirm-keeps-old-confirmed: A18
+   confirm-keeps-old-confirmed: A19
+   confirm-keeps-old-confirmed: A20
+   confirm-keeps-old-confirmed: A23
+   confirm-keeps-old-confirmed: A24
+   early-abort-not-stored: A2
+   early-abort-not-stored: A18
+   early-abort-not-stored: A19
+   early-abort-not-stored: A20
+   given-up-first-image-runs: A11
+   given-up-first-image-runs: A19
+   first-image-confirmed-at-end: A2
+   first-image-confirmed-at-end: A10
+   first-image-confirmed-at-end: A11
+   first-image-confirmed-at-end: A12
+   first-image-confirmed-at-end: A16
+   first-image-confirmed-at-end: A19
+   short-transfer-dropped-at-start: A15
+   short-transfer-dropped-at-start: A19
+   xfer-shows-sector-offset: A2
+   floor-leaves-other-ok: A2
+   floor-leaves-other-ok: A20
+   new-image-floor-unchecked-at-start: A8
+   new-image-floor-unchecked-at-start: A9
+   floor-may-drop-by-one: A1
+   floor-may-drop-by-one: A2
+   floor-may-drop-by-one: A3
+   floor-may-drop-by-one: A19
+   record-past-sector-end: A22

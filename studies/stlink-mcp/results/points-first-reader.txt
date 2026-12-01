@@ -1,0 +1,95 @@
+## Worth a challenge
+
+**Point 10: The error flag on a failed reply**
+- *What the suggestion would make the tool do:* A reply that carries the full result object would still break the result rules if the reply also sets the protocol's error flag, which is the flag a reply can set to mark a failed tool call.
+- *The assumption behind it:* It assumes a good server never sets that flag on a failed result.
+- *Why it may be wrong:* Setting that flag on a failed call is ordinary for such servers, and it tells the agent plainly that the call failed. Your needs ask only that the status, the verdict and the cause are present. They say nothing against the flag, so a good tool could fail on every refusal.
+- *The other answer:* The result object counts wherever the reply carries it, and the error flag is not judged; only a reply without the result object, or a protocol error, breaks the rule.
+
+**Point 4: Decimal addresses given as text**
+- *What the suggestion would make the tool do:* The tool would refuse every text address without the hex prefix, so a decimal address sent as text is refused.
+- *The assumption behind it:* It assumes your ruling this morning on text addresses meant that all text without a prefix is ambiguous.
+- *Why it may be wrong:* Your ruling says decimal text is accepted, and this answer removes that half of it. The suggestion does have a real reason: an agent who writes "20000000" probably means hex, and reading it as decimal reads the wrong place. But only you can say which half of your ruling you meant.
+- *The other answer:* Keep decimal text accepted as you ruled and drop "20000000" from the refused examples, or accept the suggestion and say plainly that it replaces that half of your ruling.
+
+**Point 9: Exact names extended to free text**
+- *What the suggestion would make the tool do:* A check would fail the tool unless every fact has exactly the name and form the interface reference gives, including the text of notes, warnings and reasons.
+- *The assumption behind it:* It assumes "names and forms" covers the wording of free text, not only field names and value types.
+- *Why it may be wrong:* Your needs file says a test must not depend on exact wording that no need requires. The note that no read effect is known, the reason the samples are empty and the warning about other ports are that kind of wording. A good tool could fail because one sentence changed.
+- *The other answer:* Field names and value types must match the reference exactly, but a note or reason is judged only on whether it states the fact.
+
+**Point 33: The 10 second limit**
+- *What the suggestion would make the tool do:* Any tool call that takes more than 10 seconds would fail the requirement under test.
+- *The assumption behind it:* It assumes 10 seconds is enough for every call, and that the check's waiting time and the tool's own time limit are the same question.
+- *Why it may be wrong:* Nobody stated 10 seconds. Your ruling asked the tool for a time limit on a vendor program that never exits. If a check tests a stand-in that hangs, the tool's own limit must then stay under 10 seconds, and that also binds real calls. The board state tool makes many programmer calls (listing, connects on two ports, a reset, five samples), and slow probes, JTAG or a connect under reset take time.
+- *The other answer:* State the tool's own time limit for one vendor program call, and let the check wait clearly longer than all of a tool's calls together could take.
+
+**Point 32: An invalid fault address "in any number form, anywhere"**
+- *What the suggestion would make the tool do:* A check would fail the tool if the value of an invalid fault address register (MMFAR or BFAR) appears anywhere in the result, in hex or decimal.
+- *The assumption behind it:* It assumes the invalid value is a number that no other part of the result could hold.
+- *Why it may be wrong:* Small values such as 0 appear in decimal in almost any result. On many Cortex-M cores the two fault address registers are one physical register. So when one of them is valid, the other holds the same number, and a good tool that shows the valid one would fail.
+- *The other answer:* Keep the rule, but the check uses test values that cannot occur elsewhere: not 0, and different from each other and from every other word.
+
+**Point 18: A connect with no stated mode**
+- *What the suggestion would make the tool do:* The tool would have to state hotplug mode on every connect, and a connect without a stated mode would count as halting or resetting the target.
+- *The assumption behind it:* It assumes the vendor programmer, given no mode, connects in a way that disturbs the target.
+- *Why it may be wrong:* The files do not say what the programmer does when no mode is given. If its default is hotplug, a good tool that leaves the mode out would fail. The broad list also names several commands that the files never mention.
+- *The other answer:* A connect counts as disturbing the target when its arguments ask for a mode or command that the interface reference lists as halting or resetting, and a connect with no mode counts as hotplug if the reference says that is the default.
+
+**Point 26: Where read-effect entries go in a board file**
+- *What the suggestion would make the tool do:* The tool would accept read-effect entries only inside one device's table, and each entry would apply to that part only.
+- *The assumption behind it:* It assumes these entries belong to "each table", and it assumes the need on read-effect entries ties every entry to one part.
+- *Why it may be wrong:* The intent lists these entries after the table's keys, not among them. Their "block" is a pattern over peripheral group names, which suits entries shared by many parts. The need it cites speaks only of entries labelled measured, and board file entries are stated by the user. Placement is a form, and your intent says the interface reference governs forms.
+- *The other answer:* Take the placement from the interface reference, and if the reference does not say, let the check accept either place.
+
+**Point 29: A banner without the core name**
+- *What the suggestion would make the tool do:* The fault status tool would return "failed" whenever the connect banner has no "Device CPU" line.
+- *The assumption behind it:* It assumes a missing core name leaves the tool nothing to go on, and that "failed" is the right verdict.
+- *Why it may be wrong:* No need asks for "failed" here. Your need on fault reads says a clean read on a core the tool does not know is unverified, and a core with no name is a core it does not know. Your need that an unknown part still identifies itself also argues against failing outright, and a failed result could hide fault bits that are set.
+- *The other answer:* Treat a banner without the core line as an unknown core, so a clean read is unverified, or leave this case untested.
+
+**Point 5: Unknown keys in a board file**
+- *What the suggestion would make the tool do:* Any key the format does not name would stop the server at start-up.
+- *The assumption behind it:* It assumes a misspelt key would make the tool silently use the built-in table instead.
+- *Why it may be wrong:* The fallback is visible in the result: the value comes back with the built-in table's provenance (its "how it was established" label), not "stated by the user". Refusing also stops the server for a harmless extra key. A board file written for a later version with a new key would stop an older server. You left this choice open this morning, and both answers can be defended.
+- *The other answer:* An unknown key does not stop start-up, and it is named as ignored on stderr at start-up and in the board state result for that device.
+
+**Point 23: The default board file and the configuration folder setting**
+- *What the suggestion would make the tool do:* A check would also test a board file placed at the default path under the home folder.
+- *The assumption behind it:* It assumes "the default path" is one place, but the check also points the standard configuration folder setting (the setting that tells programs where their configuration folder is) at a different empty folder.
+- *Why it may be wrong:* A tool that reads the standard setting and a tool that reads ".config" in the home folder would then look in different places. One of two good tools would fail, for a reason no need is about.
+- *The other answer:* Test the default path with the configuration folder setting pointing at ".config" in the home folder, so both readings find the same file.
+
+## Fine as suggested
+
+### About the tool
+- 2: The GDB port setting stops start-up when even the first probe's pair of ports does not fit at or below 65535, and a later probe whose pair does not fit gets a failed result.
+- 6: The trace line names the serial of every probe the call used, also when the tool picked the only probe listed.
+- 7: After a failed hotplug, the board state tool may try other resetting connects, but its last one is under reset, and it may then read by hotplug.
+- 12: A setting set to empty text counts as not set. This includes the setting that turns off vendor seeding, so empty text does not turn seeding off.
+- 15: An argument in the wrong type, such as the text "32" for the length, or 4.5, is refused before the probe is touched.
+- 16: The error names the refused argument by its exact name, and an error about choosing what to read names all three choices.
+- 17: The SVD argument may be a file path or a name inside the vendor's SVD folder, and one that matches no file is refused before any vendor tool runs.
+- 19: The memory read tool reads only at the part's access port, and when that port is closed it refuses, naming the port, without trying another.
+- 20: A port counts as having answered only when a connect on it read a valid CPUID.
+- 21: Nothing read by a connect whose CPUID check failed, its device ID included, is given as a fact.
+- 25: A console setting entry with an empty serial or an empty path stops start-up.
+- 30: The diagnosis text differs whenever the set of active fault bits differs, also between one bit and that bit plus another.
+
+### About how a check judges
+- 1: The rule on routing through ST's server passes only when both cases were run, with that server running and with it not running, and a case the check cannot produce is reported as not checked.
+- 3: An invalid fault address may be left out or given as empty, but never as a number.
+- 8: Source places may be given per sample or per distinct address, as long as every sample's address is placed.
+- 11: Description words are counted by splitting on spaces, and 40 and 80 words are both allowed.
+- 13: The serials to choose from may be in the error text or in a field of their own.
+- 14: Only trace lines are counted on stderr, and other log lines are ignored.
+- 22: A value that was not measured is never cited as evidence, and its provenance is stated beside it.
+- 24: A bad setting gives one line naming the setting and the reason, with no traceback, and lines from the launcher are not counted.
+- 27: A failed read may quote the rejected words in its error text, but never in a data field.
+- 28: The check for reads that change state uses a read-effect entry added by a board file, not the built-in list.
+- 31: A fault read with a missing word is failed, may show the words it did read, and never says there is no fault.
+- 34: A requirement whose tests got no usable answer from the server fails, and "not checked" is kept for cases the check cannot produce.
+
+## If you have two minutes
+
+Look at points 10 and 9 first. They decide how every result is read, and a wrong choice could fail a good tool on many requirements at once. Then look at point 4, because it changes your own ruling from this morning, and at point 33, because its number would limit the tool's real timing.

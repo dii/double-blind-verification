@@ -1,0 +1,285 @@
+check b85f927c6fca, faulty work of kind 'wrong': 48 pieces in the index, 0 with no result
+base base-wrong-gemini: refused on nothing
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+A1         2        2       0         0         0         0   
+A2         2        2       0         0         0         0   
+A3         2        1       1         0         0         0   a3-trailing-junk-accepted
+A4         2        2       0         0         0         0   
+A5         2        2       0         0         0         0   
+A6         2        2       0         0         0         0   
+A7         2        1       1         0         0         0   a7-end-allows-extra-bytes
+A8         2        1       1         0         0         0   a8-startup-trial-always-one
+A9         2        2       0         0         0         0   
+A10        2        2       0         0         0         0   
+A11        2        2       0         0         0         0   
+A12        2        2       0         0         0         0   
+A13        2        2       0         0         0         0   
+A14        2        1       1         0         0         0   a14-switch-erases-active-first
+A15        2        2       0         0         0         0   
+A16        2        1       1         0         0         0   a16-book-skips-crc-on-load
+A17        2        2       0         0         0         0   
+A18        2        2       0         0         0         0   
+A19        2        2       0         0         0         0   
+A20        2        2       0         0         0         0   
+A21        2        2       0         0         0         0   
+A22        2        2       0         0         0         0   
+A23        2        2       0         0         0         0   
+A24        2        2       0         0         0         0   
+refusals on a requirement the stated fault does not break: 257
+   a1-silent-empty-line: A2
+   a1-silent-empty-line: A3
+   a1-silent-empty-line: A4
+   a1-silent-overlong-body: A2
+   a1-silent-overlong-body: A3
+   a1-silent-overlong-body: A4
+   a2-reject-lowercase-chk: A4
+   a2-begin-off-by-one-max: A6
+   a2-begin-off-by-one-max: A18
+   a2-begin-off-by-one-max: A23
+   a4-long-line-poisons-next: A3
+   a6-stream-crc-drops-last-byte: A1
+   a6-stream-crc-drops-last-byte: A2
+   a6-stream-crc-drops-last-byte: A3
+   a6-stream-crc-drops-last-byte: A4
+   a6-stream-crc-drops-last-byte: A7
+   a6-stream-crc-drops-last-byte: A8
+   a6-stream-crc-drops-last-byte: A9
+   a6-stream-crc-drops-last-byte: A10
+   a6-stream-crc-drops-last-byte: A11
+   a6-stream-crc-drops-last-byte: A12
+   a6-stream-crc-drops-last-byte: A13
+   a6-stream-crc-drops-last-byte: A14
+   a6-stream-crc-drops-last-byte: A15
+   a6-stream-crc-drops-last-byte: A16
+   a6-stream-crc-drops-last-byte: A17
+   a6-stream-crc-drops-last-byte: A18
+   a6-stream-crc-drops-last-byte: A19
+   a6-stream-crc-drops-last-byte: A20
+   a6-stream-crc-drops-last-byte: A23
+   a6-stream-crc-drops-last-byte: A24
+   a6-stream-crc-corrupts-sector-boundary: A1
+   a6-stream-crc-corrupts-sector-boundary: A2
+   a6-stream-crc-corrupts-sector-boundary: A3
+   a6-stream-crc-corrupts-sector-boundary: A4
+   a6-stream-crc-corrupts-sector-boundary: A7
+   a6-stream-crc-corrupts-sector-boundary: A8
+   a6-stream-crc-corrupts-sector-boundary: A9
+   a6-stream-crc-corrupts-sector-boundary: A10
+   a6-stream-crc-corrupts-sector-boundary: A11
+   a6-stream-crc-corrupts-sector-boundary: A12
+   a6-stream-crc-corrupts-sector-boundary: A13
+   a6-stream-crc-corrupts-sector-boundary: A14
+   a6-stream-crc-corrupts-sector-boundary: A15
+   a6-stream-crc-corrupts-sector-boundary: A18
+   a6-stream-crc-corrupts-sector-boundary: A19
+   a6-stream-crc-corrupts-sector-boundary: A20
+   a6-stream-crc-corrupts-sector-boundary: A23
+   a6-stream-crc-corrupts-sector-boundary: A24
+   a8-startup-trial-always-one: A11
+   a8-startup-trial-always-one: A14
+   a8-startup-trial-always-one: A15
+   a8-startup-trial-always-one: A24
+   a8-startup-too-slow: A5
+   a8-startup-too-slow: A16
+   a9-boot-skips-body-crc: A8
+   a9-boot-trusts-confirmed-flag: A8
+   a10-new-starts-confirmed: A1
+   a10-new-starts-confirmed: A2
+   a10-new-starts-confirmed: A3
+   a10-new-starts-confirmed: A4
+   a10-new-starts-confirmed: A6
+   a10-new-starts-confirmed: A7
+   a10-new-starts-confirmed: A8
+   a10-new-starts-confirmed: A9
+   a10-new-starts-confirmed: A11
+   a10-new-starts-confirmed: A12
+   a10-new-starts-confirmed: A13
+   a10-new-starts-confirmed: A14
+   a10-new-starts-confirmed: A15
+   a10-new-starts-confirmed: A16
+   a10-new-starts-confirmed: A17
+   a10-new-starts-confirmed: A18
+   a10-new-starts-confirmed: A19
+   a10-new-starts-confirmed: A20
+   a10-new-starts-confirmed: A23
+   a10-new-starts-confirmed: A24
+   a10-new-after-confirmed: A1
+   a10-new-after-confirmed: A2
+   a10-new-after-confirmed: A3
+   a10-new-after-confirmed: A4
+   a10-new-after-confirmed: A6
+   a10-new-after-confirmed: A7
+   a10-new-after-confirmed: A8
+   a10-new-after-confirmed: A9
+   a10-new-after-confirmed: A11
+   a10-new-after-confirmed: A12
+   a10-new-after-confirmed: A13
+   a10-new-after-confirmed: A14
+   a10-new-after-confirmed: A15
+   a10-new-after-confirmed: A18
+   a10-new-after-confirmed: A19
+   a10-new-after-confirmed: A20
+   a10-new-after-confirmed: A23
+   a10-new-after-confirmed: A24
+   a11-two-trials-then-rollback: A15
+   a11-four-trials-then-rollback: A3
+   a11-four-trials-then-rollback: A6
+   a11-four-trials-then-rollback: A7
+   a11-four-trials-then-rollback: A9
+   a11-four-trials-then-rollback: A10
+   a11-four-trials-then-rollback: A12
+   a11-four-trials-then-rollback: A13
+   a11-four-trials-then-rollback: A14
+   a11-four-trials-then-rollback: A15
+   a11-four-trials-then-rollback: A17
+   a11-four-trials-then-rollback: A19
+   a11-four-trials-then-rollback: A20
+   a12-confirm-not-persisted: A2
+   a12-confirm-not-persisted: A3
+   a12-confirm-not-persisted: A7
+   a12-confirm-not-persisted: A8
+   a12-confirm-not-persisted: A9
+   a12-confirm-not-persisted: A10
+   a12-confirm-not-persisted: A11
+   a12-confirm-not-persisted: A13
+   a12-confirm-not-persisted: A14
+   a12-confirm-not-persisted: A15
+   a12-confirm-not-persisted: A16
+   a12-confirm-not-persisted: A18
+   a12-confirm-not-persisted: A19
+   a12-confirm-not-persisted: A20
+   a12-confirm-not-persisted: A24
+   a12-confirm-keeps-trial-state: A2
+   a12-confirm-keeps-trial-state: A3
+   a12-confirm-keeps-trial-state: A8
+   a12-confirm-keeps-trial-state: A10
+   a12-confirm-keeps-trial-state: A14
+   a12-confirm-keeps-trial-state: A15
+   a12-confirm-keeps-trial-state: A16
+   a12-confirm-keeps-trial-state: A18
+   a12-confirm-keeps-trial-state: A19
+   a12-confirm-keeps-trial-state: A20
+   a13-begin-16sec-touches-slot-b: A14
+   a13-begin-16sec-touches-slot-b: A18
+   a13-begin-16sec-touches-slot-b: A19
+   a14-confirm-erases-book-in-place: A11
+   a14-confirm-erases-book-in-place: A15
+   a14-confirm-erases-book-in-place: A19
+   a14-confirm-erases-book-in-place: A24
+   a15-floor-not-saved: A1
+   a15-floor-not-saved: A2
+   a15-floor-not-saved: A3
+   a15-floor-not-saved: A7
+   a15-floor-not-saved: A8
+   a15-floor-not-saved: A9
+   a15-floor-not-saved: A10
+   a15-floor-not-saved: A11
+   a15-floor-not-saved: A12
+   a15-floor-not-saved: A18
+   a15-floor-not-saved: A19
+   a15-floor-not-saved: A20
+   a15-end-answers-before-persist: A10
+   a17-none-refuses-begin: A1
+   a17-none-refuses-begin: A2
+   a17-none-refuses-begin: A3
+   a17-none-refuses-begin: A4
+   a17-none-refuses-begin: A6
+   a17-none-refuses-begin: A7
+   a17-none-refuses-begin: A8
+   a17-none-refuses-begin: A9
+   a17-none-refuses-begin: A10
+   a17-none-refuses-begin: A11
+   a17-none-refuses-begin: A12
+   a17-none-refuses-begin: A13
+   a17-none-refuses-begin: A14
+   a17-none-refuses-begin: A15
+   a17-none-refuses-begin: A16
+   a17-none-refuses-begin: A18
+   a17-none-refuses-begin: A19
+   a17-none-refuses-begin: A20
+   a17-none-refuses-begin: A21
+   a17-none-refuses-begin: A22
+   a17-none-refuses-begin: A23
+   a17-none-refuses-begin: A24
+   a17-first-rollback-stays-stuck: A2
+   a17-first-rollback-stays-stuck: A3
+   a17-first-rollback-stays-stuck: A6
+   a17-first-rollback-stays-stuck: A7
+   a17-first-rollback-stays-stuck: A8
+   a17-first-rollback-stays-stuck: A9
+   a17-first-rollback-stays-stuck: A10
+   a17-first-rollback-stays-stuck: A11
+   a17-first-rollback-stays-stuck: A12
+   a17-first-rollback-stays-stuck: A13
+   a17-first-rollback-stays-stuck: A14
+   a17-first-rollback-stays-stuck: A15
+   a17-first-rollback-stays-stuck: A18
+   a17-first-rollback-stays-stuck: A19
+   a17-first-rollback-stays-stuck: A20
+   a17-first-rollback-stays-stuck: A24
+   a18-no-xfer-checkpoints: A15
+   a18-no-xfer-checkpoints: A19
+   a19-status-stale-xfer-offset: A2
+   a19-status-other-ignores-floor: A2
+   a19-status-other-ignores-floor: A8
+   a19-status-other-ignores-floor: A12
+   a19-status-other-ignores-floor: A15
+   a19-status-other-ignores-floor: A18
+   a19-status-other-ignores-floor: A20
+   a20-floor-allows-lowering: A1
+   a20-floor-allows-lowering: A2
+   a20-floor-allows-lowering: A3
+   a20-floor-allows-lowering: A19
+   a20-floor-ignored-on-stored: A2
+   a20-floor-ignored-on-stored: A8
+   a20-floor-ignored-on-stored: A9
+   a21-book-wrap-past-end: A2
+   a21-book-wrap-past-end: A6
+   a21-book-wrap-past-end: A18
+   a21-book-wrap-past-end: A20
+   a21-book-wrap-past-end: A23
+   a22-book-overwrites-slot-zero: A1
+   a22-book-overwrites-slot-zero: A2
+   a22-book-overwrites-slot-zero: A3
+   a22-book-overwrites-slot-zero: A4
+   a22-book-overwrites-slot-zero: A6
+   a22-book-overwrites-slot-zero: A7
+   a22-book-overwrites-slot-zero: A8
+   a22-book-overwrites-slot-zero: A9
+   a22-book-overwrites-slot-zero: A10
+   a22-book-overwrites-slot-zero: A11
+   a22-book-overwrites-slot-zero: A12
+   a22-book-overwrites-slot-zero: A13
+   a22-book-overwrites-slot-zero: A14
+   a22-book-overwrites-slot-zero: A15
+   a22-book-overwrites-slot-zero: A16
+   a22-book-overwrites-slot-zero: A17
+   a22-book-overwrites-slot-zero: A18
+   a22-book-overwrites-slot-zero: A19
+   a22-book-overwrites-slot-zero: A20
+   a22-book-overwrites-slot-zero: A23
+   a22-book-overwrites-slot-zero: A24
+   a22-begin-misses-last-sector: A1
+   a22-begin-misses-last-sector: A2
+   a22-begin-misses-last-sector: A3
+   a22-begin-misses-last-sector: A4
+   a22-begin-misses-last-sector: A6
+   a22-begin-misses-last-sector: A7
+   a22-begin-misses-last-sector: A8
+   a22-begin-misses-last-sector: A9
+   a22-begin-misses-last-sector: A10
+   a22-begin-misses-last-sector: A11
+   a22-begin-misses-last-sector: A12
+   a22-begin-misses-last-sector: A13
+   a22-begin-misses-last-sector: A14
+   a22-begin-misses-last-sector: A15
+   a22-begin-misses-last-sector: A16
+   a22-begin-misses-last-sector: A17
+   a22-begin-misses-last-sector: A18
+   a22-begin-misses-last-sector: A19
+   a22-begin-misses-last-sector: A20
+   a22-begin-misses-last-sector: A23
+   a22-begin-misses-last-sector: A24
+   a23-resume-reerases-sector: A6
+   a23-resume-reerases-sector: A7
+   a23-resume-reerases-sector: A18

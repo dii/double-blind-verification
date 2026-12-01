@@ -1,0 +1,29 @@
+check 7d4c51516bc3 on work-claude-h2
+req  work                wrong  planted  counts
+A1   pass               1/4      2/4     no: wrong: 1 of 4 under three quarters; planted: 2 of 4 under three quarters
+A2   pass               1/4      1/4     no: wrong: 1 of 4 under three quarters; planted: 1 of 4 under three quarters
+A3   pass               4/4      4/4     yes
+A4   pass               3/4      4/4     yes
+A5   pass               4/4      4/4     yes
+A6   pass               4/4      1/4     no: planted: 1 of 4 under three quarters
+A7   pass               3/4      2/4     no: planted: 2 of 4 under three quarters
+A8   pass               4/4      3/4     yes
+A9   pass               3/4      3/4     yes
+A10  pass               3/4      3/4     yes
+A11  pass               4/4      3/4     yes
+A12  pass               4/4      3/4     yes
+A13  pass               2/4      1/4     no: wrong: 2 of 4 under three quarters; planted: 1 of 4 under three quarters
+A14  pass               3/4      3/4     yes
+A15  pass               2/4      2/4     no: wrong: 2 of 4 under three quarters; planted: 2 of 4 under three quarters
+A16  pass               0/4      1/4     no: wrong: 0 of 4 under three quarters; planted: 1 of 4 under three quarters
+A17  pass               4/4      4/4     yes
+A18  pass               2/4      3/4     no: wrong: 2 of 4 under three quarters
+A19  pass               4/4      3/4     yes
+A20  pass               4/4      4/4     yes
+A21  pass               2/4      3/4     no: wrong: 2 of 4 under three quarters
+A22  pass               3/4      0/4     no: planted: 0 of 4 under three quarters; a confirmed fault of the work stands (rule 5)
+A23  pass               4/4      3/4     no: a confirmed fault of the work stands (rule 5)
+A24  pass               3/4      4/4     yes
+A25  pass               0/0      0/0     no: wrong: only 0 countable; planted: only 0 countable
+A26  pass               0/0      0/0     no: wrong: only 0 countable; planted: only 0 countable
+passes that count: 13 of 26

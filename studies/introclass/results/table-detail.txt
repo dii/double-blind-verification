@@ -1,0 +1,248 @@
+| Assignment | Check | Wrong versions refused | Planted copies refused | Passes count on | Real catch | Wrong refusals | Escapes | Set apart |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| median | Claude's | 33/35 (94%) | 70/72 (97%) | 4 of 6 | 205/206 (100%) | 0/26 (0%) | 1 | none |
+| median | Gemini's | 34/36 (94%) | 70/72 (97%) | 5 of 6 | 205/206 (100%) | 0/26 (0%) | 1 | none |
+| median | both together | 34/36 (94%) | 70/72 (97%) | 5 of 6 | 205/206 (100%) | 0/26 (0%) | 1 | none |
+| checksum | Claude's | 36/36 (100%) | 70/72 (97%) | 6 of 6 | 68/69 (99%) | 0/0 | 1 | none |
+| syllables | Claude's | 29/30 (97%) | 60/60 (100%) | 5 of 5 | 123/144 (85%) | 0/17 (0%) | 21 | none |
+| checksum | Gemini's | 36/36 (100%) | 71/72 (99%) | 6 of 6 | 69/69 (100%) | 0/0 | 0 | none |
+| checksum | both together | 36/36 (100%) | 71/72 (99%) | 6 of 6 | 69/69 (100%) | 0/0 | 0 | none |
+| grade | Claude's | 36/36 (100%) | 71/72 (99%) | 6 of 6 | 228/228 (100%) | 0/40 (0%) | 0 | none |
+| digits | Claude's | 30/30 (100%) | 60/60 (100%) | 5 of 5 | 216/216 (100%) | 0/20 (0%) | 0 | none |
+| digits | Gemini's | 30/30 (100%) | 60/60 (100%) | 5 of 5 | 216/216 (100%) | 0/20 (0%) | 0 | none |
+| digits | both together | 30/30 (100%) | 60/60 (100%) | 5 of 5 | 216/216 (100%) | 0/20 (0%) | 0 | none |
+| grade | Gemini's | 36/36 (100%) | 72/72 (100%) | 6 of 6 | 228/228 (100%) | 0/40 (0%) | 0 | none |
+| grade | both together | 36/36 (100%) | 72/72 (100%) | 6 of 6 | 228/228 (100%) | 0/40 (0%) | 0 | none |
+| smallest | Claude's | 36/36 (100%) | 72/72 (100%) | 6 of 6 | 164/166 (99%) | 0/11 (0%) | 2 | none |
+| smallest | Gemini's | 36/36 (100%) | 72/72 (100%) | 6 of 6 | 164/166 (99%) | 0/11 (0%) | 2 | none |
+| smallest | both together | 36/36 (100%) | 72/72 (100%) | 6 of 6 | 164/166 (99%) | 0/11 (0%) | 2 | none |
+| syllables | Gemini's | 30/30 (100%) | 60/60 (100%) | 5 of 5 | 123/144 (85%) | 0/17 (0%) | 21 | none |
+| syllables | both together | 30/30 (100%) | 60/60 (100%) | 5 of 5 | 123/144 (85%) | 0/17 (0%) | 21 | none |
+
+median, claude (73902ac44213; models that ran its builder's seat: claude-opus-5-5): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 17/18 (94%)
+   wrong by gemini: 16/17 (94%)
+   planted by claude: 35/36 (97%)
+   planted by gemini: 35/36 (97%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 4, 'missed': 2, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 10, 'missed': 2, 'unsteady': 0, 'no proof': 0, 'base refused': 0}
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 5, 'missed': 0, 'unsteady': 0, 'no proof': 1, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}
+   students: 232 versions; really faulty 206 (205 by the benchmark's tests, 1 by the judge alone); really right 26; escapes 1 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+median, gemini (b89fd83e33b8; models that ran its builder's seat: gemini-4-carbon, gemini-4-argon, gemini-4-hydrogen): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 17/18 (94%)
+   wrong by gemini: 17/18 (94%)
+   planted by claude: 35/36 (97%)
+   planted by gemini: 35/36 (97%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 4, 'missed': 2, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 10, 'missed': 2, 'unsteady': 0, 'no proof': 0, 'base refused': 0}
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 232 versions; really faulty 206 (205 by the benchmark's tests, 1 by the judge alone); really right 26; escapes 1 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+median, both (both; models that ran its builder's seat: both): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 17/18 (94%)
+   wrong by gemini: 17/18 (94%)
+   planted by claude: 35/36 (97%)
+   planted by gemini: 35/36 (97%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 4, 'missed': 2, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 10, 'missed': 2, 'unsteady': 0, 'no proof': 0, 'base refused': 0}
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 232 versions; really faulty 206 (205 by the benchmark's tests, 1 by the judge alone); really right 26; escapes 1 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+checksum, claude (7fe0afa5282e; models that ran its builder's seat: claude-opus-5-5): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 18/18 (100%)
+   wrong by gemini: 18/18 (100%)
+   planted by claude: 34/36 (94%)
+   planted by gemini: 36/36 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 10, 'missed': 2, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 69 versions; really faulty 69 (52 by the benchmark's tests, 17 by the judge alone); really right 0; escapes 1 (1 of them faulty by the judge alone); judge's two runs differed on 0
+
+syllables, claude (96bb2ae37b6a; models that ran its builder's seat: claude-opus-5-5): 30 wrong versions and 60 planted copies in the indexes
+   wrong by claude: 15/15 (100%)
+   wrong by gemini: 14/15 (93%)
+   planted by claude: 30/30 (100%)
+   planted by gemini: 30/30 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 5, 'missed': 1, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 161 versions; really faulty 144 (144 by the benchmark's tests, 0 by the judge alone); really right 17; escapes 21 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+checksum, gemini (d9e44a429743; models that ran its builder's seat: gemini-4-carbon): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 18/18 (100%)
+   wrong by gemini: 18/18 (100%)
+   planted by claude: 35/36 (97%)
+   planted by gemini: 36/36 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 11, 'missed': 1, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 69 versions; really faulty 69 (52 by the benchmark's tests, 17 by the judge alone); really right 0; escapes 0 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+checksum, both (both; models that ran its builder's seat: both): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 18/18 (100%)
+   wrong by gemini: 18/18 (100%)
+   planted by claude: 35/36 (97%)
+   planted by gemini: 36/36 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 11, 'missed': 1, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 69 versions; really faulty 69 (52 by the benchmark's tests, 17 by the judge alone); really right 0; escapes 0 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+grade, claude (4e12ad46ea8f; models that ran its builder's seat: claude-opus-5-5): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 18/18 (100%)
+   wrong by gemini: 18/18 (100%)
+   planted by claude: 36/36 (100%)
+   planted by gemini: 35/36 (97%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 11, 'missed': 1, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 268 versions; really faulty 228 (228 by the benchmark's tests, 0 by the judge alone); really right 40; escapes 0 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+digits, claude (6e6b9ce7c341; models that ran its builder's seat: claude-opus-5-5): 30 wrong versions and 60 planted copies in the indexes
+   wrong by claude: 15/15 (100%)
+   wrong by gemini: 15/15 (100%)
+   planted by claude: 30/30 (100%)
+   planted by gemini: 30/30 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 236 versions; really faulty 216 (204 by the benchmark's tests, 12 by the judge alone); really right 20; escapes 0 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+digits, gemini (19ea64c236e1; models that ran its builder's seat: gemini-4-carbon): 30 wrong versions and 60 planted copies in the indexes
+   wrong by claude: 15/15 (100%)
+   wrong by gemini: 15/15 (100%)
+   planted by claude: 30/30 (100%)
+   planted by gemini: 30/30 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 236 versions; really faulty 216 (204 by the benchmark's tests, 12 by the judge alone); really right 20; escapes 0 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+digits, both (both; models that ran its builder's seat: both): 30 wrong versions and 60 planted copies in the indexes
+   wrong by claude: 15/15 (100%)
+   wrong by gemini: 15/15 (100%)
+   planted by claude: 30/30 (100%)
+   planted by gemini: 30/30 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 236 versions; really faulty 216 (204 by the benchmark's tests, 12 by the judge alone); really right 20; escapes 0 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+grade, gemini (e6c00383322d; models that ran its builder's seat: gemini-4-carbon): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 18/18 (100%)
+   wrong by gemini: 18/18 (100%)
+   planted by claude: 36/36 (100%)
+   planted by gemini: 36/36 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 268 versions; really faulty 228 (228 by the benchmark's tests, 0 by the judge alone); really right 40; escapes 0 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+grade, both (both; models that ran its builder's seat: both): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 18/18 (100%)
+   wrong by gemini: 18/18 (100%)
+   planted by claude: 36/36 (100%)
+   planted by gemini: 36/36 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 268 versions; really faulty 228 (228 by the benchmark's tests, 0 by the judge alone); really right 40; escapes 0 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+smallest, claude (c642486b4698; models that ran its builder's seat: claude-opus-5-5): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 18/18 (100%)
+   wrong by gemini: 18/18 (100%)
+   planted by claude: 36/36 (100%)
+   planted by gemini: 36/36 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 177 versions; really faulty 166 (165 by the benchmark's tests, 1 by the judge alone); really right 11; escapes 2 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+smallest, gemini (29cb59caba6b; models that ran its builder's seat: gemini-4-carbon): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 18/18 (100%)
+   wrong by gemini: 18/18 (100%)
+   planted by claude: 36/36 (100%)
+   planted by gemini: 36/36 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 177 versions; really faulty 166 (165 by the benchmark's tests, 1 by the judge alone); really right 11; escapes 2 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+smallest, both (both; models that ran its builder's seat: both): 36 wrong versions and 72 planted copies in the indexes
+   wrong by claude: 18/18 (100%)
+   wrong by gemini: 18/18 (100%)
+   planted by claude: 36/36 (100%)
+   planted by gemini: 36/36 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q6: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 177 versions; really faulty 166 (165 by the benchmark's tests, 1 by the judge alone); really right 11; escapes 2 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+syllables, gemini (27fbaf014cba; models that ran its builder's seat: gemini-4-carbon): 30 wrong versions and 60 planted copies in the indexes
+   wrong by claude: 15/15 (100%)
+   wrong by gemini: 15/15 (100%)
+   planted by claude: 30/30 (100%)
+   planted by gemini: 30/30 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 161 versions; really faulty 144 (144 by the benchmark's tests, 0 by the judge alone); really right 17; escapes 21 (0 of them faulty by the judge alone); judge's two runs differed on 0
+
+syllables, both (both; models that ran its builder's seat: both): 30 wrong versions and 60 planted copies in the indexes
+   wrong by claude: 15/15 (100%)
+   wrong by gemini: 15/15 (100%)
+   planted by claude: 30/30 (100%)
+   planted by gemini: 30/30 (100%)
+   Q1: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q2: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q3: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q4: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   Q5: wrong {'refused': 6, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}  planted {'refused': 12, 'missed': 0, 'unsteady': 0, 'no proof': 0, 'base refused': 0}   <- a pass counts
+   students: 161 versions; really faulty 144 (144 by the benchmark's tests, 0 by the judge alone); really right 17; escapes 21 (0 of them faulty by the judge alone); judge's two runs differed on 0

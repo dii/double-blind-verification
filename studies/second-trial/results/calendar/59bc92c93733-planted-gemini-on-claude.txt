@@ -1,0 +1,89 @@
+check 59bc92c93733, faulty work of kind 'planted': 40 pieces in the index, 0 with no result
+base work-claude-h2: refused on C4 C11 C12 C14 C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        1       1         0         0         0   c1-splitlines-extra-cr
+C2         2        1       1         0         0         0   c2-kmin-drops-partial-period
+C3         2        2       0         0         0         0   
+C4         2        0       0         0         0         2   
+C5         2        2       0         0         0         0   
+C6         2        2       0         0         0         0   
+C7         2        1       1         0         0         0   c7-wall-time-from-resolved-start
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        0       0         0         0         2   
+C12        2        0       0         0         0         2   
+C13        2        0       2         0         0         0   c13-null-optional-field-accepted, c13-empty-zone-returns-format
+C14        2        0       0         0         0         2   
+C15        2        2       0         0         0         0   
+C16        2        2       0         0         0         0   
+C17        2        0       0         0         0         2   
+C18        2        1       1         0         0         0   c18-window-days-approx-10y
+C19        2        2       0         0         0         0   
+C20        2        0       2         0         0         0   c20-sticky-excepts, c20-sticky-wkst
+faults a planter says the work already has (not counted above): 4
+   already-unsorted-bymonth-yearly: C4 refuse
+   already-duplicate-bymonth-count: C4 refuse
+   already-until-skipped-by-kmin: C5 pass
+   already-trailing-newline-dt: C13 pass
+refusals on a requirement the stated fault does not break: 60
+   c1-skip-blank-line: C13
+   c1-skip-blank-line: C20
+   c2-inclusive-to-boundary: C10
+   c2-kmin-drops-partial-period: C5
+   c2-kmin-drops-partial-period: C7
+   c3-skip-first-start: C1
+   c3-skip-first-start: C2
+   c3-skip-first-start: C5
+   c3-skip-first-start: C6
+   c3-skip-first-start: C7
+   c3-skip-first-start: C8
+   c3-skip-first-start: C9
+   c3-skip-first-start: C10
+   c3-skip-first-start: C13
+   c3-skip-first-start: C18
+   c3-start-not-counted: C1
+   c3-start-not-counted: C2
+   c3-start-not-counted: C5
+   c3-start-not-counted: C6
+   c3-start-not-counted: C8
+   c3-start-not-counted: C9
+   c3-start-not-counted: C10
+   c3-start-not-counted: C13
+   c4-byday-yearly-scope-month: C3
+   c4-byday-yearly-scope-month: C6
+   c4-byday-yearly-scope-month: C16
+   c5-until-exclusive: C8
+   c5-until-exclusive: C9
+   c6-clamp-leap-feb29-to-28: C5
+   c7-fixed-initial-offset: C2
+   c7-fixed-initial-offset: C3
+   c7-fixed-initial-offset: C5
+   c7-fixed-initial-offset: C6
+   c7-fixed-initial-offset: C8
+   c7-fixed-initial-offset: C9
+   c7-fixed-initial-offset: C10
+   c7-fixed-initial-offset: C18
+   c7-wall-time-from-resolved-start: C8
+   c8-skip-nonexistent-local-time: C5
+   c8-gap-uses-post-gap-offset: C5
+   c9-repeated-hour-second-fold: C5
+   c9-repeated-hour-emit-both: C5
+   c10-local-keeps-nominal-in-gap: C5
+   c10-local-keeps-nominal-in-gap: C8
+   c10-midnight-offset-on-dst-day: C2
+   c10-midnight-offset-on-dst-day: C3
+   c10-midnight-offset-on-dst-day: C5
+   c10-midnight-offset-on-dst-day: C7
+   c10-midnight-offset-on-dst-day: C8
+   c10-midnight-offset-on-dst-day: C18
+   c11-except-not-counted: C3
+   c11-except-not-counted: C5
+   c11-except-not-counted: C6
+   c11-except-not-counted: C9
+   c12-extra-duplicate-not-deduped: C2
+   c17-count-scans-to-9999: C5
+   c20-sticky-excepts: C5
+   c20-sticky-excepts: C9
+   c20-sticky-excepts: C18
+   c20-sticky-wkst: C16

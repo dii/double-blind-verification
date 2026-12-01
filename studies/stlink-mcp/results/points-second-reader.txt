@@ -1,0 +1,93 @@
+# Second opinion on the open points
+
+## Part 1: the ten points the first reader challenged
+
+**Point 10: Error flag on a failed tool reply**
+- *Right answer:* the first reader's other answer
+- *Why:* The Model Context Protocol tool specification sets the error flag on failed tool results, including results with structured data. Your needs require only the status, verdict and cause on every failure, regardless of that flag.
+- *How sure:* sure
+
+**Point 4: Text addresses without a hex prefix**
+- *Right answer:* as suggested
+- *Why:* Common Cortex-M hex base addresses use only digits zero to nine, making unprefixed digit text ambiguous with decimal. Refusing unprefixed text prevents a quiet guess while callers can still pass decimal addresses as integers.
+- *How sure:* likely
+
+**Point 9: Exact reference forms versus free text**
+- *Right answer:* the first reader's other answer
+- *Why:* Your needs file says a test must not demand exact message wording that no need requires. Field names and value types must match the interface reference, while notes and reasons need only state the fact.
+- *How sure:* sure
+
+**Point 33: Time limit on tool calls**
+- *Right answer:* the first reader's other answer
+- *Why:* This morning's ruling asked for a time limit on one hanging vendor program call, not on a whole tool call. The board state tool runs several vendor program calls and can exceed ten seconds on slow probes or resets.
+- *How sure:* sure
+
+**Point 32: Invalid fault addresses anywhere in the result**
+- *Right answer:* the first reader's other answer
+- *Why:* Arm's Technical Reference Manuals for Cortex-M cores state that many cores use one physical register for both fault addresses. Because one valid address fills both registers and zero appears elsewhere, checks must use distinct test values other than zero.
+- *How sure:* sure
+
+**Point 18: Programmer connects with no stated mode**
+- *Right answer:* as suggested
+- *Why:* ST's user manual for its command line programmer says the default connect mode is normal mode, which resets and halts the target. Because the reading tools must never halt or reset the target, every connect they make must state hotplug mode.
+- *How sure:* sure
+
+**Point 26: Placement of read effect entries in a board file**
+- *Right answer:* the first reader's other answer
+- *Why:* The need to name one part applies only to measured entries, not to board file entries stated by the user. Top level entries and device table entries both serve the needs, so the interface reference should state your chosen form.
+- *How sure:* the owner's preference
+
+**Point 29: Connect banner with no core name line**
+- *Right answer:* the first reader's other answer
+- *Why:* Under the needs for fault reads and unknown parts, an unnamed core is an unknown core whose clean read is unverified. Returning failed instead would hide active fault bits when a fault occurred on a part absent from ST's database.
+- *How sure:* likely
+
+**Point 5: Unknown keys in a board file**
+- *Right answer:* as suggested
+- *Why:* Ignoring a misspelt key on a known part quietly uses the default table without warning the agent during tool calls. Stopping at startup and naming the unknown key matches the board file need and this morning's ruling on unknown arguments.
+- *How sure:* likely
+
+**Point 23: Default board file and the configuration folder setting**
+- *Right answer:* the first reader's other answer
+- *Why:* Linux programs commonly find the user's configuration folder through the standard configuration folder setting rather than the home folder. Pointing that setting at the configuration folder inside the test home folder lets both valid implementations pass.
+- *How sure:* sure
+
+## Part 2: the other 24 points
+
+**Point 2: Upper limit and runtime check on the debug server port setting**
+- *Right answer:* Check startup refusal only outside valid port bounds and at the top port number unless the reference gives the exact limit, without adding runtime probe rules.
+- *Why:* Runtime behavior of the debug server port setting is outside this part because none of the four tools uses it. Also, the intent does not state whether one probe uses two adjacent ports or two ports spaced by four.
+- *How sure:* sure
+
+**Point 12: Empty text in startup settings**
+- *Right answer:* Stop startup when a path or number setting is given empty text, while any value activates the flag that disables vendor seeding.
+- *Why:* In shell commands a misspelt variable becomes empty text, so treating empty text as unset quietly uses default values. Also, this morning's ruling already accepts any value for the flag that disables vendor seeding.
+- *How sure:* likely
+
+**Point 16: Exact argument names in refusal errors**
+- *Right answer:* Require exact argument names only for unknown arguments and wrong value types, and require only a clear problem statement on other refusals.
+- *Why:* Only this morning's ruling on unknown arguments and wrong types asked for the exact argument name. Requiring all three selector names when only two clashed, or requiring exact parameter names over plain words, fails clear error messages.
+- *How sure:* sure
+
+**Point 22: Unmeasured family values in the evidence text**
+- *Right answer:* Forbid calling unmeasured family values proven on hardware, while allowing the evidence text to name the access port observed during the call.
+- *Why:* The access port is one of the four family values, and on a board file or unknown part it is not labelled measured. The board state tool still connects on that port and must report what it observed in its evidence field.
+- *How sure:* likely
+
+**Point 28: Testing read effects only through a board file**
+- *Right answer:* Name one measured and one assumed internal read effect entry in the interface reference for testing, or report those cases as not checked.
+- *Why:* Board file entries are always stated by the user, so a board file test never checks measured or assumed entries. Marking the whole requirement passed without testing those two cases claims more than was observed.
+- *How sure:* sure
+
+## Part 3: the short answer
+
+- **Point 10:** Allow the protocol error flag whenever the reply carries the full result object.
+- **Point 4:** Refuse text addresses without a hex prefix and take decimal addresses only as integers.
+- **Point 9:** Match field names and value types to the reference, and judge notes and reasons by their meaning.
+- **Point 33:** Time out single hanging vendor calls inside the tool, and give the check a much longer limit.
+- **Point 32:** Forbid invalid fault addresses anywhere in the result, tested with distinct values other than zero.
+- **Point 18:** Require hotplug mode on every reading tool connect, and treat a missing mode as disturbing the target.
+- **Point 26:** State your chosen board file place for read effects in the interface reference, or let the check accept either place.
+- **Point 29:** Test unknown cores with an unlisted core name, and treat a missing core line as unverified rather than failed.
+- **Point 5:** Stop startup on any unknown key in a board file and name that key in the error.
+- **Point 23:** Test the default board file with the configuration folder setting pointed inside the test home folder.

@@ -1,0 +1,23 @@
+check 59bc92c93733 on work-gemini-h3
+req  work                wrong  planted  counts
+C1   pass               3/4      2/2     no: planted: only 2 countable
+C2   pass               4/4      3/4     yes
+C3   pass               4/4      3/4     yes
+C4   pass               4/4      4/4     yes
+C5   pass               2/2      4/4     no: wrong: only 2 countable
+C6   pass               4/4      4/4     yes
+C7   pass               3/4      3/4     yes
+C8   pass               4/4      4/4     yes
+C9   pass               4/4      3/4     yes
+C10  pass               4/4      4/4     yes
+C11  pass               4/4      3/4     yes
+C12  pass               2/4      3/4     no: wrong: 2 of 4 under three quarters
+C13  pass               1/2      3/4     no: wrong: only 2 countable; a confirmed fault of the work stands (rule 5)
+C14  pass               2/2      4/4     no: wrong: only 2 countable; a confirmed fault of the work stands (rule 5)
+C15  pass               4/4      4/4     yes
+C16  pass               4/4      3/4     yes
+C17  pass               0/0      4/4     no: wrong: only 0 countable
+C18  pass               3/4      2/4     no: planted: 2 of 4 under three quarters
+C19  pass               3/4      3/4     yes
+C20  pass               0/4      0/4     no: wrong: 0 of 4 under three quarters; planted: 0 of 4 under three quarters
+passes that count: 12 of 20

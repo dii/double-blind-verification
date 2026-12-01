@@ -1,0 +1,14 @@
+| Assignment | Requirements | Claude seat runs | Cost at API prices (US$) | Gemini seat runs | Points ruled on | Builders disagreed | Wrong versions | Planted copies | Student versions |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| checksum | 6 | 11 | 4.83 | 8 | 17 | 1 | 36 | 72 | 69 |
+| digits | 5 | 11 | 4.22 | 9 | 15 | 2 | 30 | 60 | 236 |
+| grade | 6 | 11 | 4.56 | 8 | 15 | 5 | 36 | 72 | 268 |
+| median | 6 | 11 | 4.19 | 9 | 17 | 4 | 36 | 72 | 232 |
+| smallest | 6 | 11 | 4.67 | 8 | 14 | 4 | 36 | 72 | 177 |
+| syllables | 5 | 11 | 3.76 | 8 | 14 | 2 | 30 | 60 | 161 |
+| all six | | 66 | 26.23 | 50 | | | 204 | 408 | 1143 |
+
+Claude seat runs by model: {'claude runs on claude-opus-5-5': 42, 'claude runs on claude-sonnet-5-5': 24} ; cost by model (US$ at API prices): {'claude-opus-5-5': 24.87, 'claude-sonnet-5-5': 1.36} ; seat time 3.4 hours
+Gemini gemini-4-carbon: 13 runs, 15.7 million tokens in (cached included), 1.24 million out, 5.2 hours of run time
+Gemini gemini-4-hydrogen: 37 runs, 10.5 million tokens in (cached included), 1.25 million out, 2.1 hours of run time
+Gemini runs stopped at once: 3

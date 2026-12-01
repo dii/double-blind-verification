@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""seat-run: start one seat of the trial, give it its files and its brief, and record both ways.
+
+  seat-run SEAT --role ROLE_FILE --brief BRIEF_FILE [--give PATH]... [--runner claude|agy]
+           [--model M] [--effort E] [--timeout S]
+
+SEAT is a name; its folder is ~/.local/state/ivae-trial/seats/SEAT, made if missing. Each --give
+file or folder is copied into SEAT/inbox/ before the run. With --runner agy the seat is one headless
+run of the Antigravity CLI on a Gemini model, through seat-fence --agy; it has no separate system
+prompt, so the role text is put in front of the brief. Otherwise the seat is one headless Claude run,
+started cold (no workspace instructions, memory, skills or connectors) through seat-fence, with a
+shell and file tools and no permission prompts, working in its own folder. The fence hides the other
+seats and the workspace from it. It does not stop a seat writing elsewhere: see seat-fence for what
+the fence is not.
+
+The two command-line tools are looked for in the user's own bin folder (.local/bin under the home
+folder), or where SEAT_CLAUDE and SEAT_AGY say.
+
+Recorded in the "rest" part of the record, as the design asks ("the record shows what each hand
+was given"): the role and brief, every file given with its hash, the model, and what came back
+(turns, tokens, cost, the hash of its final message). The seat's final message is saved under
+~/.local/state/ivae-trial/runs/, which no seat can read.
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, HERE)
+import record  # noqa: E402
+
+ROOT = record.ROOT
+USER_BIN = os.path.join(os.path.expanduser("~"), ".local", "bin")
+CLAUDE = os.environ.get("SEAT_CLAUDE") or os.path.join(USER_BIN, "claude")
+AGY = os.environ.get("SEAT_AGY") or os.path.join(USER_BIN, "agy")
+FENCE = os.path.join(HERE, "seat-fence")
+
+
+def strip_header(text):
+    """A brief kept in the repository opens with a provenance header; the seat gets the text below it."""
+    if text.startswith("---\n"):
+        end = text.find("\n---\n", 4)
+        if end != -1:
+            return text[end + 5:].lstrip("\n")
+    return text
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("seat")
+    ap.add_argument("--role", required=True)
+    ap.add_argument("--brief", required=True)
+    ap.add_argument("--give", action="append", default=[])
+    ap.add_argument("--runner", default="claude", choices=("claude", "agy"))
+    ap.add_argument("--model", default=None)
+    ap.add_argument("--effort", default=None)
+    ap.add_argument("--timeout", type=int, default=3600)
+    args = ap.parse_args()
+
+    if args.model is None:
+        args.model = "claude-sonnet-5-5" if args.runner == "claude" else "gemini-4-carbon"
+    seat = os.path.join(ROOT, "seats", args.seat)
+    inbox = os.path.join(seat, "inbox")
+    os.makedirs(inbox, exist_ok=True)
+    runs = os.path.join(ROOT, "runs")
+    os.makedirs(runs, exist_ok=True)
+
+    given = []
+    for src in args.give:
+        dst = os.path.join(inbox, os.path.basename(src.rstrip("/")))
+        if os.path.isdir(src):
+            shutil.copytree(src, dst, dirs_exist_ok=True)
+            for base, _, names in os.walk(dst):
+                given += [os.path.join(base, n) for n in names]
+        else:
+            shutil.copy2(src, dst)
+            given.append(dst)
+
+    role = strip_header(open(args.role).read())
+    brief = strip_header(open(args.brief).read())
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    tag = f"{args.seat}-{stamp}"
+    record.add("rest", "seat-started", "operator",
+               f"seat {args.seat} started on {args.model}",
+               files=[args.role, args.brief] + given,
+               fields={"seat": args.seat, "model": args.model, "runner": args.runner, "effort": args.effort or "", "run": tag})
+
+    env = {"HOME": os.environ["HOME"], "PATH": "/usr/bin:/bin", "USER": os.environ.get("USER", ""),
+           "LANG": "C.UTF-8", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1"}
+    if args.runner == "agy":
+        # A failed agy run exits 0 and says so in its JSON; a prompt must be the value of -p.
+        cmd = [FENCE, seat, "--agy", "--", AGY, "--dangerously-skip-permissions", "--add-dir", seat,
+               "--model", args.model, "--effort", args.effort or "high",
+               "--print-timeout", f"{args.timeout}s", "--output-format", "json", "-p", role.strip() + "\n\n" + brief]
+        stdin = None
+    else:
+        cmd = [FENCE, seat, "--", CLAUDE, "-p", "--output-format", "json", "--model", args.model,
+               "--system-prompt", role, "--setting-sources", "", "--strict-mcp-config",
+               "--mcp-config", '{"mcpServers":{}}', "--no-session-persistence",
+               "--tools", "Bash,Read,Write,Edit", "--permission-mode", "bypassPermissions"]
+        if args.effort:
+            cmd += ["--effort", args.effort]
+        stdin = brief
+    t0 = time.time()
+    try:
+        p = subprocess.run(cmd, input=stdin, capture_output=True, text=True, env=env, timeout=args.timeout + 120,
+                           stdin=subprocess.DEVNULL if stdin is None else None)
+        raw, err, code = p.stdout, p.stderr, p.returncode
+    except subprocess.TimeoutExpired as e:
+        raw, err, code = (e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or ""), "timed out", 124
+    secs = round(time.time() - t0)
+    if args.runner == "agy":
+        # keep the last line that is a JSON object; warnings may come before it
+        lines = [ln for ln in (raw or "").splitlines() if ln.strip().startswith("{")]
+        raw_json = lines[-1] if lines else ""
+        try:
+            a = json.loads(raw_json)
+        except ValueError:
+            a = {}
+        u = a.get("usage") or {}
+        # A whole run refused by the filter is a short answer that opens with this line. A long answer that
+        # opens with it is a run whose first try was refused and which then went on.
+        resp = (a.get("response") or "").lstrip()
+        blocked = resp.startswith("This request was blocked by Gemini's filters") and len(resp) < 600
+        raw = json.dumps({"result": a.get("response") or "", "is_error": a.get("status") != "SUCCESS" or blocked,
+                          "num_turns": a.get("num_turns"), "total_cost_usd": None,
+                          "usage": {"input_tokens": u.get("input_tokens"), "output_tokens": u.get("output_tokens"),
+                                    "cache_read_input_tokens": u.get("cache_read_tokens")},
+                          "agy": a})
+        if a.get("status") != "SUCCESS" or blocked:
+            code = code or 1
+            err = ("blocked by Gemini's filters" if blocked else (a.get("error") or err or ""))[-400:]
+    out_json = os.path.join(runs, tag + ".json")
+    with open(out_json, "w") as f:
+        f.write(raw or "")
+    try:
+        out = json.loads(raw)
+    except ValueError:
+        out = {}
+    result = out.get("result") or ""
+    out_txt = os.path.join(runs, tag + ".md")
+    with open(out_txt, "w") as f:
+        f.write(result)
+    u = out.get("usage") or {}
+    tokens_in = sum(u.get(k) or 0 for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+    record.add("rest", "seat-returned", "operator",
+               f"seat {args.seat} returned after {secs} s, exit {code}" + ("" if not err or code == 0 else f": {err[-200:]}"),
+               files=[out_txt],
+               fields={"seat": args.seat, "run": tag, "seconds": secs, "exit": code,
+                       "is_error": out.get("is_error"), "turns": out.get("num_turns"),
+                       "tokens_in": tokens_in, "tokens_out": u.get("output_tokens"),
+                       "cost_usd": out.get("total_cost_usd")})
+    print(json.dumps({"seat": args.seat, "run": tag, "seconds": secs, "exit": code, "is_error": out.get("is_error"),
+                      "turns": out.get("num_turns"), "cost_usd": out.get("total_cost_usd"), "final_message": out_txt}))
+    return 0 if code == 0 and not out.get("is_error") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

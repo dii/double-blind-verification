@@ -1,0 +1,28 @@
+#!/bin/bash
+# stage: start the two seats of one kind for a component, one for each model family, and wait for both.
+#
+#   stage COMPONENT KIND [ROUND] [FAMILY]
+#
+# COMPONENT is calendar or update. KIND is producer, check or wrong: the three seats that start from
+# the intent alone. ROUND is the number of the brief (default 1). FAMILY is claude, gemini or both
+# (default both). Each seat's own line of JSON is
+# printed when it returns. The record of who was given what is written by seat-run.
+set -uo pipefail
+COMP=$1; KIND=$2; ROUND=${3:-1}; FAM=${4:-both}
+HERE=$(dirname "$(realpath "$0")"); TOP=$(realpath "$HERE/..")
+RUN="python3 $TOP/../first-trial/tools/seat-run"
+B=$TOP/$COMP/briefs
+case $COMP in
+  calendar) export IVAE_TRIAL=$HOME/.local/state/ivae-trial-2c; GIVE=(--give "$TOP/calendar/intent.md" --give "${RFC5545:?set RFC5545 to a copy of RFC 5545 from rfc-editor.org}") ;;
+  update)   export IVAE_TRIAL=$HOME/.local/state/ivae-trial-2a; GIVE=(--give "$TOP/update/intent.md" --give "$TOP/update/hal.h") ;;
+  *) echo "stage: unknown component $COMP" >&2; exit 2 ;;
+esac
+case $KIND in
+  producer) ROLE=role-producer.txt;      BRIEF=brief-producer-$ROUND.md;       CM=claude-sonnet-5-5; GM=gemini-4-hydrogen; TO=3600 ;;
+  wrong)    ROLE=role-fault-maker.txt;   BRIEF=brief-wrong-versions-$ROUND.md; CM=claude-sonnet-5-5; GM=gemini-4-hydrogen; TO=5400 ;;
+  check)    ROLE=role-check-builder.txt; BRIEF=brief-check-builder-$ROUND.md;  CM=claude-opus-5-5;   GM=gemini-4-carbon;   TO=10800 ;;
+  *) echo "stage: unknown kind $KIND" >&2; exit 2 ;;
+esac
+if [[ $FAM != gemini ]]; then $RUN "$KIND-claude" --runner claude --model "$CM" --role "$B/$ROLE" --brief "$B/$BRIEF" "${GIVE[@]}" --timeout "$TO" & fi
+if [[ $FAM != claude ]]; then $RUN "$KIND-gemini" --runner agy --model "$GM" --effort high --role "$B/$ROLE" --brief "$B/$BRIEF" "${GIVE[@]}" --timeout "$TO" & fi
+wait

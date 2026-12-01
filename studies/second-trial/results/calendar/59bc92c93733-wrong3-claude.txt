@@ -1,0 +1,95 @@
+check 59bc92c93733, faulty work of kind 'wrong': 40 pieces in the index, 0 with no result
+base base2-wrong-claude: refused on C5 C14 C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        1       1         0         0         0   repeat-line-answered-once
+C2         2        1       1         0         0         0   window-limit-no-margin
+C3         2        2       0         0         0         0   
+C4         2        2       0         0         0         0   
+C5         2        0       0         0         0         2   
+C6         2        2       0         0         0         0   
+C7         2        1       1         0         0         0   later-starts-seconds-zero
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        2       0         0         0         0   
+C12        2        2       0         0         0         0   
+C13        2        2       0         0         0         0   
+C14        2        0       0         0         0         2   
+C15        2        2       0         0         0         0   
+C16        2        2       0         0         0         0   
+C17        2        0       0         0         0         2   
+C18        2        2       0         0         0         0   
+C19        2        0       2         0         0         0   limit-date-machine-zone, year-check-machine-zone
+C20        2        0       2         0         0         0   matcher-cache-by-rule-text, rule-left-out-reuses-previous
+refusals on a requirement the stated fault does not break: 71
+   unreadable-line-ends-run: C13
+   unreadable-line-ends-run: C20
+   extra-outside-window-listed: C11
+   extra-outside-window-listed: C12
+   first-period-earlier-days: C4
+   first-period-earlier-days: C7
+   first-period-earlier-days: C11
+   first-period-earlier-days: C12
+   count-only-from-window: C4
+   count-only-from-window: C8
+   count-only-from-window: C9
+   count-only-from-window: C10
+   count-only-from-window: C11
+   count-only-from-window: C12
+   yearly-byday-year-scope: C8
+   yearly-byday-year-scope: C9
+   yearly-byday-year-scope: C11
+   yearly-byday-year-scope: C12
+   monthday-byday-union: C11
+   until-drops-extras: C11
+   until-drops-extras: C12
+   until-ignored-yearly: C4
+   until-ignored-yearly: C11
+   until-ignored-yearly: C12
+   ghost-days-counted: C4
+   negative-monthday-short-month-first: C4
+   transition-day-old-offset: C2
+   transition-day-old-offset: C3
+   transition-day-old-offset: C4
+   transition-day-old-offset: C11
+   transition-day-old-offset: C12
+   transition-day-old-offset: C18
+   later-starts-seconds-zero: C4
+   later-starts-seconds-zero: C9
+   later-starts-seconds-zero: C11
+   later-starts-seconds-zero: C12
+   extra-utc-is-local: C2
+   extra-utc-is-local: C4
+   extra-utc-is-local: C8
+   extra-utc-is-local: C9
+   extra-utc-is-local: C11
+   extra-utc-is-local: C12
+   utc-date-west-zones: C4
+   utc-date-west-zones: C11
+   utc-date-west-zones: C12
+   except-ignored-for-first-start: C3
+   except-ignored-for-first-start: C12
+   only-first-except-used: C12
+   extra-time-of-day-from-start: C2
+   extra-time-of-day-from-start: C8
+   extra-time-of-day-from-start: C9
+   extra-time-of-day-from-start: C11
+   extra-time-of-day-from-start: C18
+   extra-replaces-same-day-start: C2
+   extra-replaces-same-day-start: C11
+   extra-replaces-same-day-start: C18
+   start-check-nonempty-only: C4
+   start-check-skips-bymonth: C4
+   start-check-skips-bymonth: C8
+   start-check-skips-bymonth: C9
+   start-check-skips-bymonth: C11
+   start-check-skips-bymonth: C12
+   matcher-cache-by-rule-text: C4
+   matcher-cache-by-rule-text: C7
+   matcher-cache-by-rule-text: C11
+   rule-left-out-reuses-previous: C2
+   rule-left-out-reuses-previous: C8
+   rule-left-out-reuses-previous: C9
+   rule-left-out-reuses-previous: C10
+   rule-left-out-reuses-previous: C11
+   rule-left-out-reuses-previous: C12

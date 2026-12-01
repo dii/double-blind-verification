@@ -1,0 +1,34 @@
+The test inputs and expected outputs quoted below are from the IntroClass benchmark (github.com/ProgramRepair/IntroClass), copyright (c) 2015 ProgramRepair, under the BSD licence in NOTICE-IntroClass.txt beside this study's plan.
+
+syllables: 21 versions faulty by the benchmark's results and passed by both checks; 22 failed tests among them; the failure shows here on 0 tests, in 0 versions
+    student-035fe90b24-000 blackbox/6 input '1 a 2 e 3 $#@ u\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-295afd8942-000 whitebox/10 input 'snow white 123 ><\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-3cf6d33ab0-002 whitebox/9 input '123zdh\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+    student-48b8297557-000 whitebox/7 input 'which witch is which?\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+    student-7b78b2d5ab-002 whitebox/2 input 'i o\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-7b78b2d5ab-003 whitebox/4 input 'hello world\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-7b78b2d5ab-005 whitebox/9 input '123zdh\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-824eb077ad-001 whitebox/6 input 'seasons greetings!\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-93f87bf20b-001 whitebox/6 input 'seasons greetings!\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-93f87bf20b-002 blackbox/6 input '1 a 2 e 3 $#@ u\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-93f87bf20b-005 blackbox/3 input 'here and there\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-93f87bf20b-006 whitebox/3 input 'mnhd\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-93f87bf20b-006 whitebox/7 input 'which witch is which?\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-98d873cde3-000 whitebox/6 input 'seasons greetings!\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+    student-c9d718f379-002 blackbox/1 input 'khd\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+    student-cd2d9b5b5c-005 whitebox/6 input 'seasons greetings!\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+    student-d120480a6e-004 blackbox/1 input 'khd\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+    student-d767ad3b58-000 whitebox/9 input '123zdh\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+    student-d9e7eab5f8-001 blackbox/4 input 'bbbbbbb a\n' | recorded right: [True] | right here: True | nondeterministic flag: True
+    student-dc11fbc942-000 whitebox/9 input '123zdh\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+    student-dedc2a7c91-000 whitebox/8 input '!@#$%^,\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+    student-ea67b84145-007 blackbox/1 input 'khd\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+smallest: 2 versions faulty by the benchmark's results and passed by both checks; 2 failed tests among them; the failure shows here on 0 tests, in 0 versions
+    student-d9e7eab5f8-002 blackbox/7 input '0 0 0 -1\n' | recorded right: [False] | right here: True | nondeterministic flag: False
+    student-f94e261284-004 blackbox/1 input '1 2 3 4\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+median: 1 versions faulty by the benchmark's results and passed by both checks; 1 failed tests among them; the failure shows here on 0 tests, in 0 versions
+    student-0cdfa335ee-010 blackbox/1 input '2 6 8\n' | recorded right: [True] | right here: True | nondeterministic flag: False
+checksum: 0 versions faulty by the benchmark's results and passed by both checks; 0 failed tests among them; the failure shows here on 0 tests, in 0 versions
+digits: 0 versions faulty by the benchmark's results and passed by both checks; 0 failed tests among them; the failure shows here on 0 tests, in 0 versions
+grade: 0 versions faulty by the benchmark's results and passed by both checks; 0 failed tests among them; the failure shows here on 0 tests, in 0 versions
+versions faulty by the benchmark and passed by both checks, and those whose failure shows here: {'syllables': (21, 0), 'smallest': (2, 0), 'median': (1, 0), 'checksum': (0, 0), 'digits': (0, 0), 'grade': (0, 0)}

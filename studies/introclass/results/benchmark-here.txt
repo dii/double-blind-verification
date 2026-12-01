@@ -1,0 +1,8 @@
+Output of the run of 28 November 2026, kept as it was printed then. The script's printed wording was changed afterwards; no number was changed.
+
+checksum: 69 versions; fail a benchmark test in the record and here: 52; in the record only: 0; here only: 0; in neither: 17
+digits: 236 versions; fail a benchmark test in the record and here: 204; in the record only: 0; here only: 0; in neither: 32
+grade: 268 versions; fail a benchmark test in the record and here: 228; in the record only: 0; here only: 0; in neither: 40
+median: 232 versions; fail a benchmark test in the record and here: 203; in the record only: 2; here only: 0; in neither: 27
+smallest: 177 versions; fail a benchmark test in the record and here: 163; in the record only: 2; here only: 0; in neither: 12
+syllables: 161 versions; fail a benchmark test in the record and here: 123; in the record only: 21; here only: 0; in neither: 17

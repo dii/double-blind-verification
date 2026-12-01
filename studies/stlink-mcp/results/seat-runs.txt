@@ -1,0 +1,27 @@
+Runner: claude is Claude Code; agy is Google's Antigravity command-line tool.
+
+| Seat run | Runner | Model | Seconds | US$ at API prices | Tokens in (Gemini, cached included) | Tokens out |
+| --- | --- | --- | --- | --- | --- | --- |
+| intent-20261128-103418 | claude | claude-opus-5-5 | 484 | 2.08 |  |  |
+| interface-20261128-104409 | claude | claude-opus-5-5 | 299 | 2.20 |  |  |
+| defect-reader-20261128-111057 | claude | claude-opus-5-5 | 90 | 0.48 |  |  |
+| planter-claude-20261128-111109 | claude | claude-opus-5-5 | 963 | 3.85 |  |  |
+| check-gemini-20261128-111058 | agy | gemini-4-carbon | 2821 | 0.00 | 6214670 | 192734 |
+| check-claude-20261128-111058 | claude | claude-opus-5-5 | 5212 | 7.81 |  |  |
+| readings-20261128-123847 | claude | claude-opus-5-5 | 215 | 0.90 |  |  |
+| planter-gemini-20261128-123847 | agy | gemini-4-hydrogen | 438 | 0.00 | 3350928 | 81416 |
+| points-second-20261128-163047 | agy | gemini-4-carbon | 1366 | 0.00 | 1118602 | 97898 |
+| check-gemini-20261128-165945 | agy | gemini-4-carbon | 2474 | 0.00 | 4637633 | 180465 |
+| check-claude-20261128-165945 | claude | claude-opus-5-5 | 3441 | 3.95 |  |  |
+| stated-20261128-205028 | claude | claude-opus-5-5 | 72 | 0.40 |  |  |
+| check-claude-20261128-205140 | claude | claude-opus-5-5 | 883 | 1.44 |  |  |
+| check-gemini-20261128-205140 | agy | gemini-4-carbon | 1126 | 0.00 | 1100681 | 103060 |
+| check-gemini-20261128-211303 | agy | gemini-4-carbon | 2182 | 0.00 | 6776627 | 64712 |
+
+claude cost: 23.11
+claude runs: 9
+claude seconds: 11659
+gemini gemini-4-carbon runs: 5
+gemini gemini-4-carbon seconds: 9969
+gemini gemini-4-hydrogen runs: 1
+gemini gemini-4-hydrogen seconds: 438

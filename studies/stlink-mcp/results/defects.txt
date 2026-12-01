@@ -1,0 +1,22 @@
+The nineteen defects fixed in stlink-mcp after its commit cf6b9cf of 4 October 2026, each as one sentence, with the commit that fixed it.
+The numbers are labels only. The sentences were written by a helper from the fixes' own messages in the public repository (github.com/dii/stlink-mcp).
+
+Defect 90 (fixed in c6c764b): The MCP SDK dropped an argument no parameter has without a word over stdio: a misspelt length_bytes silently left the default.
+Defect 91 (fixed in 376081d): sample_values and disassemble raised on hex without its 0x prefix ('08000000') and returned no status.
+Defect 92 (fixed in 376081d): locate_fault connected with resets allowed, and a reset loses the fault it looks for.
+Defect 93 (fixed in 376081d): run_firmware connected (possibly resetting the board) before discovering the ELF did not exist.
+Defect 94 (fixed in 376081d): list_probes kept the programmer's error lines only when no probe was listed.
+Defect 95 (fixed in 376081d): A wrong STLINK_MCP_CLT_ROOT started a server whose every tool failed instead of stopping start-up with the reason.
+Defect 96 (fixed in e788258): A failed run_firmware did not say that the GDB server it started had reset and halted the target.
+Defect 97 (fixed in e788258): run_until's refusals after GDB attached did not say the core was halted.
+Defect 98 (fixed in e788258): An exception a tool did not handle (e.g. the programmer timing out in board_state) reached the agent with no status.
+Defect 99 (fixed in e788258): A lower-case probe serial missed the server holding that probe, so a later call could reset beside it.
+Defect 100 (fixed in e788258): release_probe read the core over SWD after a run over JTAG.
+Defect 101 (fixed in e788258): A run that could not be sampled because the server keeps the probe to itself did not say why.
+Defect 102 (fixed in e788258): STLINK_MCP_CLT_ROOT naming an install without GDB did not stop start-up.
+Defect 103 (fixed in e788258): run_firmware's success result did not echo elf_path as the changelog said (minor).
+Defect 104 (fixed in 1374d6b): A relative elf_path or image_path was looked up from the server's own working directory (the README's uv --directory set-up makes that the checkout) and failed as a missing file; ~ was expanded by some tools only (X12).
+Defect 105 (fixed in 1374d6b): board_state given a missing ELF returned program-counter places with no source and no error instead of refusing before connecting (BS8).
+Defect 106 (fixed in 9df2dc9): A GDB server that failed to start left the folder for its log in the temp directory; the suite itself left two per run and three of 193 folders held logs of real failed starts (X13).
+Defect 107 (fixed in 8f906a6): A GDB server refusing the probe's firmware as too old was explained as a closed debug port, sending the reader to the target when the probe was the cause.
+Defect 108 (fixed in c35b2f7): The erase report could read past the end of a part's flash when the part has less flash than a 128 KB block (minor, listed under Changed).

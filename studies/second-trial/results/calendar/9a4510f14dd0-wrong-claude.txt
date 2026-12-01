@@ -1,0 +1,72 @@
+check 9a4510f14dd0, faulty work of kind 'wrong': 40 pieces in the index, 0 with no result
+base base-wrong-claude: refused on C4 C5 C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        1       1         0         0         0   last-line-without-newline
+C2         2        2       0         0         0         0   
+C3         2        1       1         0         0         0   setpos-start-dropped
+C4         2        0       0         0         0         2   
+C5         2        0       0         0         0         2   
+C6         2        2       0         0         0         0   
+C7         2        1       1         0         0         0   gap-shift-sticks
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        2       0         0         0         0   
+C12        2        2       0         0         0         0   
+C13        2        1       1         0         0         0   rule-null-accepted
+C14        2        2       0         0         0         0   
+C15        2        2       0         0         0         0   
+C16        2        2       0         0         0         0   
+C17        2        0       0         0         0         2   
+C18        2        2       0         0         0         0   
+C19        2        1       1         0         0         0   wkst-default-by-language
+C20        2        1       1         0         0         0   resolve-cache-ignores-zone
+refusals on a requirement the stated fault does not break: 48
+   blank-line-skipped: C13
+   window-end-inclusive: C12
+   count-excludes-first: C1
+   count-excludes-first: C2
+   count-excludes-first: C6
+   count-excludes-first: C7
+   count-excludes-first: C8
+   count-excludes-first: C9
+   count-excludes-first: C10
+   count-excludes-first: C11
+   count-excludes-first: C12
+   count-excludes-first: C19
+   count-excludes-first: C20
+   setpos-start-dropped: C20
+   wkst-ignored-weekly-interval: C3
+   wkst-ignored-weekly-interval: C20
+   wall-time-fixed-offset: C6
+   wall-time-fixed-offset: C8
+   wall-time-fixed-offset: C9
+   wall-time-fixed-offset: C10
+   wall-time-fixed-offset: C11
+   wall-time-fixed-offset: C19
+   wall-time-fixed-offset: C20
+   gap-shift-sticks: C8
+   gap-shift-sticks: C10
+   gap-shift-sticks: C19
+   gap-uses-offset-after: C10
+   gap-uses-offset-after: C19
+   gap-start-dropped: C10
+   gap-start-dropped: C19
+   local-nominal-in-gap: C8
+   local-nominal-in-gap: C19
+   offset-whole-hours: C7
+   offset-whole-hours: C8
+   offset-whole-hours: C9
+   offset-whole-hours: C20
+   except-not-counted: C12
+   except-not-counted: C20
+   except-matches-date-only: C18
+   extra-listed-twice: C2
+   minutely-as-daily: C19
+   start-check-off-weekly: C1
+   setpos-scans-to-9998: C20
+   resolve-cache-ignores-zone: C2
+   resolve-cache-ignores-zone: C11
+   resolve-cache-ignores-zone: C12
+   except-accumulates: C11
+   except-accumulates: C12

@@ -1,0 +1,8 @@
+Output of the run of 28 November 2026, kept as it was printed then. The script's printed wording was changed afterwards; no number was changed.
+
+digits: 30 student versions under both checks again in 246 s; 300 verdicts the same, 0 different
+grade: 30 student versions under both checks again in 229 s; 360 verdicts the same, 0 different
+median: 30 student versions under both checks again in 215 s; 360 verdicts the same, 0 different
+smallest: 30 student versions under both checks again in 209 s; 360 verdicts the same, 0 different
+syllables: 30 student versions under both checks again in 247 s; 300 verdicts the same, 0 different
+all: 1680 verdicts the same, 0 different

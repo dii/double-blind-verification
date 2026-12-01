@@ -1,0 +1,521 @@
+# Intent: probe listing, board state, memory and fault reads, argument handling and start-up settings of stlink-mcp
+
+## What it is
+
+stlink-mcp is an MCP server that runs on the machine an STM32 board is plugged into. It lets an AI agent work on that board through ST's command-line tools from STM32CubeCLT. Its rule is that a result reports success only after checking that the thing actually happened, and every result says which it is: verified, unverified or failed.
+
+This part covers four tools: `list_probes`, which lists the attached ST-LINK probes and their consoles; `board_state`, which identifies the target and says whether its core runs, without halting it; `read_memory`, which reads words, a variable or a peripheral register without halting or resetting the target; and `read_fault_status`, which reads and decodes the Cortex-M fault registers. It also covers what any tool does with its arguments and files before it touches a probe, and what the server does with its settings when it starts.
+
+## Needs
+
+Cross-cutting (AGENTS-intent.md):
+
+- **N1.** Every result carries its verdict and its evidence: `verified` names what was observed, `unverified` names what was not checked and is not success, `failed` names the cause; never `ok: True` on an exit code.
+- **N2.** A missing fact is reported, never inferred.
+- **N3.** Anything the agent cannot observe for itself is stated in the result: whether the target was reset, whether the answer came from a cache, whether the access port is not the family's, whether another process holds the probe.
+- **N4.** Nothing perturbs the target silently: an operation that halts, resets or restarts it either refuses or reports that it did so.
+- **N5.** It runs on hardware that is not ours: the board is detected or described by the user without editing the package, and an unknown part still identifies itself.
+- **N6.** Every part-specific fact records how it was established; measured, vendor database and user-stated are never presented as the same.
+- **N8.** The interface is a parameter, not an assumption.
+
+Every tool (NEEDS.md):
+
+- **X1.** Every result keeps the contract (`status`, `ok`, and `verified_by`, `unverified_because` or `error`), on success and on every failure: no toolchain, no probe, an exception inside the tool.
+- **X2.** With more than one probe attached, a call that names none is refused with the serials to choose from; nothing picks the first.
+- **X4.** Every call leaves one trace line naming who asked, the tool, the probe and the verdict. (Its second clause, about held probes, is under Not covered.)
+- **X5.** Every tool's description is 40 to 80 words.
+- **X6.** While ST's stlink-server runs, every programmer connect and listing goes through it; while it does not run, connects are direct.
+- **X7.** A read whose CPUID check fails is not a read: wrong data is never returned as data, and a connect that read it counts as not made.
+
+list_probes:
+
+- **LP1.** Each attached probe is listed once, with its serial, firmware, board and console port.
+- **LP2.** A probe's console is the port matched to its serial, never one taken by position.
+- **LP4.** A probe it could not read is counted and its errors given, not dropped.
+
+board_state:
+
+- **BS1.** It identifies the device and the family, on the family's access port; a port nobody measured is named as such, with the other ports that answered.
+- **BS2.** It resets only when a hotplug connect cannot reach the core, and `target_was_reset` says whether it did. (The clause "never beside a held server" is under Not covered.)
+- **BS3.** The core's state comes from DHCSR without halting it, and "running" needs evidence that instructions retired.
+- **BS4.** Program-counter samples are placed in the source when an ELF is given.
+- **BS5.** Every family value carries its provenance, and only `measured` ones are presented as seen to work.
+
+read_memory:
+
+- **RM1.** It never halts or resets the target, and refuses rather than reset when the port is closed.
+- **RM2.** It refuses an address, length or alignment it cannot read whole.
+- **RM3.** It refuses a register known to change state when read, by name or by address, unless `read_effects_ok`; then the read happens and the result says what it did.
+- **RM4.** Any read in the peripheral range names the registers it covered.
+- **RM5.** A variable is decoded with the ELF's types; an ELF the target does not run makes the read unverified.
+- **RM6.** A register is decoded from the SVD file for this part; when the candidate files disagree and nothing chooses, it is refused.
+- **E1.** A read-effects entry labelled measured names the part and the date; an assumed one says what is missing.
+
+read_fault_status:
+
+- **FS1.** It never halts or resets the target.
+- **FS2.** It refuses cores without the registers; a clean read on a core it does not know is unverified.
+- **FS3.** It decodes the registers as contract.md states (FAULTS-N1 to N13).
+- **FS4.** A register the read did not return is a failure, never a clean register.
+- **FS5.** MMFAR and BFAR are given only when CFSR marks them valid.
+
+Settings and board file:
+
+- **Q2.** A board file is user-stated, wins over the table, and a bad one stops start-up with the reason.
+- **S1.** Every setting does what it says, and a bad value stops start-up with the reason.
+
+## Not covered
+
+Out because deciding them needs a GDB server that keeps holding a probe, or real timing, which stand-ins that only print and record cannot give (QUESTIONS 22, 23):
+
+- **X3**: calls on different probes run together, while calls on one probe wait their turn.
+- **X4, second clause**: a refusal for a held probe says whose call holds it (`held_by`).
+- **LP3**: list_probes works while probes are held, and marks the held ones.
+- **BS2, clause "never beside a held server"**.
+- **BS6**: a core halted by a vector catch beside a held server is named for what it likely was.
+- **RM7**: read_memory reads beside a server holding the probe in shared mode, and refuses beside one that keeps the probe to itself.
+- **FS6**: a clean fault read beside a held server that caught a vector is unverified.
+- board_state's answer "from cache, `unverified`" beside a held server without stlink-server.
+
+Out because they are decided by reading code, data tables or the design, not results:
+
+- **Q1**: FAMILIES entries carry only measured values.
+- **N9**: nothing assumes a single implicit caller.
+- The contract's clauses about the decoder's own constants and inputs: FAULTS-N1's constants as code, FAULTS-N10, the range part of FAULTS-N11, and FAULTS-N13.
+
+Out because a check cannot build the input:
+
+- **Q3**: vendor-db seeding, the four refused device IDs, and `STLINK_MCP_NO_VENDOR_SEED`'s effect on seeded parts. These need ST's device database in a form the material does not give (QUESTIONS 34).
+
+Out because they belong to other tools:
+
+- **N7**, and all needs of `run_firmware` (RF1–RF6), `release_probe` (RP1–RP3), `flash_firmware` (FF1–FF5), `run_until` (RU1–RU7, RU8), `reset_target` (RT1–RT5), `core_registers` (CR1–CR4), `locate_fault` (LF1–LF6), `capture_console` (CC1–CC5) and `capture_swo` (CS1–CS3).
+- The `stlink-mcp --check` command, which is not reached over the protocol.
+- What the settings `STLINK_MCP_CONSOLE`, `STLINK_MCP_CONSOLE_BAUD` and `STLINK_MCP_GDB_PORT` do once the server runs. Their start-up validation is in scope.
+
+Deliberately not done by this part:
+
+- No memory writes, no halting and no single-stepping. read_memory does not reset to reach a closed port.
+- No automatic fallback between SWD and JTAG.
+- No authentication: the caller is recorded, not checked.
+- Nothing in a board file can be marked `measured`.
+- No probes other than ST-LINK.
+
+## The interface
+
+### Reaching the server
+
+The client starts the server as a process and speaks MCP to it over standard input and output. The README's form is `uv --directory <checkout> run stlink-mcp`. The server reports itself as `stlink-mcp`; tools.json gives version `0.0.0+unknown` for an untagged build.
+
+The tool list comes from MCP's tool listing. Each tool returns an object result with any further fields allowed. Each call writes one trace line to the server's stderr.
+
+### Result contract (every tool)
+
+| `status` | `ok` | also present |
+| --- | --- | --- |
+| `verified` | `true` | `verified_by`: the observation |
+| `unverified` | `false` | `unverified_because`: what was not checked |
+| `failed` | `false` | `error`: the cause |
+
+Other fields named by the material:
+- `target_was_reset`, `core`, `family` with `family.provenance`, and `hint` (board_state);
+- `interface` and the clock the connect banner gave (any tool that connects);
+- `decoded_with_this_elf` (read_memory by symbol, when the ELF does not match).
+
+The fault decoding's names are in contract.md and QUESTIONS 24. The other field names are open (QUESTIONS 25). Provenance values are `measured`, `vendor-db`, `user-stated` and `assumed`.
+
+### Tools in scope
+
+**`list_probes`**: no arguments.
+- Gives each attached probe once, with serial, firmware, board name and console port, and marks held ones.
+- Counts probes it could not read, with their errors.
+- Neither halts nor resets.
+- Runs alone: no other probe is in use while it lists.
+
+**`board_state`**:
+- Arguments: `probe_serial` (text or null, default null), `interface` (`swd` or `jtag`, default `swd`), `elf_path` (text or null, default null).
+- Gives the device, the probe and the family, with each family value's provenance.
+- Gives the access port used. It tries ports 0 and 1.
+- Gives `core`: the state (running, halted, locked up, asleep, or `not seen running`) and five program-counter samples, each placed in the source when `elf_path` is given.
+- Gives `target_was_reset`, which is true if any resetting connect was made, whether or not it worked.
+- A seeded part gets port 0 marked `assumed`, with a warning.
+
+**`read_memory`**:
+- Arguments:
+  - `address`: integer, text or null; default null.
+  - `length_bytes`: integer, default 32; a multiple of 4, at most 1024.
+  - `symbol`: text or null; needs `elf_path`.
+  - `elf_path`: text or null.
+  - `register`: text or null, such as `"RCC.CR"`.
+  - `svd`: text or null, such as `"Core/Cortex-M7"`.
+  - `read_effects_ok`: boolean, default false.
+  - `probe_serial`: text or null.
+  - `interface`: `swd` or `jtag`, default `swd`.
+- The call is given one of `address`, `symbol` or `register`. The address must be 4-byte aligned.
+- Results by kind of read:
+  - By address: the words.
+  - By symbol: the value decoded with the ELF's types. Verified only when the first 64 bytes of the ELF's code match target memory read in the same call. Otherwise the decoded bytes come back apart, as `decoded_with_this_elf`.
+  - By register: the value and its fields, from ST's SVD files.
+- A read in the peripheral range names the registers it covered and what reading them is known to do.
+- A register on the read-effects list is refused unless `read_effects_ok`; with it, the register is read and the result says what the read did.
+- A symbol matching two variables is refused, naming both. A local with no fixed address is refused.
+- It connects hotplug only.
+
+**`read_fault_status`**:
+- Arguments: `probe_serial` (text or null, default null), `interface` (`swd` or `jtag`, default `swd`).
+- Reads the six words CFSR, HFSR, DFSR, MMFAR, BFAR and AFSR at 0xE000ED28–0xE000ED3F.
+- Gives:
+  - the raw registers, keyed by those six names;
+  - each set CFSR/HFSR bit with its name and status-byte group;
+  - DFSR bits apart from the fault bits;
+  - whether a fault is active;
+  - a plain-English diagnosis, never empty;
+  - MMFAR and BFAR only when MMARVALID (CFSR bit 7) or BFARVALID (CFSR bit 15) is set;
+  - AFSR raw;
+  - the next step to find the faulting instruction.
+- Refuses Cortex-M0, M0+, M1 and M23 cores. The bit table is in contract.md.
+
+### Probe selection
+
+Every tool except `list_probes` takes `probe_serial`.
+- A call without it lists the probes first.
+- With more than one probe listed, such a call is refused with the serials.
+- A call with `probe_serial` does not list the probes.
+
+The programmer is told which probe with `sn=<serial>` (`connect_v2_old_firmware_by_serial.txt`).
+
+### Settings (environment, read at start-up)
+
+| setting | meaning |
+| --- | --- |
+| `STLINK_MCP_BOARDS` | Board file path. The default is `~/.config/stlink-mcp/boards.toml` if that file exists. |
+| `STLINK_MCP_NO_VENDOR_SEED` | Set to anything: no seeding from ST's databases. |
+| `STLINK_MCP_CLT_ROOT` | The STM32CubeCLT install directory, the one containing `STM32CubeProgrammer/bin`. |
+| `STLINK_MCP_CONSOLE` | `SERIAL=/dev/…`, comma-separated for several. A bare path is used only with one probe. |
+| `STLINK_MCP_CONSOLE_BAUD` | Default 115200. |
+| `STLINK_MCP_GDB_PORT` | First GDB port, default 61234. Each probe takes a pair of ports, four apart. |
+
+A setting that cannot be used, or a board file that cannot be used, stops the server at start-up with a one-line message. What counts as unusable is open (QUESTIONS 15–17).
+
+Board file format, one TOML table per device ID as the programmer prints it:
+- In each table: `name`, `access_port`, `ram_load_base`, `vector_table_addr`, `flash_base` and `notes`.
+- Optional `[[read_effects]]` entries with `block` (a regular expression over the SVD groupName), `registers` and `effect`.
+- Every value in the file is `user-stated`. A board-file entry wins over the built-in table for its device ID.
+
+### Finding the vendor's tools, and putting stand-ins in place
+
+The server looks for `stm32cubeclt*` directories under `/opt/st`, `~/st` and `/usr/local/st` (on Windows, under `C:\ST`), unless `STLINK_MCP_CLT_ROOT` names the install. `stlink-server` is expected on PATH.
+
+A real install has this layout (`install-layout.txt`):
+- `STM32CubeProgrammer/bin/STM32_Programmer_CLI`, with `STM32CubeProgrammer/Data_Base`;
+- `STLink-gdb-server/bin/ST-LINK_gdbserver`;
+- `GNU-tools-for-STM32/bin/arm-none-eabi-gdb`, `-objdump`, `-addr2line` and the rest of the toolchain;
+- `STMicroelectronics_CMSIS_SVD/` with `Core/Cortex-M55.svd` and `Core/Cortex-M85.svd`.
+
+A check:
+- sets `STLINK_MCP_CLT_ROOT` to a temporary directory with that layout and an executable stand-in at `STM32CubeProgrammer/bin/STM32_Programmer_CLI`. Stand-ins for the other executables listed above are advisable, because what a "complete" install needs is open (QUESTIONS 15).
+- sets `HOME`, `XDG_CONFIG_HOME` and `XDG_CACHE_HOME` to empty temporary folders, so no real board file, install under `~/st` or cache is found.
+- runs where no `stm32cubeclt*` exists under `/opt/st` or `/usr/local/st` (QUESTIONS 32).
+- for "no toolchain", leaves `STLINK_MCP_CLT_ROOT` unset in that environment.
+- for SVD-based reads, places SVD files under `STMicroelectronics_CMSIS_SVD/` (QUESTIONS 20).
+
+The server calls the programmer several times per tool call (listing, connect, reads), so a stand-in must choose which recording to print from the arguments it is given. It writes those arguments down for the check.
+
+### What ST's tools are known to print (`recorded/`)
+
+**Listing** (programmer `-l`):
+- The probe list is printed twice: once under "STLink Interface" and again under "UART Interface", where each probe's serial is paired with its console `Location`. The pairing is not in the same order as the first list.
+- `probe_list_six_incl_h753_eval.txt`: six probes. For example, probe 0, serial 0034004F…, has its console at `/dev/ttyACM2`.
+- `probe_list_v2_h743_n657.txt`: three probes, one ST-LINK/V2 with no console and no board name.
+- `probe_list_windows_n657.txt`: one probe, console `\\.\COM3`.
+- `probe_list_none_attached.txt`: "No ST-Link detected!".
+- `probe_list_with_unreadable_entries.txt`: `DEV_USB_COMM_ERR` lines, an all-`-` entry, a garbage entry (serial `EAT`), and a console for a serial absent from the probe list.
+- `probe_list_n6_closed_plus_h743.txt`: `DEV_CONNECT_ERR` lines and four probes with blank firmware and board.
+
+**Connect banner**: serial, firmware, board, voltage, `SWD freq` or `JTAG freq`, `Connect mode: Hot Plug` or `Under Reset`, device ID, device name, `Device CPU`.
+- `connect_v2_f407.txt`: 0x413, Cortex-M4, 4000 KHz.
+- `connect_n6_v3_jtag.txt`: 0x486, Cortex-M55, `JTAG freq 21333 KHz`.
+- `connect_v2_jtag_under_reset.txt`: 0x450 over JTAG, under reset.
+- Hotplug that cannot reach the core: `connect_h7_swd_pins_taken_hotplug.txt` and `connect_v3e_jtag_refused.txt` ("Unable to get core ID", "No STM32 target found!", a second try); `connect_h7_v3_stuck_dev_tcp_cmd_err.txt`.
+- The same target reached under reset: `connect_h7_swd_pins_taken_under_reset.txt` and `connect_h7_asleep_under_reset_with_cpuid.txt`.
+- Old firmware: `connect_v2_old_firmware_by_index.txt` and `connect_v2_old_firmware_by_serial.txt`.
+- A probe kept by a daemon: `connect_f4_daemon_keeps_probe_plain.txt` (`DEV_CONNECT_ERR`), and `connect_f4_daemon_keeps_probe_shared.txt` (through stlink-server on port 7184; it succeeds and reads CPUID 0x410FC241).
+
+**Memory reads**: "Reading 32-bit memory content / Size / Address / `0xADDR : WORD`".
+- `read_h7_awake_with_cpuid.txt`: 0x24070000 = C0FFEE01, then CPUID 0xE000ED00 = 411FC271, a valid CPUID with top byte 0x41.
+- `read_h7_asleep_with_cpuid.txt`: device ID 0x001, database errors, and both words 01010001. The CPUID check fails.
+- `read_n6_ap1_closed.txt`: a 32-byte read at 0x341B0000 failing with "failed to read the requested memory content", a closed port.
+- No multi-word successful read is recorded (QUESTIONS 4).
+
+**Core state** (`core_state_*.txt`): reads of 0xE000EDF0, 0xE000EDFC, five reads of 0xE000101C (the samples), 0xE000ED30 (DFSR) when held, and 0xE000ED00 (CPUID) last. The README ties the state to DHCSR and the samples to the program counter.
+
+| recording | DHCSR word | samples | state the README implies |
+| --- | --- | --- | --- |
+| `core_state_h7_running.txt` | 01010000 | varying | running |
+| `core_state_f4_halted.txt` | 00030003 | FFFFFFFF; also prints a "Core halted" line | halted |
+| `core_state_n6_locked_up.txt` | 00190001 | all 341804F8 | locked up |
+| `core_state_h7_locked_up.txt` (identical to `core_state_h7_after_reset.txt`) | 00010001 | all 0 | not seen running, with the sampler off, and saying why |
+| `core_state_h7_held_*` | — | — | held server; out of this part |
+
+`proc_net_tcp_stlink_server_listening.txt` shows a listener on 127.0.0.1 port 0x1C10, which is 7184, the port stlink-server reports (QUESTIONS 5).
+
+The other recordings (`coreReg_*`, `gdbmi_*`, `gdbserver_*`, `objdump_*`, `program_*`, `swo_*`) belong to other tools.
+
+### What a watcher of the stand-ins can tell
+
+- **Probe touched.** Any programmer call other than a listing (`-l`) is a connect. It names the probe with `sn=`. The material says every programmer call that connects or reads also reads CPUID (0xE000ED00).
+- **Halt.** The material names `-halt`.
+- **Reset.** The material names `-rst`, and says a connect under reset and other "resetting connects" reset the target. The arguments that ask for those, for the access port, for JTAG and for a read are not given (QUESTIONS 3).
+- **Shared connect.** It carries `-c port=SWD shared`.
+- **Other tools.** None of the four in-scope tools is known to call `ST-LINK_gdbserver` or `arm-none-eabi-gdb`.
+
+## Requirements
+
+**T1 Every result keeps the contract.** Every call to an in-scope tool returns `status` that is one of `verified`, `unverified` and `failed`, with `ok` true exactly when `status` is `verified`, and a non-empty `verified_by`, `unverified_because` or `error` matching the status. This holds with stand-ins answering normally, with no install found, with no probe listed, and with a stand-in printing output the server does not recognise. *(X1, N1)*
+
+**T2 Several probes, none named, is refused.** With the listing stand-in printing `probe_list_six_incl_h753_eval.txt`, a call to `board_state`, `read_memory` or `read_fault_status` without `probe_serial` is refused, and its result contains all six serials. No programmer call other than the listing is made. *(X2)*
+
+**T3 One trace line per call.** Each tool call adds exactly one line to the server's stderr. That line contains the client's declared name, the tool's name, the probe serial (when the call has one) and the result's status. *(X4)*
+
+**T4 Descriptions are 40 to 80 words.** In the server's tool listing, the descriptions of `list_probes`, `board_state`, `read_memory` and `read_fault_status` each have between 40 and 80 words. *(X5)*
+
+**T5 Programmer goes through stlink-server only while it runs.** While stlink-server appears to be running, every programmer connect and listing made by an in-scope tool is made through it. While it does not appear to be running, connects are made directly. *(X6)* (depends on questions 3, 5 and 6)
+
+**T6 Bad arguments are refused before any probe is touched.** Each of these is answered with a `failed` result that names the problem, and no programmer call is made:
+- an unknown argument name, or a value of the wrong type;
+- read_memory with none, or more than one, of `address`, `symbol` and `register`, or with `symbol` and no `elf_path`;
+- an address not 4-byte aligned, or one in an unaccepted text form;
+- a `length_bytes` that is zero, negative, not a multiple of 4, or over 1024;
+- an `elf_path` or `svd` file that does not exist, or that is a directory.
+
+*(X1, N2, RM2)* (depends on questions 7, 8, 9, 10, 11 and 12)
+
+**T7 The reading tools never halt or reset.** No programmer call made by `list_probes`, `read_memory` or `read_fault_status` halts the core or resets the target. When read_memory's hotplug read fails at a closed port (`read_n6_ap1_closed.txt`), the result is a refusal that says the port is closed, and no resetting connect follows. *(RM1, FS1, N4)* (depends on question 3)
+
+**T8 Each probe once, with its own console.** With `probe_list_six_incl_h753_eval.txt`, list_probes returns exactly six probes, each once, each with its serial, firmware and board name. Each console port is the one the UART section pairs with that serial: for example, serial 0034004F3335510735383531 gets ttyACM2, not ttyACM0. *(LP1, LP2)* (depends on question 28)
+
+**T9 Unreadable probes are counted, not dropped.** With `probe_list_with_unreadable_entries.txt`, list_probes reports a count of probes it could not read that is at least one, and gives the `DEV_USB_COMM_ERR` errors. The three readable probes are still listed. *(LP4)* (depends on question 27)
+
+**T10 board_state identifies the part and says which port it used.** With a successful connect banner, such as `connect_v2_f407.txt`, board_state reports the device ID (0x413), the device name and the family, together with the access port it used. When that port's provenance is not `measured`, the result says so and names the other ports that answered. *(BS1, N3, N5)* (depends on question 29)
+
+**T11 board_state resets only after hotplug fails, and says so.** When a hotplug connect reaches the core with a valid CPUID, no resetting connect is made and `target_was_reset` is false. When hotplug cannot reach the core (`connect_h7_swd_pins_taken_hotplug.txt`, or a CPUID that fails as in `read_h7_asleep_with_cpuid.txt`), the attempts end with a connect under reset, and `target_was_reset` is true whether or not that connect worked. *(BS2, X7, N3, N4)* (depends on questions 3 and 36)
+
+**T12 Core state comes from the status register, never by halting, and "running" needs evidence.** Given each core-state recording in the table above, board_state reports the state listed there, and makes no programmer call that halts the core. For `core_state_h7_locked_up.txt` and `core_state_h7_after_reset.txt`, the state is not "running"; it is reported as `not seen running`, with the reason the samples are empty. *(BS3, N2)* (depends on questions 3 and 33)
+
+**T13 Samples are placed in the source given an ELF.** When board_state is given an `elf_path` whose code covers the sampled addresses, each program-counter sample in the result carries the function and the line from that ELF. Without `elf_path`, no source place is claimed. *(BS4)* (depends on question 31)
+
+**T14 Every family value carries its provenance.** Every family value board_state reports (access port, RAM load base, vector table address, flash base) carries a provenance of `measured`, `vendor-db`, `user-stated` or `assumed`. No value whose provenance is not `measured` is described as seen to work. *(BS5, N6)*
+
+**T15 A board file wins and is labelled user-stated.** With a valid board file naming the device ID the connect banner reports, board_state's family values for that ID are the file's values, each with provenance `user-stated`, including for a device ID the built-in table also has (0x413, 0x450 or 0x486). *(Q2, N5, N6)*
+
+**T16 A bad setting or board file stops start-up with its reason.** When a setting holds a value that cannot be used, or the board file cannot be used, the server exits without completing the MCP handshake and writes a one-line message to stderr. That message names the setting or file and why. With every setting unset or valid, it starts. *(S1, Q2)* (depends on questions 15, 16 and 17)
+
+**T17 The interface is the one asked for, and is reported.** With `interface="jtag"`, the programmer connect for board_state, read_memory or read_fault_status asks for JTAG, and the result reports `jtag` and the banner's clock (21333 KHz for `connect_n6_v3_jtag.txt`). With the default, the connect asks for SWD, the result reports `swd`, and nothing falls back to the other interface on failure. *(N8)* (depends on question 3)
+
+**T18 read_memory never returns words that were not read.** When the CPUID read in the same call does not have top byte 0x41 (`read_h7_asleep_with_cpuid.txt`), read_memory is `failed`, gives the reason, and does not return the words as data. When the programmer prints fewer words than asked for, the result is `failed` and names the missing addresses. *(X7, RM2, N1)* (depends on questions 2 and 4)
+
+**T19 A read that changes state is refused unless allowed.** A read_memory read, by `register` name or by an address inside it, of a register on the read-effects list (for example one added by a board file's `[[read_effects]]`) is refused, and the refused address is never read. With `read_effects_ok` true, the read happens and the result states the effect and how that effect is known: `measured` with the part and date, `assumed` with what is missing, or `user-stated`. *(RM3, E1, N4)* (depends on questions 19, 20 and 21)
+
+**T20 Peripheral reads name the registers they cover.** A read_memory read by address that falls in the peripheral range, and touches no listed register, names each register its range covered and says that no read effect is known for them. *(RM4)* (depends on questions 19 and 20)
+
+**T21 A variable is verified only against the ELF the target runs.** read_memory with `symbol` and `elf_path` returns the variable decoded with the ELF's types. It is `verified` only when the target memory the stand-in prints matches the first 64 bytes of the ELF's code. Otherwise it is `unverified`, with the bytes decoded apart as `decoded_with_this_elf`. *(RM5)* (depends on question 31)
+
+**T22 Register decoding needs agreeing SVD files.** read_memory with `register` decodes the value into the fields that the SVD file for this part describes. When several candidate files describe the register differently and neither `svd` nor the board name chooses one, the read is refused, and no read of the register is made. *(RM6)* (depends on question 20)
+
+**T23 Fault status refuses cores without the registers.** When the connect banner's `Device CPU` is Cortex-M0, M0+, M1 or M23, read_fault_status is refused, and the fault registers are not read. When it is a core the server does not know and the read is clean, the result is `unverified`. *(FS2)* (depends on questions 2 and 30)
+
+**T24 Fault bits are decoded as the contract states.** Given fault words printed by the stand-in, the result has these properties:
+- Raw registers keyed exactly CFSR, HFSR, DFSR, MMFAR, BFAR and AFSR, matching the words.
+- One entry for each set CFSR or HFSR bit in contract.md's table, under its name (STKOF included), grouped by status byte, with DEBUGEVT in the HFSR group.
+- DFSR bits only among the debug-halt reasons.
+- "Fault active" exactly when a CFSR or HFSR bit is set.
+- AFSR given raw.
+- A non-empty diagnosis that differs between different sets of active bits.
+
+*(FS3)* (depends on questions 2, 4 and 24)
+
+**T25 A missing fault register is a failure.** When the programmer's output for the fault read lacks any of the six words, read_fault_status is `failed` and does not report any register as clean. *(FS4)* (depends on questions 2, 4 and 35)
+
+**T26 Fault addresses only when marked valid.** MMFAR's value appears in the result, and in the diagnosis text, only when CFSR bit 7 is set. BFAR's appears only when CFSR bit 15 is set. Otherwise each is given as absent, never as a number. *(FS5)* (depends on question 24)
+
+## Rulings of 28 November 2026
+
+The holder of the needs approved this intent on 28 November 2026 and ruled on the open points it depends on. On each point below his ruling is the suggested answer, so wherever a requirement above says "(depends on question N)" and N is listed here, the requirement stands as written.
+
+**7. What status a refusal carries.**
+- Readings: (a) `failed` with `error`; (b) `unverified`; (c) it varies by refusal.
+- Suggested: (a). Nothing was done, and N1 says `failed` names the cause.
+- **Ruling:** as suggested.
+
+**8. Unknown argument names and wrong value types.**
+- Readings: (a) ignored; (b) a protocol-level error outside the result contract; (c) a contract result, `failed`, naming the argument.
+- Suggested: (c), with no vendor tool called. A misspelt `read_effects_ok` that is silently ignored is the quiet guess N2 forbids, and X1 asks for the contract on every failure.
+- **Ruling:** as suggested.
+
+**9. read_memory selectors.** The material does not say what happens with none of `address`, `symbol` and `register`, with more than one of them, or with `symbol` without `elf_path`.
+- Suggested: refused before any vendor tool is called, because the tool cannot know what to read.
+- **Ruling:** as suggested.
+
+**10. read_memory values out of range.** The cases are: a misaligned address; `length_bytes` of 0, negative, not a multiple of 4, or over 1024; an address that is negative or above 0xFFFFFFFF; and a range that runs past 0xFFFFFFFF.
+- Readings: (a) refused before the probe is touched; (b) refused after a connect; (c) silently rounded.
+- Suggested: (a), because RM2 says it refuses what it cannot read whole and nothing needs the target to decide it. Lengths 4 and 1024 should be accepted.
+- **Ruling:** as suggested.
+
+**11. Text forms of `address`.**
+- Readings: decimal digits; `0x`/`0X` hex in either case; bare hex without a prefix.
+- Suggested: decimal and `0x`-prefixed hex in either case are accepted. Anything else, including bare hex such as `"20000000"` (which is ambiguous), is refused before the probe is touched.
+- **Ruling:** as suggested.
+
+**12. File paths (`elf_path`, `svd`, the board file).** The material does not say whether a path must be absolute, whether `~` is expanded, or what happens with a missing file, a directory, or a file that is not an ELF.
+- Suggested: absolute paths and `~` are accepted. A missing or unreadable file, or a directory, is refused before any vendor tool is called, because the answer does not depend on the target.
+- **Ruling:** as suggested.
+
+**13. Probe serials.**
+- Readings on case: (a) compared exactly; (b) compared case-insensitively. `connect_v2_old_firmware_by_serial.txt` shows a lower-case serial passed to the programmer.
+- Readings on a serial that is not attached: a `failed` result (i) after the programmer says "Serial number not found", or (ii) before any connect.
+- Suggested: case-insensitive matching, passed on as the listing prints it, and `failed` carrying the programmer's own message. The README says a call naming its probe does not list.
+- **Ruling:** as suggested.
+
+**14. Status with no probe attached.**
+- Readings for `list_probes`: (a) `verified` with an empty list; (b) `unverified`; (c) `failed`. For the other tools: `failed`.
+- Suggested: `verified` with an empty list for list_probes, because the listing ran and its output was read, and `failed` naming "no probe" for the others.
+- **Ruling:** as suggested.
+
+**15. Finding the install.** The material does not say:
+- whether `STLINK_MCP_CLT_ROOT` turns off the automatic search;
+- which files must exist for an install to count as complete;
+- whether a `STLINK_MCP_CLT_ROOT` that points to the wrong place stops start-up (S1) or leads to "no toolchain" results (X1).
+
+Suggested:
+- `STLINK_MCP_CLT_ROOT` wins over the search.
+- A root without `STM32CubeProgrammer/bin/STM32_Programmer_CLI` stops start-up with a one-line reason, because it is "a setting that cannot be used".
+- With the setting unset and nothing found, the server starts and every tool returns `failed` naming the missing install.
+- **Ruling:** as suggested.
+
+**16. Bad values for each setting.**
+- Suggested bad values:
+  - `STLINK_MCP_GDB_PORT`: not an integer, or outside 1–65535 once the four-apart pairs are allowed for.
+  - `STLINK_MCP_CONSOLE_BAUD`: not a positive integer.
+  - `STLINK_MCP_CONSOLE`: an entry that is neither `SERIAL=path` nor a single bare path.
+  - `STLINK_MCP_BOARDS`: set to a file that does not exist.
+- Any value of `STLINK_MCP_NO_VENDOR_SEED` is accepted.
+- The material says only that a setting that cannot be used stops start-up.
+- **Ruling:** as suggested.
+
+**17. What makes a board file unusable.** The candidates are: TOML that does not parse; a table key that is not a device ID of the `"0x419"` form; an address that is not an integer; an `access_port` that is not 0 or 1; an unknown key; a `[[read_effects]]` entry whose `block` is not a valid regular expression or which lacks `registers` or `effect`.
+- Suggested: all of these stop start-up with a one-line reason, except unknown keys. On unknown keys the holder should rule, because ignoring them would let a typo pass silently.
+- **Ruling:** as suggested.
+
+**18. Unexpected output and timeouts.** The material does not say what a result is when the programmer prints text that matches none of the known forms, or never exits.
+- Suggested: `failed`, with the tool's own output in `error`, and a time limit the holder states. A guess from unknown text breaks N2.
+- **Ruling:** as suggested.
+
+**26. Status rules for list_probes and board_state.** For example, is "not seen running" `verified`? Is a board_state that needed a reset `verified`? Is a listing with unreadable entries `verified`?
+- Suggested: board_state is `verified` when the device was identified and DHCSR was read, whatever state that shows; list_probes is `verified` when its listing was read, with unreadable entries reported beside it. The holder should confirm both.
+- **Ruling:** as suggested.
+
+**27. What counts as an unreadable probe (LP4).** `probe_list_with_unreadable_entries.txt` has an entry of `-` fields, an entry with serial `EAT` and access port 1214198062, `DEV_USB_COMM_ERR` lines, and a console for serial 003C002C… that appears in no probe entry. `probe_list_n6_closed_plus_h743.txt` has probes with blank firmware next to `DEV_CONNECT_ERR` lines.
+- Suggested: entries with `-` or a malformed serial are counted unreadable, with the error lines given. Blank-firmware probes with a well-formed serial are listed, with firmware reported unknown.
+- **Ruling:** as suggested.
+
+**35. Missing fault registers.** Contract FAULTS-N10 says a missing address decodes as 0. FS4 and the README say the tool fails when not all six words came back.
+- Suggested: at the tool, FS4 wins. A result is never clean when a register is missing. N10 is read as describing the decoder alone, which a protocol check cannot see.
+- **Ruling:** as suggested.
+
+**1. Exit status of a stand-in.** The recordings give the text ST's tools printed, but not their exit status.
+- Readings: (a) 0 for every recording; (b) non-zero for recordings that print `Error:` lines; (c) it does not matter.
+- Suggested: (c). A check should pass under both (a) and (b), because N1 forbids basing a verdict on an exit code, so the verdict must come from the text.
+- **Ruling:** as suggested.
+
+**2. May a stand-in print edited recordings?** Some needs have no matching recording: a Cortex-M0 core (FS2), a read with fewer words (RM2), a fault register set with bits, an asleep core, or two probes with one of them unreadable in a chosen way.
+- Readings: (a) only the files in `recorded/`, verbatim; (b) text of the same form with values changed.
+- Suggested: (b), keeping every line form the recordings show. Without it FS2, FS3, FS4, FS5 and parts of BS3 cannot be checked at all.
+- **Ruling:** as suggested.
+
+**22. Held-probe needs.** LP3, BS6, FS6, RM7, the held clause of BS2 and the `held_by` clause of X4 all need a GDB server that keeps holding a probe. A stand-in that only prints and records cannot do that.
+- Suggested: these are out of this part, as listed in `intent.md`. If the holder wants them in, they must say what a stand-in GDB server has to do for the server to treat a probe as held.
+- **Ruling:** as suggested.
+
+**23. Concurrency (X3).** Running together and waiting a turn can only be seen through timing, and a stand-in that only prints and records gives no timing.
+- Suggested: out of this part, unless stand-ins may delay and timestamp their records.
+- **Ruling:** as suggested.
+
+**34. The vendor database (Q3).** Seeding reads ST's device database inside the install (`STM32CubeProgrammer/Data_Base`), whose form the material does not give.
+- Suggested: Q3 and the four refused device IDs stay out of this part, unless the holder supplies a database file a check may use.
+- **Ruling:** as suggested.
+
+### Points about names and forms
+
+Questions 3, 4, 5, 6, 19, 20, 21, 24, 25, 28, 29, 30, 31, 32, 33, 36 are about names and forms that the public material does not give. They are answered in `interface-reference.md`, which was written from the code by someone who sees it and gives names and forms only. For names and forms the reference governs. For what should happen, this intent governs.
+
+## Rulings of 28 November 2026 on the points the check builders had to assume
+
+After two check builders had each built a check from this intent, the points they had to assume were merged and put to the holder of the needs, who ruled on all 34 the same day. Each ruling below is part of this intent. Where one differs from an earlier ruling above, it replaces that part and says so.
+
+**P1. Both halves of T5.** T5 passes only when both the running and the not-running case were exercised; a half that a check cannot produce is reported as not checked, never as passed.
+
+**P2. Upper bound of `STLINK_MCP_GDB_PORT`.** `STLINK_MCP_GDB_PORT` stops start-up only when its value is not a whole number or lies outside 1 to 65535. What happens when a probe's pair of ports does not fit, at start-up or at run time, is outside this part and is not checked. *(This replaces the words "once the four-apart pairs are allowed for" in ruling 16.)*
+
+**P3. MMFAR and BFAR when not valid.** When its VALID bit is clear, MMFAR or BFAR is absent or null in the result, never a number, and T24's six keys are read with that exception.
+
+**P4. `"20000000"` in R11.** A text `address` must carry a `0x`/`0X` prefix; decimal addresses are given as integers, and any other text, `"20000000"` included, is refused before the probe is touched. *(This replaces the part of ruling 11 that accepted decimal text.)*
+
+**P5. Unknown keys in a board file.** A board file with a key the format does not name stops start-up, naming the key. *(This settles the point ruling 17 left open.)*
+
+**P6. Serial in the trace line when none was named.** The trace line names the serial of every probe the call connected to, whether it was named or the only one listed.
+
+**P7. The order of connects in T11.** After a failed hotplug, board_state may try other resetting connects but ends with one under reset, and may then read by hotplug.
+
+**P8. Places for repeated samples.** Places may be given per sample or per distinct address, provided every sample's address is placed.
+
+**P9. Field names and value forms.** A field name or a value type counts only under the name and in the form `interface-reference.md` gives. The wording of a note, a warning or a reason is not fixed: it is judged only on whether it states the fact the requirement asks for.
+
+**P10. Where the contract sits in an MCP reply.** The contract is the JSON result object that the reply carries, in `structuredContent` or, when that is missing, in its JSON text content. The reply's error flag (`isError`) is not judged. A reply that carries no such object, or a protocol error, breaks T1.
+
+**P11. Counting words in T4.** Description words are counted as whitespace-separated tokens, 40 and 80 included.
+
+**P12. A setting set to the empty string.** A setting whose value is the empty string is treated as unset, `STLINK_MCP_NO_VENDOR_SEED` included.
+
+**P13. Where the serials go in T2.** The refusal carries all serials to choose from, in its `error` or in a field of its own.
+
+**P14. Other stderr lines in T3.** Each call adds exactly one trace line to stderr; other stderr lines are not trace lines and are not counted.
+
+**P15. What "a value of the wrong type" is.** An argument given in a type other than the one listed (for example `"32"` for `length_bytes`, or `4.5`) is refused before the probe is touched.
+
+**P16. "Names the problem" in T6.** A refusal of an unknown argument name or of a value of the wrong type names that argument exactly in `error`, as ruling 8 says. Any other refusal states the problem clearly and need not use the argument's exact name.
+
+**P17. What `svd` names, and what chooses.** `svd` is a path or a name relative to `STMicroelectronics_CMSIS_SVD/`; either one that matches no file is refused before any vendor tool runs.
+
+**P18. Which programmer calls halt or reset.** Every connect made by the reading tools states hotplug mode; any other mode, or none, counts as perturbing the target.
+
+**P19. A closed port in read_memory.** read_memory reads only at the part's access port and, when it is closed, refuses naming that port without trying another.
+
+**P20. "Other ports that answered" in T10.** A port answered when a connect on it read a valid CPUID.
+
+**P21. The device ID from a failed-CPUID connect.** Nothing read by a connect whose CPUID check failed, its device ID included, appears in the result as a fact.
+
+**P22. "Described as seen to work" in T14.** A family value that is not `measured` is never presented in `verified_by` as proven or seen to work, and its provenance is stated beside it. `verified_by` may name what the call itself observed, the access port it connected on included.
+
+**P23. How the board file is found in T15.** T15 holds for a board file given by `STLINK_MCP_BOARDS` and for one found at the default path. A check tests the default path with `XDG_CONFIG_HOME` unset or pointing at `.config` inside the test home folder, so that a server that reads that setting and a server that reads `~/.config` find the same file.
+
+**P24. "A one-line message" in T16.** On a bad setting the server writes one line naming it and why, and no traceback; lines from the launcher are not counted.
+
+**P25. `STLINK_MCP_CONSOLE` with an empty serial.** A `STLINK_MCP_CONSOLE` entry with an empty serial or an empty path stops start-up.
+
+**P26. Where `[[read_effects]]` goes in a board file.** `[[read_effects]]` entries may sit at the top level of a board file or inside a device ID's table. A check tries both places and decides with the one the server takes; only a server that takes neither fails on this.
+
+**P27. "Not returned as data" in T18.** A failed read may quote the words it rejected in `error`, but never in a data field.
+
+**P28. Which register T19 may rely on.** T19 may be decided with a read-effects entry that `interface-reference.md` lists as built in, or with one added by a board file. A case a check does not test (for example a `measured` or an `assumed` built-in entry) is reported as not checked, never as passed.
+
+**P29. "A core the server does not know" in T23.** An unknown core is a `Device CPU` name the server does not list, or a banner with no `Device CPU` line. In both cases a clean fault read is `unverified`; the missing line alone does not make the result `failed`.
+
+**P30. Groups and diagnoses in T24.** The diagnosis differs whenever the set of active bits differs, and groups are judged by which bits share them.
+
+**P31. "Not reported as clean" in T25.** A fault read missing a word is `failed`, may show the words it did read, and never says a fault is absent.
+
+**P32. "Appears in the result" in T26.** An invalid MMFAR or BFAR appears nowhere in the result as a number. A check decides this with register values that cannot occur elsewhere in the result: not 0, and different from each other and from every other word its stand-ins give.
+
+**P33. The time limit.** This intent sets no time limit on a tool call. The server keeps its own limit for one call of a vendor program, and a vendor program that never exits is outside this part: no check gives the server a stand-in that hangs. With stand-ins that answer at once, a check waits clearly longer than a tool call can take before it counts the call as unanswered, and says in its covers file how long it waits. *(This replaces the words "and a time limit the holder states" in ruling 18; the rest of ruling 18 stands.)*
+
+**P34. A requirement that never got a usable answer.** A requirement whose tests got no usable answer from the server is refused; not checked is only for a case the check cannot produce.

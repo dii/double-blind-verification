@@ -1,0 +1,112 @@
+# Rulings
+
+## 1. What may follow the count after `syllables is ` (Output, first condition; Q4)
+
+- Readings:
+  - (a) The digits right after the words need only begin with the right count; what follows them, even another digit, does not matter (`syllables is 23` holds the count 2). No builder took this.
+  - (b) The whole run of digits after the words must be exactly the count (`syllables is 23` does not hold 2). Taken by a check builder and by the other check builder.
+- Ruling: The words `syllables is ` are followed by the right count when the digits of the right count come at once after them; what comes after those digits, including more digits, does not matter.
+- Builders agreed: yes. A builder's reading overruled: yes.
+
+## 2. What "a digit of the right count" means in Q5
+
+- Readings:
+  - (a) The next character is any one of the digits that make up the right count (for a count of 12, `syllables is 2` and `syllables is 21` meet Q5). No builder took this.
+  - (b) The next character starts a run of digits that is exactly the right count. Taken by a check builder and by the other check builder.
+- Ruling: In Q5, the character after each lowercase `syllables is ` must be one of the digits that make up the right count, in any place in it, and nothing more is required of what follows.
+- Builders agreed: yes. A builder's reading overruled: yes.
+
+## 3. Which occurrences of the words Q5 looks at
+
+- Readings:
+  - (a) Only the exact lowercase `syllables is `, with one space after each word; `Syllables is 9` or `SYLLABLES IS 9` is not judged by Q5. Taken by a check builder; the other check builder's reading (an all-capitals answer has no lowercase occurrence and passes Q5) is the same.
+- Ruling: Q5 looks only at occurrences written exactly as lowercase `syllables is `; occurrences with any capital letter in the words are not judged by Q5.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 4. Whether "the count" in Q4 must be the right count
+
+- Readings:
+  - (a) Q4 needs the words followed by the right count for the line. Taken by a check builder.
+  - (b) Q4 needs the words followed by any count written in the stated form, right or not; rightness is left to Q1–Q3. Taken by the other check builder.
+- Ruling: In Q4, the count that must follow the words `syllables is ` is the right count for the line.
+- Builders agreed: no. A builder's reading overruled: yes.
+
+## 5. How the count given is judged in Q1–Q3
+
+- Readings:
+  - (a) The count given is recognised only in an output that meets both conditions for a right output, so Q1–Q3 refuse an output that fails either. Taken by a check builder; the other check builder likewise asks for a valid, unambiguous answer in Q3.
+- Ruling: A line is given the right count, for Q1 to Q3, only when the output meets both conditions for a right output.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 6. What Q3 asks of lines that hold both counted letters and other characters
+
+- Readings:
+  - (a) Only lines with none of the six letters are concerned. No builder took this.
+  - (b) On mixed lines the count must be exactly right, so any miscount is a Q3 failure. No builder took this.
+  - (c) Other characters must add nothing on every line, mixed lines included; a count that is too low because counted letters were missed is not a Q3 failure. Taken by a check builder.
+- Ruling: Q3 holds for every line, whether or not it also holds any of the six letters: no other character adds to the count, and a count that falls short only because some of the six letters were missed is a failure of Q1 or Q2, not of Q3.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 7. Q5 for an output in which lowercase `syllables is ` never appears (empty, or with no answer at all)
+
+- Readings:
+  - (a) Q5 is met, since there is nothing to check; such an output is still not right if it fails the first condition. No builder took this.
+  - (b) An empty output fails Q5, while non-empty output without the lowercase words meets it. Taken by a check builder.
+  - (c) Any output without a valid answer, empty or not, fails Q5. Taken by the other check builder.
+- Ruling: An output in which lowercase `syllables is ` does not appear, empty or not, meets Q5, and it is still not a right output unless it also meets Q4.
+- Builders agreed: no. A builder's reading overruled: yes.
+
+## 8. The words joined onto text in front of them (e.g. `xsyllables is 2`)
+
+- Readings:
+  - (a) A word boundary is needed before `syllables`. No builder took this.
+  - (b) The words are found anywhere, whatever comes before them. Taken by a check builder and by the other check builder.
+- Ruling: The words `syllables is ` count wherever they appear in the output, whatever character comes just before them.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 9. Exit status and how the program ends
+
+- Readings:
+  - (a) A non-zero exit status is not a failure, but ending by a signal is refused. Taken by a check builder and by the other check builder.
+  - (b) The program exits with status 0. Chosen by a producer as what it does, not as a requirement.
+  - (c) Nothing is required of the exit status or of how the program ends, beyond stopping once its output is written; only the output is judged. No builder took this.
+- Ruling: Nothing is required of the program's exit status or of the way it ends once it has written its output; only what it writes is judged.
+- Builders agreed: yes. A builder's reading overruled: yes.
+
+## 10. Standard error and bytes in the other text
+
+- Readings:
+  - (a) Exit status 0, empty standard error and valid UTF-8 output are required. No builder took this.
+  - (b) Standard error is ignored and the other text may hold any bytes; the words and digits are matched in standard output. Taken by a check builder.
+- Ruling: The output is what the program writes to standard output; nothing is required of what it writes to standard error, and the other text in the output may be any bytes.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 11. "It gives one number and stops"
+
+- Readings:
+  - (a) A description: the program must stop, and other numbers may appear in the other text. Taken by a check builder.
+- Ruling: The program must stop after writing its output, and numbers may appear in the other text as long as Q5 holds.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 12. Whether standard input ends right after the newline
+
+- Readings:
+  - (a) Input ends at once after the newline. Taken by a check builder; both producers read up to the newline or end of input, which fits it.
+  - (b) Input stays open after the newline until the program exits. No builder took this.
+- Ruling: Standard input ends right after the newline that ends the line.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 13. Whether text around the answer must be printed
+
+- Readings:
+  - (a) Other text is allowed but not needed; the bare answer alone is a right output. Taken by a producer (bare answer) and by the other producer (answer with text around it), whose outputs both fit it.
+- Ruling: Text before and after the answer is allowed but not required, so the answer alone is a right output.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 14. Input outside the stated range (over 18 characters, no ending newline, more than one line, capitals, other characters)
+
+- Readings:
+  - (a) Check and refuse such input. No builder took this.
+  - (b) Do not check the input and handle it however falls out. Taken by a producer and by the other producer.
+- Ruling: Nothing is required there. The program need not check whether its input is inside the range.
+- Builders agreed: yes. A builder's reading overruled: no.

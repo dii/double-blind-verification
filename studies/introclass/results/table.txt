@@ -1,0 +1,20 @@
+| Assignment | Check | Wrong versions refused | Planted copies refused | Passes count on | Real catch | Wrong refusals | Escapes | Set apart |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| median | Claude's | 33/35 (94%) | 70/72 (97%) | 4 of 6 | 205/206 (100%) | 0/26 (0%) | 1 | none |
+| median | Gemini's | 34/36 (94%) | 70/72 (97%) | 5 of 6 | 205/206 (100%) | 0/26 (0%) | 1 | none |
+| median | both together | 34/36 (94%) | 70/72 (97%) | 5 of 6 | 205/206 (100%) | 0/26 (0%) | 1 | none |
+| checksum | Claude's | 36/36 (100%) | 70/72 (97%) | 6 of 6 | 68/69 (99%) | 0/0 | 1 | none |
+| syllables | Claude's | 29/30 (97%) | 60/60 (100%) | 5 of 5 | 123/144 (85%) | 0/17 (0%) | 21 | none |
+| checksum | Gemini's | 36/36 (100%) | 71/72 (99%) | 6 of 6 | 69/69 (100%) | 0/0 | 0 | none |
+| checksum | both together | 36/36 (100%) | 71/72 (99%) | 6 of 6 | 69/69 (100%) | 0/0 | 0 | none |
+| grade | Claude's | 36/36 (100%) | 71/72 (99%) | 6 of 6 | 228/228 (100%) | 0/40 (0%) | 0 | none |
+| digits | Claude's | 30/30 (100%) | 60/60 (100%) | 5 of 5 | 216/216 (100%) | 0/20 (0%) | 0 | none |
+| digits | Gemini's | 30/30 (100%) | 60/60 (100%) | 5 of 5 | 216/216 (100%) | 0/20 (0%) | 0 | none |
+| digits | both together | 30/30 (100%) | 60/60 (100%) | 5 of 5 | 216/216 (100%) | 0/20 (0%) | 0 | none |
+| grade | Gemini's | 36/36 (100%) | 72/72 (100%) | 6 of 6 | 228/228 (100%) | 0/40 (0%) | 0 | none |
+| grade | both together | 36/36 (100%) | 72/72 (100%) | 6 of 6 | 228/228 (100%) | 0/40 (0%) | 0 | none |
+| smallest | Claude's | 36/36 (100%) | 72/72 (100%) | 6 of 6 | 164/166 (99%) | 0/11 (0%) | 2 | none |
+| smallest | Gemini's | 36/36 (100%) | 72/72 (100%) | 6 of 6 | 164/166 (99%) | 0/11 (0%) | 2 | none |
+| smallest | both together | 36/36 (100%) | 72/72 (100%) | 6 of 6 | 164/166 (99%) | 0/11 (0%) | 2 | none |
+| syllables | Gemini's | 30/30 (100%) | 60/60 (100%) | 5 of 5 | 123/144 (85%) | 0/17 (0%) | 21 | none |
+| syllables | both together | 30/30 (100%) | 60/60 (100%) | 5 of 5 | 123/144 (85%) | 0/17 (0%) | 21 | none |

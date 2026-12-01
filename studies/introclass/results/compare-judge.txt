@@ -1,0 +1,10 @@
+checksum: 74 pieces judged both ways; 444 verdicts the same, 0 different, on 0 pieces
+digits: 30 pieces judged both ways; 145 verdicts the same, 5 different, on 1 pieces
+    student-08c7ea4ac3-015 Q1: does not repeat -> pass; Q2: does not repeat -> pass; Q3: does not repeat -> pass; Q4: does not repeat -> pass; Q5: does not repeat -> pass
+grade: 144 pieces judged both ways; 862 verdicts the same, 2 different, on 2 pieces
+    student-5b504b3547-002 Q6: does not repeat -> pass
+    student-89b1a701f9-005 Q6: does not repeat -> pass
+median: 46 pieces judged both ways; 276 verdicts the same, 0 different, on 0 pieces
+smallest: 35 pieces judged both ways; 210 verdicts the same, 0 different, on 0 pieces
+syllables: 145 pieces judged both ways; 725 verdicts the same, 0 different, on 0 pieces
+all: 474 pieces; 2662 verdicts the same, 7 different

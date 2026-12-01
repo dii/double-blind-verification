@@ -1,0 +1,29 @@
+Verdicts of the four readings on the 16 refusals (30 November 2026)
+
+A: the code broke the intent as it stood. B: the check went beyond the intent. C: the intent is silent or unclear. D: the record cannot tell.
+Rounds 1 and 2 differ only in the brief's format example; see brief.md.
+
+Item Opus 2                            Sonnet 2                          Opus 1                            Sonnet 1                          
+1    A                                 A                                 A                                 A                                 
+2    A (after the rulings), A (after   A                                 A                                 A                                 
+3    A (Claude), A (Gemini)            A                                 A                                 A                                 
+4    A (Claude), A (Gemini)            A                                 A                                 A                                 
+5    A (Claude), A (Gemini)            A                                 A                                 A                                 
+6    A                                 A                                 A                                 A                                 
+7    D                                 D                                 D                                 D                                 
+8    C                                 A                                 C                                 A                                 
+9    A                                 A                                 A                                 A                                 
+10   A                                 D                                 D                                 D                                 
+11   C                                 C                                 C                                 C                                 
+12   A                                 A                                 A                                 A                                 
+13   A                                 A                                 A                                 A                                 
+14   A                                 A                                 A                                 A                                 
+15   A (board_state, T13), D (read_me  A (first case), D (second case)   A (T13), D (T21)                  A (T13), D (T21)                  
+16   A                                 A                                 A                                 A                                 
+
+Counted from round 2, with round 1 beside it:
+- All four readings A: items 1, 2, 3, 4, 5, 6, 9, 12, 13, 14, 16, and the first case of 15 (board_state, T13).
+- All four readings C: item 11.
+- All four readings D: item 7, and the second case of 15 (read_memory, T21).
+- Split: item 8 (Opus C in both rounds, Sonnet A in both); item 10 (D in three readings, A in Opus round 2).
+- No reading gives B for any item.

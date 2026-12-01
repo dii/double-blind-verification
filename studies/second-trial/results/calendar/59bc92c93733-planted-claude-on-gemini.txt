@@ -1,0 +1,74 @@
+check 59bc92c93733, faulty work of kind 'planted': 40 pieces in the index, 0 with no result
+base work-gemini-h1: refused on C1 C4 C5 C12
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        0       0         0         0         2   
+C2         2        1       1         0         0         0   c2-west-first-day-lost
+C3         2        1       1         0         0         0   c3-no-rule-start-dropped-with-extra
+C4         2        0       0         0         0         2   
+C5         2        0       0         0         0         2   
+C6         2        2       0         0         0         0   
+C7         2        1       1         0         0         0   c7-seconds-dropped
+C8         2        2       0         0         0         0   
+C9         2        1       1         0         0         0   c9-dublin-negative-dst
+C10        2        2       0         0         0         0   
+C11        2        1       1         0         0         0   c11-except-in-gap-ignored
+C12        2        0       0         0         0         2   
+C13        2        1       1         0         0         0   c13-null-rule-accepted
+C14        2        2       0         0         0         0   
+C15        2        2       0         0         0         0   
+C16        2        1       1         0         0         0   c16-until-before-start-unchecked
+C17        2        2       0         0         0         0   
+C18        2        1       1         0         0         0   c18-window-3653-days
+C19        2        1       1         0         0         0   c19-year-limit-machine-zone
+C20        2        0       2         0         0         0   c20-cache-ignores-except, c20-unknown-fields-unordered
+faults a planter says the work already has (not counted above): 4
+   already-nested-json-crash: C1 refuse
+   already-huge-interval-crash: C1 refuse
+   already-newline-in-date: C13 pass
+   already-unicode-upper-rule: C14 pass
+refusals on a requirement the stated fault does not break: 45
+   c1-blank-line-dropped: C13
+   c1-blank-line-dropped: C20
+   c1-cr-splits-line: C17
+   c2-from-exclusive: C3
+   c2-from-exclusive: C6
+   c2-from-exclusive: C8
+   c2-from-exclusive: C10
+   c3-count-before-start: C11
+   c3-no-rule-start-dropped-with-extra: C2
+   c3-no-rule-start-dropped-with-extra: C8
+   c3-no-rule-start-dropped-with-extra: C9
+   c4-byday-last-day-of-month: C2
+   c4-byday-last-day-of-month: C3
+   c4-byday-last-day-of-month: C6
+   c4-byday-last-day-of-month: C7
+   c4-byday-last-day-of-month: C9
+   c4-byday-last-day-of-month: C11
+   c4-byday-last-day-of-month: C16
+   c4-week1-thursday: C6
+   c4-week1-thursday: C16
+   c5-until-exclusive: C3
+   c5-until-exclusive: C8
+   c5-until-exclusive: C9
+   c5-until-exclusive: C11
+   c5-count-from-window: C3
+   c5-count-from-window: C11
+   c7-midnight-offset: C2
+   c7-midnight-offset: C3
+   c7-midnight-offset: C11
+   c7-midnight-offset: C18
+   c7-seconds-dropped: C9
+   c7-seconds-dropped: C11
+   c10-gap-local-not-normalised: C8
+   c10-offset-whole-hours: C7
+   c10-offset-whole-hours: C11
+   c11-except-extends-count: C3
+   c11-except-extends-count: C6
+   c11-except-extends-count: C9
+   c12-extra-duplicates-rule: C2
+   c12-extra-duplicates-rule: C11
+   c12-extra-before-start-dropped: C2
+   c17-hang-on-empty-interval: C6
+   c17-hang-on-empty-interval: C11
+   c20-cache-ignores-except: C11
+   c20-cache-ignores-except: C13

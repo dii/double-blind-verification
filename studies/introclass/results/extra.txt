@@ -1,0 +1,40 @@
+failed tests among the versions both checks pass: 25; the recorded output is right by the benchmark's rule on 13, wrong on 12; right here on 25
+checksum: fail a benchmark test here 52; pass them all and refused by the judge 17 (refused by the checks together: 17)
+digits: fail a benchmark test here 204; pass them all and refused by the judge 12 (refused by the checks together: 12)
+grade: fail a benchmark test here 228; pass them all and refused by the judge 0 (refused by the checks together: 0)
+median: fail a benchmark test here 203; pass them all and refused by the judge 2 (refused by the checks together: 2)
+smallest: fail a benchmark test here 163; pass them all and refused by the judge 1 (refused by the checks together: 1)
+syllables: fail a benchmark test here 123; pass them all and refused by the judge 0 (refused by the checks together: 0)
+all six: fail a benchmark test here 973; judge alone 32; together 1005
+student versions on which the two checks' verdicts differ: [('checksum', 'student-08c7ea4ac3-015', 'passed', 'refused', 'refused')]
+faults a planter stated that a work already has, per assignment: {'checksum': 0, 'digits': 0, 'grade': 0, 'median': 0, 'smallest': 0, 'syllables': 0}
+both checks together, wrong pieces made by the claude family: 101 of 102 refused on the stated requirement
+both checks together, wrong pieces made by the gemini family: 101 of 102 refused on the stated requirement
+both checks together, planted pieces made by the claude family: 202 of 204 refused on the stated requirement
+both checks together, planted pieces made by the gemini family: 203 of 204 refused on the stated requirement
+invented faults, under the two single checks: verdicts whose two runs differed 0; with no verdict or not built 1
+refusals written for sending: {} ; handovers per producer (Claude, Gemini): {'checksum': (1, 1), 'digits': (1, 1), 'grade': (1, 1), 'median': (1, 1), 'smallest': (1, 1), 'syllables': (1, 1)}
+rulings per assignment (points, builders disagreed, readings overruled whether agreed or not): {'checksum': ('17', '1', '2'), 'digits': ('15', '2', '5'), 'grade': ('15', '5', '3'), 'median': ('17', '4', '5'), 'smallest': ('14', '4', '6'), 'syllables': ('14', '2', '5')}
+models that ran each Gemini check builder's seat (runs that used tokens): {'checksum': ['gemini-4-carbon', 'gemini-4-carbon'], 'digits': ['gemini-4-carbon', 'gemini-4-carbon'], 'grade': ['gemini-4-carbon', 'gemini-4-carbon'], 'median': ['gemini-4-carbon', 'gemini-4-carbon', 'gemini-4-carbon'], 'smallest': ['gemini-4-carbon', 'gemini-4-carbon'], 'syllables': ['gemini-4-carbon', 'gemini-4-carbon']}
+results kept aside after the load incident of 27 November: 1191
+control in the record: ('checksum', 'Every student version run once more under both checks with the machine', '828', '0')
+control in the record: ('checksum', '30 student versions, drawn with a fixed seed, run once more under the ', '180', '0')
+control in the record: ('digits', '30 student versions, drawn with a fixed seed, run once more under both', '300', '0')
+control in the record: ('digits', '30 student versions, drawn with a fixed seed, run once more under the ', '150', '0')
+control in the record: ('grade', '30 student versions, drawn with a fixed seed, run once more under both', '360', '0')
+control in the record: ('grade', '30 student versions, drawn with a fixed seed, run once more under the ', '180', '0')
+control in the record: ('median', '30 student versions, drawn with a fixed seed, run once more under both', '360', '0')
+control in the record: ('median', '30 student versions, drawn with a fixed seed, run once more under the ', '180', '0')
+control in the record: ('smallest', '30 student versions, drawn with a fixed seed, run once more under both', '360', '0')
+control in the record: ('smallest', '30 student versions, drawn with a fixed seed, run once more under the ', '180', '0')
+control in the record: ('syllables', '30 student versions, drawn with a fixed seed, run once more under both', '300', '0')
+control in the record: ('syllables', '30 student versions, drawn with a fixed seed, run once more under the ', '150', '0')
+known-good programs run again and all still passing, by assignment and step (count of times): {('checksum', 'judge'): 1, ('digits', 'final'): 1, ('digits', 'judge'): 1, ('digits', 'students'): 1, ('grade', 'final'): 1, ('grade', 'judge'): 1, ('grade', 'students'): 1, ('median', 'final'): 1, ('median', 'judge'): 1, ('median', 'students'): 1, ('smallest', 'final'): 1, ('smallest', 'judge'): 1, ('smallest', 'students'): 1, ('syllables', 'final'): 1, ('syllables', 'judge'): 1, ('syllables', 'students'): 1} ; times one did not pass: 0
+first log line of the run (27 November): 06:37:07 ; last 'all steps done' (28 November): 08:18:55
+rulings, checksum: {'points': 17, 'agreed': 16, 'disagreed': 1, 'disagreed, a reading overruled': 1, 'agreed, and overruled': 1}
+rulings, digits: {'points': 15, 'disagreed': 2, 'disagreed, a reading overruled': 2, 'agreed': 13, 'agreed, and overruled': 3}
+rulings, grade: {'points': 15, 'disagreed': 5, 'disagreed, a reading overruled': 2, 'agreed': 10, 'agreed, and overruled': 1}
+rulings, median: {'points': 17, 'disagreed': 4, 'disagreed, a reading overruled': 4, 'agreed': 13, 'agreed, and overruled': 1}
+rulings, smallest: {'points': 14, 'agreed': 10, 'disagreed': 4, 'disagreed, a reading overruled': 3, 'agreed, and overruled': 3}
+rulings, syllables: {'points': 14, 'agreed': 12, 'agreed, and overruled': 3, 'disagreed': 2, 'disagreed, a reading overruled': 2}
+rulings, all six: {'points': 92, 'agreed': 74, 'disagreed': 18, 'disagreed, a reading overruled': 14, 'agreed, and overruled': 12}

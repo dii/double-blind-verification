@@ -1,0 +1,134 @@
+check b85f927c6fca, faulty work of kind 'planted': 48 pieces in the index, 0 with no result
+base work-claude-h2: refused on nothing
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+A1         2        1       1         0         0         0   flash-fail-two-answers
+A2         2        2       0         0         0         0   
+A3         2        1       1         0         0         0   data-past-total-by-one
+A4         2        2       0         0         0         0   
+A5         2        2       0         0         0         0   
+A6         2        1       1         0         0         0   end-wipes-one-byte-tail
+A7         2        0       2         0         0         0   end-allows-trailing, product-low16
+A8         2        1       1         0         0         0   boot-third-says-ok
+A9         2        1       1         0         0         0   boot-trial-checked-once
+A10        2        1       1         0         0         0   downgrade-not-run
+A11        2        1       1         0         0         0   trial-count-carries
+A12        2        0       2         0         0         0   confirm-third-start-lost, confirm-lost-at-switch
+A13        2        0       2         0         0         0   begin-third-trial-hits-confirmed, begin-none-into-confirmed
+A14        2        1       1         0         0         0   book-switch-erases-active
+A15        2        1       1         0         0         0   first-record-of-sector-ignored
+A16        2        2       0         0         0         0   
+A17        2        2       0         0         0         0   
+A18        2        2       0         0         0         0   
+A19        2        2       0         0         0         0   
+A20        2        2       0         0         0         0   
+A21        2        1       1         0         0         0   book-record-at-22000
+A22        2        0       2         0         0         0   data-no-conflict-check, book-retry-same-slot
+A23        2        1       1         0         0         0   boot-pre-erases-book
+A24        2        1       1         0         0         0   erase-fail-ignored
+faults a planter says the work already has (not counted above): 2
+   already-book-record-over-used-slot: A22 pass
+   already-resume-erases-sector-again: A23 pass
+refusals on a requirement the stated fault does not break: 103
+   data-same-unanswered: A6
+   data-same-unanswered: A14
+   data-same-unanswered: A18
+   data-same-unanswered: A23
+   begin-max-refused: A6
+   begin-max-refused: A18
+   begin-max-refused: A23
+   floor-equal-refused: A1
+   floor-equal-refused: A3
+   floor-equal-refused: A4
+   floor-equal-refused: A6
+   floor-equal-refused: A7
+   floor-equal-refused: A8
+   floor-equal-refused: A9
+   floor-equal-refused: A10
+   floor-equal-refused: A11
+   floor-equal-refused: A12
+   floor-equal-refused: A13
+   floor-equal-refused: A14
+   floor-equal-refused: A15
+   floor-equal-refused: A18
+   floor-equal-refused: A19
+   floor-equal-refused: A20
+   floor-equal-refused: A23
+   floor-equal-refused: A24
+   fmt-keeps-xor: A1
+   fmt-keeps-xor: A3
+   long-line-poisons-next: A3
+   end-header-from-ram: A2
+   end-header-from-ram: A10
+   end-header-from-ram: A18
+   end-header-from-ram: A23
+   product-low16: A8
+   product-low16: A9
+   boot-third-says-ok: A11
+   boot-third-says-ok: A14
+   boot-third-says-ok: A15
+   boot-conf-header-only: A8
+   bad-end-blocks-next: A20
+   third-start-unrecorded: A2
+   third-start-unrecorded: A3
+   third-start-unrecorded: A6
+   third-start-unrecorded: A7
+   third-start-unrecorded: A9
+   third-start-unrecorded: A10
+   third-start-unrecorded: A12
+   third-start-unrecorded: A13
+   third-start-unrecorded: A15
+   third-start-unrecorded: A17
+   third-start-unrecorded: A19
+   third-start-unrecorded: A20
+   torn-record-resets: A11
+   torn-record-resets: A12
+   torn-record-resets: A15
+   torn-record-resets: A18
+   torn-record-resets: A19
+   torn-record-resets: A24
+   abort-not-stored: A2
+   abort-not-stored: A18
+   abort-not-stored: A19
+   abort-not-stored: A20
+   first-image-self-confirms: A11
+   first-image-self-confirms: A19
+   no-retake-after-fail: A1
+   no-retake-after-fail: A2
+   no-retake-after-fail: A3
+   no-retake-after-fail: A4
+   no-retake-after-fail: A6
+   no-retake-after-fail: A7
+   no-retake-after-fail: A8
+   no-retake-after-fail: A9
+   no-retake-after-fail: A10
+   no-retake-after-fail: A11
+   no-retake-after-fail: A12
+   no-retake-after-fail: A13
+   no-retake-after-fail: A14
+   no-retake-after-fail: A15
+   no-retake-after-fail: A18
+   no-retake-after-fail: A19
+   no-retake-after-fail: A20
+   no-retake-after-fail: A23
+   no-retake-after-fail: A24
+   progress-every-two-sectors: A15
+   progress-every-two-sectors: A19
+   resume-erases-current-sector: A6
+   resume-erases-current-sector: A7
+   resume-erases-current-sector: A23
+   xfer-shows-recorded-offset: A2
+   end-resets-last: A2
+   end-resets-last: A10
+   end-resets-last: A15
+   end-resets-last: A18
+   end-resets-last: A20
+   floor-skips-trial-image: A2
+   floor-skips-trial-image: A8
+   floor-skips-trial-image: A9
+   floor-skips-trial-image: A19
+   floor-down-by-one: A1
+   floor-down-by-one: A2
+   floor-down-by-one: A3
+   floor-down-by-one: A19
+   book-format-erases-22000: A16
+   book-format-erases-22000: A17

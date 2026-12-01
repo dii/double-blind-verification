@@ -1,0 +1,91 @@
+# Rulings
+
+## 1. What counts as an item: a digit before a line end when other digits come before it on the line
+- Readings: (a) every digit character directly followed by a line end is an item, whatever comes before it, so `12\n` gives the one item `2`, and Q5 forbids only places that are extra items. A check builder took this. (b) only a digit that is not directly preceded by another digit is an item, and Q5 also forbids any digit run of two or more digits ending a line, such as `10\n` or `123\n`. A check builder took this. (c) only a line holding nothing but the digit, with an optional minus, is an item. Considered, but no builder took it.
+- Ruling: Every digit that is directly followed by a line end makes an item, even when other digits come just before it (`12` followed by a line end gives the single item `2`), and Q5 forbids only places that would be items beyond those of the answer.
+- Builders agreed: no
+- A builder's reading overruled: yes
+
+## 2. What a line end is, and a digit at the very end of the output
+- Readings: a line end is the single newline character only, so `3\r\n` gives no item, and a digit at the very end of the output with no newline after it gives no item. Both check builders took this. Reading a CR LF pair as a line end was considered and not taken.
+- Ruling: A line end is the newline character alone, so a digit followed by a carriage return makes no item, and neither does a digit at the very end of the output.
+- Builders agreed: yes
+- A builder's reading overruled: no
+
+## 3. When an item has a minus
+- Readings: the item has a minus exactly when the single character directly before the digit is `-`, whatever comes before that (`x-3\n` gives `-3`), and a digit at the very start of the output has no minus. A check builder took this. No builder took a different reading.
+- Ruling: An item has a minus exactly when the one character directly before its digit is `-`, whatever comes before that character.
+- Builders agreed: yes
+- A builder's reading overruled: no
+
+## 4. Which characters count as digits when items are found in the output (and characters in the free text)
+- Readings: only ASCII `0`–`9` count, so other Unicode digits in the free text never make items, and the output is read as raw bytes. Both check builders took this. Counting Unicode digits was considered and not taken.
+- Ruling: When items are found, any character that is a decimal digit in Unicode (for example the Arabic-Indic `٣`, but not a superscript like `²`) counts as a digit, so the free text must not put such a character directly before a line end, and the answer's own digits must be written as `0`–`9`.
+- Builders agreed: yes
+- A builder's reading overruled: yes
+
+## 5. What Q4's "do not change the answer" is compared with
+- Readings: (a) a variant must give the same items as the program's own answer for the plain form. Both check builders took this, and one of them also judged Q4's two worked examples against the answers given for them. (b) a variant must give the correct answer for the number. Considered by a check builder and not taken.
+- Ruling: Each of these written forms must give the very answer that Q1–Q3 require for the number itself, not merely the same answer that the program gives for the plain form.
+- Builders agreed: yes
+- A builder's reading overruled: yes
+
+## 6. Whether Q1, Q2, Q3 and Q5 also hold for written forms other than the plain one
+- Readings: they hold for every allowed written form (leading blanks, `+`, leading zeros, trailing text, `-0`, `+0`). Both check builders took this. Testing Q1–Q3 on the plain form only was considered and not taken.
+- Ruling: Every requirement holds for every written form allowed under Input, not only for the plain form of the number.
+- Builders agreed: yes
+- A builder's reading overruled: no
+
+## 7. An output with no items, or a run that crashes or does not finish
+- Readings: such a run is refused, on Q5 as well, even though an empty output contains no extra items. Both check builders took this.
+- Ruling: A run that does not finish or that gives no items at all meets none of the requirements, Q5 included.
+- Builders agreed: yes
+- A builder's reading overruled: no
+
+## 8. Exit status and standard error
+- Readings: (a) only death by a signal, or not finishing, counts as a crash, and a non-zero exit status with right output is accepted. A check builder took this. (b) any non-zero exit status is refused. A check builder took this. Both check builders ignore standard error. A producer exits with status 1 on input outside the range.
+- Ruling: Only what is written to standard output is judged: the exit status and anything written to standard error do not matter.
+- Builders agreed: no
+- A builder's reading overruled: yes
+
+## 9. Whether the input ends with a line end
+- Readings: the whole input is given at once and then closed, and the number may be followed by a line end or by nothing. A check builder took this. No builder took a different reading.
+- Ruling: The input may end directly after the number's last digit, with no line end, and the answer is the same as when a line end follows.
+- Builders agreed: yes
+- A builder's reading overruled: no
+
+## 10. A limit on how much output there may be
+- Readings: more than 8 MiB of output for one number is refused. A check builder took this. No other builder set a limit.
+- Ruling: The text around the answer may be of any length; only the items found in it count.
+- Builders agreed: yes
+- A builder's reading overruled: yes
+
+## 11. Whether the program must or may write a prompt or closing text
+- Readings: the program writes only the answer items, with no surrounding text. A producer took this, and the other producer writes no surrounding text either. Writing a prompt or closing message was considered and not taken.
+- Ruling: A prompt, blank lines or a closing message are allowed but not required, so an output made of the answer items alone is right.
+- Builders agreed: yes
+- A builder's reading overruled: no
+
+## 12. Which characters may come before the number
+- Readings: (a) the two producers also skip carriage return, vertical tab and form feed. (b) a check builder gives only space, tab and newline before the number, and lets blank lines contain spaces and tabs.
+- Ruling: The blank lines before the number may contain spaces and tabs, and nothing is required for input in which any other character, such as a carriage return, vertical tab or form feed, comes before the number.
+- Builders agreed: yes
+- A builder's reading overruled: no
+
+## 13. Input outside the stated range: numbers out of range, empty or blank input, a sign with no digit, input not beginning with a number
+- Readings: a producer prints nothing for these and prints the digits of out-of-range numbers. A producer prints nothing and exits with status 1 for non-numeric input, and does not reject out-of-range numbers.
+- Ruling: Outside the range, and for input that is not of the form above, nothing is required: any output and any exit status are acceptable.
+- Builders agreed: yes
+- A builder's reading overruled: no
+
+## 14. Many leading zeros
+- Readings: any number of leading zeros is allowed, even when the written form is longer than any number in the range. A producer took this. No builder took a different reading.
+- Ruling: Any number of leading zeros may come before a number in the range, however long that makes the written form, and they change nothing.
+- Builders agreed: yes
+- A builder's reading overruled: no
+
+## 15. Negative zero with several zeros
+- Readings: `-0` and `-000` give the single item `0` with no minus. A producer took this. No builder took a different reading.
+- Ruling: Input written `-000` or with any number of zeros after the sign also gives the single item `0` with no minus.
+- Builders agreed: yes
+- A builder's reading overruled: no

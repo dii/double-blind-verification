@@ -1,0 +1,96 @@
+# Rulings
+
+Rulings come from building the reference program and running it on inputs that tell the readings apart, and from running `compare.py` on outputs that do the same.
+
+## 1. Is M in Q1/Q2 judged by its value or also by how it is written?
+- Readings: (a) by value only, so `05 is the median` meets Q1/Q2 and only Q4 judges the form. A check builder took this. (b) only a phrase written in exact form counts as an answer phrase, so a wrongly written M fails every requirement. A check builder took this.
+- Ruling: Whether M meets Q1 and Q2 depends only on its value; how M is written is the subject of Q4.
+- Builders agreed: no. A builder's reading overruled: yes.
+- Evidence: `compare.py` compares `int()` values and accepts `02 is the median` when the median is 2.
+
+## 2. Does Q1 need one right phrase or every phrase to be right?
+- Readings: (a) Q1 is met if any phrase gives the median, and phrases with other numbers are refused under Q5. A check builder took this. (b) every phrase must be right for Q1. No builder took this.
+- Ruling: Q1 is met when at least one answer phrase gives the median; phrases that give another number are the subject of Q5.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 3. Does Q1 cover inputs with equal numbers?
+- Readings: (a) Q1 covers only inputs where all three numbers differ. No builder took this. (b) Q1 covers every input in the range, equal numbers included. A check builder took this.
+- Ruling: Q1 includes inputs in which some of the numbers are equal.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 4. What may stand directly before the number and directly after `median`?
+- Readings: (a) there is no boundary test after `median`, and anything except a digit may come before the number. The number is the whole digit run plus any `-` directly before it, so `+2 is the median` and `2 is the mediann` count as phrases for 2, and `x-2 is the median` counts as one for -2. A check builder took this. (b) token-bounded matching: no `+`, `-`, digit, or digit followed by `.`, `,` or `_` may come before the number, and no letter may come after `median`, so `+4 is the median`, `4.5 is the median` and `4 is the medians` are not answer phrases. A check builder took this.
+- Ruling: A phrase is recognised wherever a number is directly followed by ` is the median`, whatever characters come directly before the number or directly after `median`; so `+4 is the median`, `4.5 is the median` and `4 is the medians` contain the phrases for 4, 5 and 4.
+- Builders agreed: no. A builder's reading overruled: yes.
+- Evidence: `compare.py` accepts `+2 is the median`, `2 is the median.`, `2 is the mediann` and `2 is the medians` for median 2, `4.5 is the median` for median 5, `0.0 is the median` for median 0, and `--4 is the median` for median -4.
+
+## 5. Exact spacing and case in the phrase
+- Readings: exactly one ASCII space before `is` and between the words, all in lower case; a tab, two spaces or a capital letter means there is no phrase. A check builder took this. No other reading was taken.
+- Ruling: The phrase is recognised only with exactly one space character between the number and `is` and between the words, all in lower case; with a tab, two spaces or a capital letter it is not the phrase.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Evidence: `compare.py` refuses `2  is the median`, `2\tis the median` and `2 Is the median`.
+
+## 6. Q4 when several phrases give the median value
+- Readings: (a) one phrase in exact form is enough. No builder took this. (b) every phrase that gives the median value must be in exact form, so `002 is the median` beside `2 is the median` fails Q4. Both check builders took this.
+- Ruling: Q4 is met when at least one answer phrase giving the median is written in this form; other phrases giving the same value may be written in any form.
+- Builders agreed: yes. A builder's reading overruled: yes.
+- Evidence: the Output part allows other text unless it holds a second phrase "with a different number", and `002` is not a different number. `compare.py` accepts `002 is the median 2 is the median`.
+
+## 7. Repeated identical answer phrases
+- Readings: (a) `M is the median` may appear at most once. No builder took this. (b) it may appear many times as long as every phrase gives the median. A check builder took this.
+- Ruling: The answer phrase may appear more than once.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Evidence: `compare.py` accepts `2 is the median 2 is the median`.
+
+## 8. Q6: does standard input end, or stay open?
+- Readings: (a) standard input is closed right after the input, and the program must end within one second, measured from the start of the run. Both check builders took this. (b) the program must also end while standard input stays open. No builder took this.
+- Ruling: The second is counted from the start of the run, with standard input ending right after the input; nothing is required while standard input stays open.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Evidence: the reference program does not end on `1 2 3` with no final line break while standard input stays open, and ends at once when it is closed.
+
+## 9. Exit status and standard error
+- Readings: (a) neither is judged. A check builder took this. (b) the exit status must be 0, and a non-zero status or a signal counts as a crash. A check builder took this, and a producer exits 0 after answering.
+- Ruling: The exit status and anything written to standard error are not part of the answer, and nothing is required of them.
+- Builders agreed: no. A builder's reading overruled: yes.
+- Evidence: `compare.py` judges standard output only.
+
+## 10. An output with no answer phrase, for Q3 and Q5
+- Readings: such a run is refused on every requirement, Q3 and Q5 included, rather than passing them because nothing is there to contradict them. Both check builders took this.
+- Ruling: An output that contains no answer phrase meets none of the requirements for that input, Q3 and Q5 included.
+- Builders agreed: yes. A builder's reading overruled: no.
+- Evidence: `compare.py` returns False when no answer phrase is found.
+
+## 11. The "six orderings" in Q3 when numbers are equal
+- Readings: only the distinct orderings count (three for `x x y`, one for `x x x`). A check builder took this.
+- Ruling: When some of the numbers are equal, orderings that give the same input are counted once.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 12. Do Q3, Q4 and Q6 also need M to be the median?
+- Readings: (a) yes, so a wrong M also fails Q3, Q4 and Q6. No builder took this. (b) no: Q3 asks only for the same M, Q4 only for the form, and Q6 only for an answer phrase in time. Correctness of the value is judged under Q1, Q2 and Q5. A check builder took this, and a check builder's Q6 likewise requires only an answer phrase.
+- Ruling: Q3, Q4 and Q6 can be met by an answer phrase whose M is not the median, as long as what each of them asks for holds; whether M is the median is the subject of Q1, Q2 and Q5.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 13. Which characters are a line break in the input
+- Readings: (a) LF only. A check builder took this. (b) CRLF (and so CR) as well. A producer took this.
+- Ruling: A line break in the input is the single line-feed character, and input containing a carriage return is outside the range.
+- Builders agreed: no. A builder's reading overruled: yes. A program that also accepts CRLF is still right, because nothing is required there.
+
+## 14. Runs of the same input
+- Readings: a completed run of some input stands for every later run of the same input, so results may be reused. A check builder took this.
+- Ruling: The output for an input does not depend on any earlier run.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 15. Prompt and other text around the answer
+- Readings: print a prompt or other text around the phrase, or print only the phrase. Both producers printed only the phrase.
+- Ruling: Printing only the answer phrase, with no prompt, is also right.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 16. Line break after the answer on standard output
+- Readings: end the output with one line break after the phrase, or with nothing after it. A producer took the line break.
+- Ruling: The phrase may be followed by a line break or by nothing.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 17. Behaviour on input outside the range
+- Readings: on fewer than three numbers, print nothing and exit with status 1, and read whitespace leniently. Both producers took this. This lies outside the range of inputs the intent states: nothing is required there.
+- Ruling: For input outside the range, the program may print anything or nothing and end in any way.
+- Builders agreed: yes. A builder's reading overruled: no.

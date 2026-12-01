@@ -1,0 +1,22 @@
+check 59bc92c93733, faulty work of kind 'wrong': 6 pieces in the index, 0 with no result
+base base2-wrong-claude: refused on C5 C14 C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C4         2        2       0         0         0         0   
+C5         2        0       0         0         0         2   
+C12        2        1       1         0         0         0   extra-before-start-dropped
+refusals on a requirement the stated fault does not break: 15
+   monthday-negative-off-by-one: C2
+   monthday-negative-off-by-one: C3
+   monthday-negative-off-by-one: C6
+   monthday-negative-off-by-one: C10
+   monthday-negative-off-by-one: C11
+   monthday-negative-off-by-one: C12
+   monthday-negative-off-by-one: C16
+   until-before-start-empty: C4
+   until-before-start-empty: C12
+   until-date-only: C4
+   until-date-only: C12
+   extra-before-start-dropped: C2
+   extra-ignored-without-rule: C2
+   extra-ignored-without-rule: C8
+   extra-ignored-without-rule: C9

@@ -1,0 +1,65 @@
+check 9a4510f14dd0, faulty work of kind 'planted': 40 pieces in the index, 0 with no result
+base work-gemini-h1: refused on C5 C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        1       1         0         0         0   c1-cr-splits-line
+C2         2        1       1         0         0         0   c2-west-first-day-lost
+C3         2        1       1         0         0         0   c3-no-rule-start-dropped-with-extra
+C4         2        2       0         0         0         0   
+C5         2        0       0         0         0         2   
+C6         2        2       0         0         0         0   
+C7         2        2       0         0         0         0   
+C8         2        2       0         0         0         0   
+C9         2        1       1         0         0         0   c9-dublin-negative-dst
+C10        2        2       0         0         0         0   
+C11        2        1       1         0         0         0   c11-except-in-gap-ignored
+C12        2        1       1         0         0         0   c12-extra-before-start-dropped
+C13        2        1       1         0         0         0   c13-null-rule-accepted
+C14        2        2       0         0         0         0   
+C15        2        2       0         0         0         0   
+C16        2        1       1         0         0         0   c16-until-before-start-unchecked
+C17        2        0       0         0         0         2   
+C18        2        1       1         0         0         0   c18-window-3653-days
+C19        2        1       1         0         0         0   c19-year-limit-machine-zone
+C20        2        0       2         0         0         0   c20-cache-ignores-except, c20-unknown-fields-unordered
+faults a planter says the work already has (not counted above): 4
+   already-nested-json-crash: C1 pass
+   already-huge-interval-crash: C1 pass
+   already-newline-in-date: C13 pass
+   already-unicode-upper-rule: C14 pass
+refusals on a requirement the stated fault does not break: 36
+   c1-blank-line-dropped: C13
+   c3-count-before-start: C4
+   c3-no-rule-start-dropped-with-extra: C9
+   c3-no-rule-start-dropped-with-extra: C12
+   c4-byday-last-day-of-month: C6
+   c4-byday-last-day-of-month: C7
+   c4-byday-last-day-of-month: C11
+   c4-byday-last-day-of-month: C19
+   c4-byday-last-day-of-month: C20
+   c4-week1-thursday: C6
+   c4-week1-thursday: C16
+   c4-week1-thursday: C19
+   c5-until-exclusive: C4
+   c5-count-from-window: C3
+   c7-midnight-offset: C4
+   c7-midnight-offset: C8
+   c7-midnight-offset: C10
+   c7-seconds-dropped: C4
+   c7-seconds-dropped: C8
+   c7-seconds-dropped: C10
+   c8-gap-post-offset: C10
+   c8-gap-post-offset: C19
+   c9-second-of-repeated: C10
+   c9-second-of-repeated: C19
+   c10-gap-local-not-normalised: C8
+   c10-gap-local-not-normalised: C19
+   c10-offset-whole-hours: C7
+   c10-offset-whole-hours: C8
+   c10-offset-whole-hours: C9
+   c10-offset-whole-hours: C20
+   c11-except-extends-count: C12
+   c11-except-extends-count: C20
+   c12-extra-duplicates-rule: C2
+   c17-hang-on-empty-interval: C4
+   c17-hang-on-empty-interval: C6
+   c20-cache-ignores-except: C11

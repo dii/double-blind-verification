@@ -1,0 +1,102 @@
+check 9a4510f14dd0, faulty work of kind 'planted': 40 pieces in the index, 0 with no result
+base work-claude-h2: refused on nothing
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        1       1         0         0         0   c1-splitlines-extra-cr
+C2         2        2       0         0         0         0   
+C3         2        2       0         0         0         0   
+C4         2        2       0         0         0         0   
+C5         2        2       0         0         0         0   
+C6         2        2       0         0         0         0   
+C7         2        1       1         0         0         0   c7-wall-time-from-resolved-start
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        1       1         0         0         0   c11-except-gap-nominal-only
+C12        2        2       0         0         0         0   
+C13        2        1       1         0         0         0   c13-null-optional-field-accepted
+C14        2        2       0         0         0         0   
+C15        2        2       0         0         0         0   
+C16        2        2       0         0         0         0   
+C17        2        1       1         0         0         0   c17-except-linear-scan
+C18        2        1       1         0         0         0   c18-window-days-approx-10y
+C19        2        2       0         0         0         0   
+C20        2        2       0         0         0         0   
+faults a planter says the work already has (not counted above): 4
+   already-unsorted-bymonth-yearly: C4 pass
+   already-duplicate-bymonth-count: C4 pass
+   already-until-skipped-by-kmin: C5 pass
+   already-trailing-newline-dt: C13 pass
+refusals on a requirement the stated fault does not break: 73
+   c1-skip-blank-line: C13
+   c2-inclusive-to-boundary: C5
+   c2-inclusive-to-boundary: C12
+   c2-kmin-drops-partial-period: C4
+   c2-kmin-drops-partial-period: C7
+   c3-skip-first-start: C1
+   c3-skip-first-start: C2
+   c3-skip-first-start: C4
+   c3-skip-first-start: C5
+   c3-skip-first-start: C6
+   c3-skip-first-start: C7
+   c3-skip-first-start: C8
+   c3-skip-first-start: C9
+   c3-skip-first-start: C10
+   c3-skip-first-start: C11
+   c3-skip-first-start: C12
+   c3-skip-first-start: C17
+   c3-skip-first-start: C18
+   c3-skip-first-start: C19
+   c3-skip-first-start: C20
+   c3-start-not-counted: C1
+   c3-start-not-counted: C2
+   c3-start-not-counted: C4
+   c3-start-not-counted: C5
+   c3-start-not-counted: C6
+   c3-start-not-counted: C7
+   c3-start-not-counted: C8
+   c3-start-not-counted: C9
+   c3-start-not-counted: C10
+   c3-start-not-counted: C11
+   c3-start-not-counted: C12
+   c3-start-not-counted: C19
+   c3-start-not-counted: C20
+   c4-byday-yearly-scope-month: C6
+   c5-until-exclusive: C4
+   c7-fixed-initial-offset: C4
+   c7-fixed-initial-offset: C5
+   c7-fixed-initial-offset: C6
+   c7-fixed-initial-offset: C8
+   c7-fixed-initial-offset: C9
+   c7-fixed-initial-offset: C10
+   c7-fixed-initial-offset: C11
+   c7-fixed-initial-offset: C17
+   c7-fixed-initial-offset: C19
+   c7-fixed-initial-offset: C20
+   c8-skip-nonexistent-local-time: C10
+   c8-skip-nonexistent-local-time: C19
+   c8-gap-uses-post-gap-offset: C10
+   c8-gap-uses-post-gap-offset: C19
+   c9-repeated-hour-second-fold: C10
+   c9-repeated-hour-second-fold: C19
+   c9-repeated-hour-emit-both: C10
+   c9-repeated-hour-emit-both: C19
+   c10-local-keeps-nominal-in-gap: C8
+   c10-local-keeps-nominal-in-gap: C19
+   c10-midnight-offset-on-dst-day: C4
+   c10-midnight-offset-on-dst-day: C5
+   c10-midnight-offset-on-dst-day: C7
+   c10-midnight-offset-on-dst-day: C8
+   c10-midnight-offset-on-dst-day: C9
+   c10-midnight-offset-on-dst-day: C17
+   c10-midnight-offset-on-dst-day: C19
+   c11-except-not-counted: C5
+   c11-except-not-counted: C12
+   c11-except-not-counted: C20
+   c12-extra-duplicate-not-deduped: C2
+   c15-minutely-returns-rule: C19
+   c16-ignore-bysetpos-in-start-check: C17
+   c16-skip-start-check-when-first-empty: C17
+   c18-truncate-at-5000: C17
+   c20-sticky-excepts: C11
+   c20-sticky-excepts: C12
+   c20-sticky-wkst: C4

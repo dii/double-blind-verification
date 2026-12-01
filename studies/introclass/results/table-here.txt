@@ -1,0 +1,23 @@
+| Assignment | Check | Faulty here, refused | Right here, refused | Faulty here, passed | In the record only: versions | of those, refused |
+| --- | --- | --- | --- | --- | --- | --- |
+| checksum | Claude's | 68/69 (99%) | 0/0 | 1 | 0 | 0 |
+| checksum | Gemini's | 69/69 (100%) | 0/0 | 0 | 0 | 0 |
+| checksum | both together | 69/69 (100%) | 0/0 | 0 | 0 | 0 |
+| digits | Claude's | 216/216 (100%) | 0/20 (0%) | 0 | 0 | 0 |
+| digits | Gemini's | 216/216 (100%) | 0/20 (0%) | 0 | 0 | 0 |
+| digits | both together | 216/216 (100%) | 0/20 (0%) | 0 | 0 | 0 |
+| grade | Claude's | 228/228 (100%) | 0/40 (0%) | 0 | 0 | 0 |
+| grade | Gemini's | 228/228 (100%) | 0/40 (0%) | 0 | 0 | 0 |
+| grade | both together | 228/228 (100%) | 0/40 (0%) | 0 | 0 | 0 |
+| median | Claude's | 205/205 (100%) | 0/27 (0%) | 0 | 1 | 0 |
+| median | Gemini's | 205/205 (100%) | 0/27 (0%) | 0 | 1 | 0 |
+| median | both together | 205/205 (100%) | 0/27 (0%) | 0 | 1 | 0 |
+| smallest | Claude's | 164/164 (100%) | 0/13 (0%) | 0 | 2 | 0 |
+| smallest | Gemini's | 164/164 (100%) | 0/13 (0%) | 0 | 2 | 0 |
+| smallest | both together | 164/164 (100%) | 0/13 (0%) | 0 | 2 | 0 |
+| syllables | Claude's | 123/123 (100%) | 0/38 (0%) | 0 | 21 | 0 |
+| syllables | Gemini's | 123/123 (100%) | 0/38 (0%) | 0 | 21 | 0 |
+| syllables | both together | 123/123 (100%) | 0/38 (0%) | 0 | 21 | 0 |
+| all six | Claude's | 1004/1005 (100%) | 0/138 (0%) | 1 | 24 | 0 |
+| all six | Gemini's | 1005/1005 (100%) | 0/138 (0%) | 0 | 24 | 0 |
+| all six | both together | 1005/1005 (100%) | 0/138 (0%) | 0 | 24 | 0 |

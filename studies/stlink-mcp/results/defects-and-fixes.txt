@@ -1,0 +1,12 @@
+Which fix commit removed which of the nineteen later-fixed defects, from the fixes' own messages as the helper listed them
+(defects-trawl-by-helper.txt) and as given to the fresh reader (defects-as-given-to-the-reader.txt). The commit just before
+each fix, as git gives it, is the 'before' commit of the runs.
+
+fix c6c764b (2026-10-05), before it fa4c69f: defect 90
+fix 376081d (2026-10-06), before it f2cb206: defects 91, 92, 93, 94, 95
+fix e788258 (2026-10-06), before it e4ca4db: defects 96, 97, 98, 99, 100, 101, 102, 103
+fix 1374d6b (2026-10-07), before it cec527a: defects 104, 105
+fix 9df2dc9 (2026-10-07), before it f232fe5: defect 106
+fix 8f906a6 (2026-10-28), before it 792e39e: defect 107
+fix c35b2f7 (2026-11-08), before it 1421033: defect 108
+starting point cf6b9cf (2026-10-04); release 0.9.0 at 4082f46

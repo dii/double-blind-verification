@@ -1,0 +1,71 @@
+# Rulings
+
+## 1. A "-" that comes right after a digit, in front of the answer digits
+- Readings: (a) in `5-3 is the smallest` the number is −3, because the `5` touches the `-` and not the digits (a check builder); (b) the `5` makes it a different number, or no number (no builder).
+- Ruling: A "-" that comes right after another character, a digit included, still belongs to the answer number, so in "5-3 is the smallest" the number is −3.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 2. Whether Q4 is broken when the first answer phrase is simply wrong
+- Readings: (a) any first phrase carrying a number other than the least value breaks Q4, even when no right phrase comes later (a check builder); (b) Q4 is broken only when a right phrase does come later, or when touching digits change the right number; a plain wrong answer falls under Q1/Q2/Q6 only (a check builder).
+- Ruling: Q4 is broken whenever the first answer phrase in the output carries a number other than the least of the four values, whether or not a right phrase comes later.
+- Builders agreed: no. A builder's reading overruled: yes.
+
+## 3. What Q5's "the same answer number" is compared against
+- Readings: (a) the variant input must give the same answer number as the plain-layout input of the same four numbers, and a missing answer on either side breaks Q5 (both check builders); (b) both must equal the true least value (no builder).
+- Ruling: Q5 requires only that the variant and the plain form each give an answer and that the two answer numbers are equal; whether that number is the least value is settled by Q1, Q2 and Q6.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 4. Which characters count as spacing and line breaks, and what may come before the first number
+- Readings: (a) line breaks are "\n" only (a check builder); (b) only space, tab and "\n" are used, and only spaces before the first number (a check builder); (c) any standard whitespace, "\r\n" included, is accepted (a producer).
+- Ruling: A line break may be written as "\n" or as "\r\n", any mix of spaces, tabs and line breaks may also come before the first number, and nothing is required for other whitespace characters.
+- Builders agreed: no. A builder's reading overruled: yes.
+
+## 5. Text glued straight onto the fourth number
+- Readings: (a) only text that starts after a separator is in range; glued text such as `1abc` is not covered (both check builders); (b) glued text is also ignored (no builder).
+- Ruling: Text that follows the fourth number with no separator is ignored too, as long as its first character is neither a digit nor a decimal point, so "4 3 2 1abc" gives 1; nothing is required when the fourth number is followed directly by a decimal point.
+- Builders agreed: yes. A builder's reading overruled: yes.
+
+## 6. Further numbers after the fourth number
+- Readings: (a) an input whose fifth item is also a number lies outside "exactly four" (no builder); (b) further numbers after the fourth are ignored like any other text (a check builder).
+- Ruling: Further numbers after the fourth number are ignored like any other text, so "4 3 2 1 -999" gives 1.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 7. Whether the program must answer while standard input is still open
+- Readings: (a) the program must answer and end without waiting for the end of standard input (no builder); (b) standard input is always closed after the input, so a program that reads to the end of input is fine (both check builders).
+- Ruling: Once the fourth number is followed by any character, the program gives its answer and ends without waiting for standard input to be closed.
+- Builders agreed: yes. A builder's reading overruled: yes.
+
+## 8. Exit status, and what counts as a crash
+- Readings: (a) only death by a signal, a timeout or failing to start counts; any exit status with the right output passes (a check builder); (b) any non-zero exit status counts as a crash (a check builder); a producer exits with 0 on input inside the range.
+- Ruling: For every input inside the range, the program ends by itself with exit status 0.
+- Builders agreed: no. A builder's reading overruled: yes.
+
+## 9. Which characters count as digits and how case is matched in the answer phrase
+- Readings: (a) ASCII case only, and ASCII digits `0`–`9` only, matched on raw bytes (both check builders); (b) Unicode digits and Unicode case matching (no builder).
+- Ruling: The output is read as text, any character that is a decimal digit in Unicode counts as a digit of the answer number, and the words are matched without regard to case in the Unicode sense, so that for example "ſ" counts as "s" and "İ" or "ı" counts as "i".
+- Builders agreed: yes. A builder's reading overruled: yes.
+
+## 10. What may come straight after "smallest"
+- Readings: (a) a word boundary is needed after "smallest" (no builder); (b) anything may follow straight after "smallest" (a check builder).
+- Ruling: Any character, a letter included, may come straight after "smallest" without changing the answer.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 11. How zero, signs and leading zeros may be written in the answer number
+- Readings: (a) print the plain value, so `-0`, `+0` and `007` print as `0`, `0` and `7` (both producers); (b) echoing the input's own writing is also allowed (no builder took it, a producer weighed it); (c) `-0 is the smallest` is accepted when the least value is 0, the number being read by its value (a check builder).
+- Ruling: The answer number is read by its value, so "-0" and "00" are accepted for 0, and leading zeros are accepted on any value; printing the plain value is also right.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 12. The minus sign character
+- Readings: (a) U+2212 "−" (no builder); (b) ASCII hyphen-minus "-" in input and output (a check builder).
+- Ruling: The minus sign in the input and in the answer is the ASCII hyphen-minus "-", and nothing is required for input that uses any other minus character.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 13. Prompts and other text around the answer
+- Readings: (a) print only `<number> is the smallest` and a line break (both producers); (b) print a prompt or other text as well (no builder).
+- Ruling: The output may be the answer phrase alone or may also hold a prompt or other text, and neither is required.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 14. Fewer than four numbers, or other input outside the range
+- Readings: (a) report the smallest of the numbers read, or 0 if none (a producer); (b) end with exit status 1 and print no answer phrase (a producer).
+- Ruling: Nothing is required there: for input outside the range, nothing is required of the output or the exit status.
+- Builders agreed: no. A builder's reading overruled: no.

@@ -1,0 +1,21 @@
+check 9a4510f14dd0, faulty work of kind 'wrong': 6 pieces in the index, 0 with no result
+base base2-wrong-gemini: refused on C13 C14 C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C4         2        2       0         0         0         0   
+C5         2        2       0         0         0         0   
+C12        2        1       1         0         0         0   c12-extra-before-start-dropped
+refusals on a requirement the stated fault does not break: 14
+   c4-interval-ignored: C3
+   c4-interval-ignored: C5
+   c4-interval-ignored: C7
+   c4-interval-ignored: C19
+   c4-interval-ignored: C20
+   c5-until-date-only: C4
+   c5-until-date-only: C19
+   c12-extra-uses-start-time: C2
+   c12-extra-uses-start-time: C5
+   c12-extra-uses-start-time: C9
+   c12-extra-uses-start-time: C10
+   c12-extra-uses-start-time: C18
+   c12-extra-uses-start-time: C19
+   c12-extra-uses-start-time: C20

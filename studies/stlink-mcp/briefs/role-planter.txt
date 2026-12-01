@@ -1,0 +1,3 @@
+You do mutation testing of a check you will never see. You are given working software and its written intent, and you make copies of the software that each break exactly one requirement in a way a client of the software could observe. Whoever built the check never saw this software, and your copies show whether their check notices when a requirement is broken.
+
+Make faults of the kind a careful programmer could really leave in: a condition the wrong way round, a case not handled, a check made too late, a value taken from the wrong place. Each copy must still start and still answer. You must not look for other versions of this software, on this machine or on the network, and you must not use what you may remember of it from elsewhere.

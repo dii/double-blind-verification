@@ -1,0 +1,108 @@
+check f02cdddd4fe0, faulty work of kind 'wrong': 40 pieces in the index, 0 with no result
+base base-wrong-claude: refused on C5 C14 C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        1       1         0         0         0   last-line-without-newline
+C2         2        2       0         0         0         0   
+C3         2        2       0         0         0         0   
+C4         2        2       0         0         0         0   
+C5         2        0       0         0         0         2   
+C6         2        2       0         0         0         0   
+C7         2        1       1         0         0         0   gap-shift-sticks
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        2       0         0         0         0   
+C12        2        2       0         0         0         0   
+C13        2        1       1         0         0         0   rule-null-accepted
+C14        2        0       0         0         0         2   
+C15        2        2       0         0         0         0   
+C16        2        2       0         0         0         0   
+C17        2        0       0         0         0         2   
+C18        2        1       1         0         0         0   window-10y-as-3650-days
+C19        2        1       1         0         0         0   wkst-default-by-language
+C20        2        0       2         0         0         0   resolve-cache-ignores-zone, except-accumulates
+refusals on a requirement the stated fault does not break: 84
+   blank-line-skipped: C13
+   blank-line-skipped: C20
+   window-end-inclusive: C10
+   window-end-inclusive: C12
+   window-compared-as-local: C3
+   window-compared-as-local: C4
+   window-compared-as-local: C6
+   window-compared-as-local: C7
+   window-compared-as-local: C8
+   window-compared-as-local: C10
+   window-compared-as-local: C11
+   window-compared-as-local: C18
+   count-excludes-first: C1
+   count-excludes-first: C2
+   count-excludes-first: C4
+   count-excludes-first: C6
+   count-excludes-first: C8
+   count-excludes-first: C9
+   count-excludes-first: C10
+   count-excludes-first: C11
+   count-excludes-first: C12
+   count-excludes-first: C13
+   setpos-start-dropped: C2
+   setpos-start-dropped: C4
+   setpos-start-dropped: C6
+   setpos-start-dropped: C11
+   setpos-start-dropped: C12
+   wkst-ignored-weekly-interval: C3
+   wkst-ignored-weekly-interval: C16
+   negative-weekno-52: C12
+   until-exclusive: C3
+   until-exclusive: C4
+   until-exclusive: C8
+   until-exclusive: C9
+   until-exclusive: C11
+   until-exclusive: C12
+   until-local-compare: C3
+   until-local-compare: C4
+   until-local-compare: C11
+   until-local-compare: C12
+   month-end-clamp: C4
+   month-end-clamp: C12
+   wall-time-fixed-offset: C2
+   wall-time-fixed-offset: C3
+   wall-time-fixed-offset: C4
+   wall-time-fixed-offset: C6
+   wall-time-fixed-offset: C8
+   wall-time-fixed-offset: C9
+   wall-time-fixed-offset: C10
+   wall-time-fixed-offset: C11
+   wall-time-fixed-offset: C12
+   wall-time-fixed-offset: C18
+   gap-shift-sticks: C8
+   local-nominal-in-gap: C8
+   offset-whole-hours: C4
+   offset-whole-hours: C7
+   offset-whole-hours: C8
+   offset-whole-hours: C11
+   offset-whole-hours: C12
+   except-not-counted: C3
+   except-not-counted: C6
+   except-not-counted: C9
+   except-not-counted: C12
+   except-matches-date-only: C12
+   except-matches-date-only: C18
+   extra-listed-twice: C2
+   extra-listed-twice: C11
+   extra-beats-except: C11
+   setpos-scans-to-9998: C4
+   setpos-scans-to-9998: C12
+   resolve-cache-ignores-zone: C2
+   resolve-cache-ignores-zone: C3
+   resolve-cache-ignores-zone: C4
+   resolve-cache-ignores-zone: C7
+   resolve-cache-ignores-zone: C9
+   resolve-cache-ignores-zone: C10
+   resolve-cache-ignores-zone: C11
+   resolve-cache-ignores-zone: C12
+   resolve-cache-ignores-zone: C18
+   except-accumulates: C4
+   except-accumulates: C9
+   except-accumulates: C11
+   except-accumulates: C12
+   except-accumulates: C18

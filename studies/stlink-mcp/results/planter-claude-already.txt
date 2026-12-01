@@ -1,0 +1,68 @@
+# Faults the code already has
+
+All line numbers refer to `inbox/work/src/stlink_mcp/`.
+
+## 1. T9: list_probes drops the listing's error lines when any probe is readable
+
+- **Requirement:** T9 (LP4). With `probe_list_with_unreadable_entries.txt`, list_probes must give the `DEV_USB_COMM_ERR` errors as well as the count.
+- **What a client sees:** list_probes returns `verified` with `count`, `probes`, `unreadable_entries` and `unreadable_note`, and no error lines anywhere. The `errors` that `list_probes_with_unreadable` gathers go into the result only in the branch where **no** probe was readable.
+- **How to see it:** the listing stand-in (`-l`) prints `probe_list_with_unreadable_entries.txt`. Call `list_probes` with no arguments. The result has the three readable probes and `unreadable_entries` ≥ 1, but no `errors` field and no `DEV_USB_COMM_ERR` text.
+- **Where:** `server.py` 637–692. `errors` is used only at 652–664 (`if not probes and errors:`). The `verified(...)` at 671–692 does not include it.
+
+## 2. T6: board_state does not check `elf_path` before it touches the probe
+
+- **Requirement:** T6. An `elf_path` that does not exist, or is a directory, must be refused with `failed` before any programmer call.
+- **What a client sees:** board_state lists the probes, connects and reads the core state with the programmer, and only then passes the path to addr2line (`_symbol`). The result is normally `verified`, with `pc_places` entries that carry an error or null function/line. It is never a `failed` refusal.
+- **How to see it:** one probe listed (for example the `probe_list_windows_n657.txt` listing) and a good connect banner (`connect_v2_f407.txt`). Call `board_state(elf_path="/nonexistent/fw.elf")`, or `elf_path` set to an existing directory. The stand-in records a `-l` call and `-c port=SWD …` connects. The result is not `failed`.
+- **Where:** `server.py` 696–834. `elf_path` is never validated, and it is first used at 1175–1177 (`_core_report`), after `probe.identify()` at 733.
+
+## 3. T6: read_memory checks an `svd` path only after connecting
+
+- **Requirement:** T6. An `svd` file that does not exist, or that is a directory, must be refused before any programmer call.
+- **What a client sees:** `read_memory(register="RCC.CR", svd="/nonexistent/x.svd")` lists the probes (when no serial is given) and makes a programmer connect (`_probe_for_read` → `identify`). Only then does it return `failed` with "No SVD file … in …". The same holds for `svd` naming a directory, and for a read by address in the peripheral range with a bad `svd`. In that last case the bad file is not even refused: the read goes ahead with only a `registers_note`.
+- **How to see it:** one probe and a good connect banner. Call as above, with or without `probe_serial`. The stand-in records a connect (`-c port=SWD … -r32 0xE000ED00 4`) before the refusal comes back.
+- **Where:** `server.py` 1889–1905 (`_read_register` calls `_probe_for_read` at 1893 before `svd_mod.resolve` at 1899). `server.py` 1660–1663 together with 1697–1708 (`_registers_covered` runs after `identify` and swallows `SvdError`). `svd.py` 257–264.
+
+## 4. T6 / T1 / T3: unknown argument names are ignored, and wrong value types fall outside the contract
+
+- **Requirement:** T6 (ruling 8). An unknown argument name or a wrong value type must get a contract `failed` result naming the argument, with no programmer call. T1 asks for the contract on every result. T3 asks for one trace line per call.
+- **What a client sees:**
+  - An unknown argument is silently dropped. The tools are plain functions registered with `@mcp.tool()`, and the SDK's argument model does not forbid extra fields. So `read_memory(address="0x20000000", read_effect_ok=true)` (misspelt) reads and returns `verified`, and the programmer is called.
+  - A value of the wrong type that pydantic cannot coerce, such as `length_bytes="abc"` or `interface="usb"`, fails in the SDK before the tool body runs. The client gets a tool error (`isError` with text) with no `status`, `ok` or `error`, and no trace line is written, because `_serialised` never runs.
+- **How to see it:** call `read_memory` with `{"address": "0x20000000", "read_effect_ok": true}`: the result is `verified` and the stand-in records a read. Call `read_memory` with `{"address": "0x20000000", "length_bytes": "abc"}`: the result has no `status` field.
+- **Where:** `server.py` 621–623, 696–701, 1583–1594, 2680–2684 (tool signatures, with no `**kwargs` check and no type check of their own) and 288–314 (`_serialised`, which runs only after the SDK has validated). There is no code anywhere in `src/` that rejects unknown argument names.
+
+## 5. T6: read_memory accepts `address` text forms other than decimal and 0x hex
+
+- **Requirement:** T6 (ruling 11). Only decimal and `0x`/`0X` hex text is accepted. Anything else is refused before the probe is touched.
+- **What a client sees:** `_address` parses text with `int(text, 0)`, so `"0b100000"`, `"0o100"` and `"0x2000_0000"` (underscores) are all accepted as addresses. The tool goes on to list, connect and read.
+- **How to see it:** one probe and a good banner. Call `read_memory(address="0o100")` (= 64, aligned). The stand-in records a `-r32 0x00000040 32` read, and the result is not a refusal.
+- **Where:** `server.py` 571–596, at line 582.
+
+## 6. T16: an `STLINK_MCP_CLT_ROOT` without the programmer does not stop start-up
+
+- **Requirement:** T16 (ruling 15). A root without `STM32CubeProgrammer/bin/STM32_Programmer_CLI` must stop start-up with a one-line reason.
+- **What a client sees:** with `STLINK_MCP_CLT_ROOT=/tmp/empty-dir`, the server prints "vendor seeding skipped, no STM32CubeCLT install found (…)" on stderr, then completes the MCP handshake and answers. Every tool then returns `failed`.
+- **How to see it:** start the server with `STLINK_MCP_CLT_ROOT` pointing at an empty directory. `initialize` succeeds.
+- **Where:** `__main__.py` 133–170 (no toolchain check), and `server.py` 2330–2351 (`load_vendor_seed` catches the `ToolchainError` and carries on).
+
+## 7. T16: a board file with `access_port` other than 0 or 1 is accepted
+
+- **Requirement:** T16 (ruling 17). An `access_port` that is not 0 or 1 makes the board file unusable and stops start-up.
+- **What a client sees:** `access_port = 2` (anything from 0 to 255) is loaded, and the server starts. board_state for that device ID then reports access port 2, `user-stated`.
+- **How to see it:** `STLINK_MCP_BOARDS` points to a file with `["0x413"]`, `access_port = 2`. Start the server: the handshake completes, and stderr says "loaded 1 user-described board(s)".
+- **Where:** `quirks.py` 261–262 (`check_consistency`), used at 705.
+
+## 8. T16: some board-file refusals are written as several lines
+
+- **Requirement:** T16. A board file that cannot be used stops start-up with a **one-line** message.
+- **What a client sees:** for a value of the wrong type, or an entry that is not consistent, the message printed on stderr runs over several lines ("…has values of the wrong type:\n  - access_port must be an integer, got str\nAddresses are TOML integers…").
+- **How to see it:** a board file with `["0x413"]`, `access_port = "0"`. Start the server: it exits 2, and stderr has three lines.
+- **Where:** `quirks.py` 684–690 and 705–710, printed whole by `__main__.py` 163–165.
+
+## 9. T16: valid `STLINK_MCP_GDB_PORT` values are refused
+
+- **Requirement:** T16 (ruling 16). A GDB port counts as bad only if it is not an integer or lies outside 1–65535 once the four-apart pairs are allowed for. "With every setting unset or valid, it starts."
+- **What a client sees:** `STLINK_MCP_GDB_PORT=1000`, or `=65100`, stops start-up with "…is 1000, outside 1024 to 65000." Both values lie inside the range the ruling allows: 1, and 65535 minus the 64 pairs, four apart, are well clear of them.
+- **How to see it:** start the server with `STLINK_MCP_GDB_PORT=1000`. It exits 2 without a handshake.
+- **Where:** `settings.py` 48 (`_whole_number(GDB_PORT, 61234, 1024, 65000)`).

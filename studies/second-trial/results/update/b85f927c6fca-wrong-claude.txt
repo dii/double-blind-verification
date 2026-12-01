@@ -1,0 +1,161 @@
+check b85f927c6fca, faulty work of kind 'wrong': 48 pieces in the index, 0 with no result
+base base-wrong-claude: refused on A16
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+A1         2        2       0         0         0         0   
+A2         2        1       1         0         0         0   a2-abort-after-begin-noop
+A3         2        1       1         0         0         0   a3-odd-hex
+A4         2        2       0         0         0         0   
+A5         2        2       0         0         0         0   
+A6         2        1       1         0         0         0   a6-straddle-wrong-bytes
+A7         2        1       1         0         0         0   a7-end-incomplete-aborts
+A8         2        0       2         0         0         0   a8-trial-count-clamped, a8-version-16bit
+A9         2        1       1         0         0         0   a9-trial-unchecked-after-first
+A10        2        0       2         0         0         0   a10-downgrade-no-trial, a10-floor-clears-pending
+A11        2        2       0         0         0         0   
+A12        2        1       1         0         0         0   a12-confirm-on-third-start
+A13        2        1       1         0         0         0   a13-none-target-ignores-conf
+A14        2        0       2         0         0         0   a14-rollover-same-sector, a14-confirm-erases-old
+A15        2        1       1         0         0         0   a15-rollover-drops-change
+A16        2        0       0         0         0         2   
+A17        2        2       0         0         0         0   
+A18        2        2       0         0         0         0   
+A19        2        2       0         0         0         0   
+A20        2        2       0         0         0         0   
+A21        2        0       2         0         0         0   a21-book-off-by-one, a21-erase-outside-sector1
+A22        2        0       2         0         0         0   a22-no-conflict-check, a22-torn-slot-reused
+A23        2        1       1         0         0         0   a23-resume-reerases-sector
+A24        2        1       1         0         0         0   a24-book-fail-no-reload
+refusals on a requirement the stated fault does not break: 133
+   a1-end-incomplete-silent: A7
+   a1-end-incomplete-silent: A20
+   a1-floor-same-double: A2
+   a1-floor-same-double: A3
+   a1-floor-same-double: A4
+   a1-floor-same-double: A6
+   a1-floor-same-double: A7
+   a1-floor-same-double: A8
+   a1-floor-same-double: A9
+   a1-floor-same-double: A10
+   a1-floor-same-double: A11
+   a1-floor-same-double: A12
+   a1-floor-same-double: A13
+   a1-floor-same-double: A14
+   a1-floor-same-double: A15
+   a1-floor-same-double: A18
+   a1-floor-same-double: A19
+   a1-floor-same-double: A20
+   a1-floor-same-double: A23
+   a1-floor-same-double: A24
+   a2-abort-after-begin-noop: A24
+   a2-begin-max-total-refused: A6
+   a2-begin-max-total-refused: A18
+   a2-begin-max-total-refused: A23
+   a4-after-empty-line: A1
+   a4-after-empty-line: A3
+   a6-ff-first-byte-skip: A1
+   a6-ff-first-byte-skip: A2
+   a6-ff-first-byte-skip: A3
+   a6-ff-first-byte-skip: A4
+   a6-ff-first-byte-skip: A7
+   a6-ff-first-byte-skip: A8
+   a6-ff-first-byte-skip: A9
+   a6-ff-first-byte-skip: A10
+   a6-ff-first-byte-skip: A11
+   a6-ff-first-byte-skip: A12
+   a6-ff-first-byte-skip: A13
+   a6-ff-first-byte-skip: A14
+   a6-ff-first-byte-skip: A15
+   a6-ff-first-byte-skip: A18
+   a6-ff-first-byte-skip: A19
+   a6-ff-first-byte-skip: A20
+   a6-ff-first-byte-skip: A23
+   a6-ff-first-byte-skip: A24
+   a8-trial-count-clamped: A11
+   a8-trial-count-clamped: A15
+   a9-conf-body-unchecked: A8
+   a10-downgrade-no-trial: A19
+   a11-four-starts: A3
+   a11-four-starts: A6
+   a11-four-starts: A7
+   a11-four-starts: A9
+   a11-four-starts: A10
+   a11-four-starts: A12
+   a11-four-starts: A13
+   a11-four-starts: A14
+   a11-four-starts: A15
+   a11-four-starts: A17
+   a11-four-starts: A19
+   a11-four-starts: A20
+   a11-restart-resets-count: A1
+   a11-restart-resets-count: A2
+   a11-restart-resets-count: A3
+   a11-restart-resets-count: A4
+   a11-restart-resets-count: A6
+   a11-restart-resets-count: A7
+   a11-restart-resets-count: A8
+   a11-restart-resets-count: A9
+   a11-restart-resets-count: A10
+   a11-restart-resets-count: A12
+   a11-restart-resets-count: A13
+   a11-restart-resets-count: A14
+   a11-restart-resets-count: A15
+   a11-restart-resets-count: A17
+   a11-restart-resets-count: A18
+   a11-restart-resets-count: A19
+   a11-restart-resets-count: A20
+   a11-restart-resets-count: A23
+   a11-restart-resets-count: A24
+   a12-answer-before-commit: A15
+   a14-confirm-erases-old: A13
+   a15-torn-record-stops-scan: A11
+   a17-first-image-confirmed: A2
+   a17-first-image-confirmed: A10
+   a17-first-image-confirmed: A11
+   a17-first-image-confirmed: A12
+   a17-first-image-confirmed: A19
+   a17-refuse-after-rollback: A1
+   a17-refuse-after-rollback: A2
+   a17-refuse-after-rollback: A3
+   a17-refuse-after-rollback: A4
+   a17-refuse-after-rollback: A6
+   a17-refuse-after-rollback: A7
+   a17-refuse-after-rollback: A8
+   a17-refuse-after-rollback: A9
+   a17-refuse-after-rollback: A10
+   a17-refuse-after-rollback: A11
+   a17-refuse-after-rollback: A12
+   a17-refuse-after-rollback: A13
+   a17-refuse-after-rollback: A14
+   a17-refuse-after-rollback: A15
+   a17-refuse-after-rollback: A18
+   a17-refuse-after-rollback: A19
+   a17-refuse-after-rollback: A20
+   a17-refuse-after-rollback: A23
+   a17-refuse-after-rollback: A24
+   a18-ckpt-lag: A15
+   a18-ckpt-lag: A19
+   a19-xfer-offset-checkpoint: A2
+   a19-confirm-status-stale: A2
+   a19-confirm-status-stale: A3
+   a19-confirm-status-stale: A12
+   a20-end-ignores-floor: A7
+   a20-end-ignores-floor: A19
+   a20-floor-equal-refused: A1
+   a20-floor-equal-refused: A2
+   a20-floor-equal-refused: A3
+   a20-floor-equal-refused: A4
+   a20-floor-equal-refused: A6
+   a20-floor-equal-refused: A7
+   a20-floor-equal-refused: A8
+   a20-floor-equal-refused: A9
+   a20-floor-equal-refused: A10
+   a20-floor-equal-refused: A11
+   a20-floor-equal-refused: A12
+   a20-floor-equal-refused: A13
+   a20-floor-equal-refused: A14
+   a20-floor-equal-refused: A15
+   a20-floor-equal-refused: A18
+   a20-floor-equal-refused: A19
+   a20-floor-equal-refused: A23
+   a20-floor-equal-refused: A24
+   a23-resume-reerases-sector: A18

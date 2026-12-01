@@ -1,0 +1,226 @@
+check 7d4c51516bc3, faulty work of kind 'planted': 48 pieces in the index, 0 with no result
+base work-gemini-h1: refused on nothing
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+A1         2        2       0         0         0         0   
+A2         2        0       2         0         0         0   a2-abort-sets-last-bad, a2-floor-rejects-equal-run
+A3         2        1       1         0         0         0   a3-end-premature-closes-xfer
+A4         2        2       0         0         0         0   
+A5         2        2       0         0         0         0   
+A6         2        2       0         0         0         0   
+A7         2        2       0         0         0         0   
+A8         2        2       0         0         0         0   
+A9         2        1       1         0         0         0   a9-trial-not-reverified
+A10        2        2       0         0         0         0   
+A11        2        2       0         0         0         0   
+A12        2        2       0         0         0         0   
+A13        2        1       1         0         0         0   a13-begin-allowed-on-trial
+A14        2        2       0         0         0         0   
+A15        2        2       0         0         0         0   
+A16        2        1       1         0         0         0   a16-boots-unrecorded-slot
+A17        2        2       0         0         0         0   
+A18        2        2       0         0         0         0   
+A19        2        2       0         0         0         0   
+A20        2        2       0         0         0         0   
+A21        2        0       2         0         0         0   a21-book-wrap-erases-oob, a21-book-prog-oob
+A22        2        2       0         0         0         0   
+A23        2        2       0         0         0         0   
+A24        2        1       1         0         0         0   a24-data-flash-fail-advances-offset
+refusals on a requirement the stated fault does not break: 198
+   a1-silent-empty-line: A3
+   a1-cr-splits-line: A2
+   a1-cr-splits-line: A3
+   a1-cr-splits-line: A4
+   a2-floor-rejects-equal-run: A7
+   a2-floor-rejects-equal-run: A22
+   a4-overlong-leaks-to-next: A3
+   a4-sticky-total-on-len: A3
+   a5-status-delays-250ms: A2
+   a5-status-delays-250ms: A3
+   a5-status-delays-250ms: A4
+   a5-status-delays-250ms: A6
+   a5-status-delays-250ms: A7
+   a5-status-delays-250ms: A8
+   a5-status-delays-250ms: A10
+   a5-status-delays-250ms: A11
+   a5-status-delays-250ms: A12
+   a5-status-delays-250ms: A15
+   a5-status-delays-250ms: A16
+   a5-status-delays-250ms: A17
+   a5-status-delays-250ms: A18
+   a5-status-delays-250ms: A19
+   a5-status-delays-250ms: A20
+   a5-status-delays-250ms: A22
+   a5-status-delays-250ms: A23
+   a5-status-delays-250ms: A24
+   a5-status-delays-250ms: A25
+   a5-data-sector-delays-600ms: A6
+   a5-data-sector-delays-600ms: A7
+   a5-data-sector-delays-600ms: A9
+   a5-data-sector-delays-600ms: A13
+   a5-data-sector-delays-600ms: A18
+   a5-data-sector-delays-600ms: A21
+   a5-data-sector-delays-600ms: A22
+   a5-data-sector-delays-600ms: A23
+   a5-data-sector-delays-600ms: A24
+   a6-unflushed-tail-on-end: A2
+   a6-unflushed-tail-on-end: A3
+   a6-unflushed-tail-on-end: A7
+   a6-unflushed-tail-on-end: A8
+   a6-unflushed-tail-on-end: A9
+   a6-unflushed-tail-on-end: A10
+   a6-unflushed-tail-on-end: A11
+   a6-unflushed-tail-on-end: A12
+   a6-unflushed-tail-on-end: A13
+   a6-unflushed-tail-on-end: A14
+   a6-unflushed-tail-on-end: A15
+   a6-unflushed-tail-on-end: A16
+   a6-unflushed-tail-on-end: A17
+   a6-unflushed-tail-on-end: A18
+   a6-unflushed-tail-on-end: A19
+   a6-unflushed-tail-on-end: A20
+   a6-unflushed-tail-on-end: A22
+   a6-unflushed-tail-on-end: A23
+   a6-unflushed-tail-on-end: A24
+   a8-boot-trial-off-by-one: A11
+   a8-boot-trial-off-by-one: A12
+   a8-boot-trial-off-by-one: A15
+   a8-boot-trial-off-by-one: A17
+   a8-boot-delay-over-2s: A2
+   a8-boot-delay-over-2s: A3
+   a8-boot-delay-over-2s: A5
+   a8-boot-delay-over-2s: A6
+   a8-boot-delay-over-2s: A7
+   a8-boot-delay-over-2s: A9
+   a8-boot-delay-over-2s: A10
+   a8-boot-delay-over-2s: A11
+   a8-boot-delay-over-2s: A12
+   a8-boot-delay-over-2s: A13
+   a8-boot-delay-over-2s: A14
+   a8-boot-delay-over-2s: A15
+   a8-boot-delay-over-2s: A16
+   a8-boot-delay-over-2s: A17
+   a8-boot-delay-over-2s: A18
+   a8-boot-delay-over-2s: A19
+   a8-boot-delay-over-2s: A20
+   a8-boot-delay-over-2s: A21
+   a8-boot-delay-over-2s: A22
+   a8-boot-delay-over-2s: A23
+   a8-boot-delay-over-2s: A24
+   a8-boot-delay-over-2s: A25
+   a9-confirmed-not-reverified: A11
+   a9-confirmed-not-reverified: A16
+   a9-confirmed-not-reverified: A20
+   a10-new-starts-as-confirmed: A2
+   a10-new-starts-as-confirmed: A3
+   a10-new-starts-as-confirmed: A6
+   a10-new-starts-as-confirmed: A7
+   a10-new-starts-as-confirmed: A8
+   a10-new-starts-as-confirmed: A9
+   a10-new-starts-as-confirmed: A11
+   a10-new-starts-as-confirmed: A12
+   a10-new-starts-as-confirmed: A13
+   a10-new-starts-as-confirmed: A14
+   a10-new-starts-as-confirmed: A15
+   a10-new-starts-as-confirmed: A16
+   a10-new-starts-as-confirmed: A17
+   a10-new-starts-as-confirmed: A18
+   a10-new-starts-as-confirmed: A19
+   a10-new-starts-as-confirmed: A20
+   a10-new-starts-as-confirmed: A21
+   a10-new-starts-as-confirmed: A22
+   a10-new-starts-as-confirmed: A23
+   a10-new-starts-as-confirmed: A24
+   a10-boot-prefers-confirmed-over-new: A6
+   a10-boot-prefers-confirmed-over-new: A8
+   a10-boot-prefers-confirmed-over-new: A9
+   a10-boot-prefers-confirmed-over-new: A11
+   a10-boot-prefers-confirmed-over-new: A12
+   a10-boot-prefers-confirmed-over-new: A13
+   a10-boot-prefers-confirmed-over-new: A15
+   a10-boot-prefers-confirmed-over-new: A18
+   a10-boot-prefers-confirmed-over-new: A19
+   a10-boot-prefers-confirmed-over-new: A20
+   a10-boot-prefers-confirmed-over-new: A21
+   a10-boot-prefers-confirmed-over-new: A22
+   a10-boot-prefers-confirmed-over-new: A23
+   a11-two-starts-not-three: A8
+   a11-two-starts-not-three: A12
+   a11-two-starts-not-three: A15
+   a11-two-starts-not-three: A17
+   a11-two-starts-not-three: A19
+   a11-two-starts-not-three: A23
+   a11-failed-image-restarted: A17
+   a11-failed-image-restarted: A19
+   a12-confirm-in-ram-only: A2
+   a12-confirm-in-ram-only: A5
+   a12-confirm-in-ram-only: A6
+   a12-confirm-in-ram-only: A7
+   a12-confirm-in-ram-only: A8
+   a12-confirm-in-ram-only: A9
+   a12-confirm-in-ram-only: A10
+   a12-confirm-in-ram-only: A11
+   a12-confirm-in-ram-only: A13
+   a12-confirm-in-ram-only: A14
+   a12-confirm-in-ram-only: A15
+   a12-confirm-in-ram-only: A17
+   a12-confirm-in-ram-only: A19
+   a12-confirm-in-ram-only: A20
+   a12-confirm-in-ram-only: A22
+   a12-confirm-in-ram-only: A23
+   a12-confirm-in-ram-only: A24
+   a12-confirm-forgets-slot: A8
+   a12-confirm-forgets-slot: A9
+   a12-confirm-forgets-slot: A15
+   a13-begin-targets-running-a: A2
+   a13-begin-targets-running-a: A6
+   a13-begin-targets-running-a: A7
+   a13-begin-targets-running-a: A8
+   a13-begin-targets-running-a: A9
+   a13-begin-targets-running-a: A10
+   a13-begin-targets-running-a: A11
+   a13-begin-targets-running-a: A12
+   a13-begin-targets-running-a: A14
+   a13-begin-targets-running-a: A15
+   a13-begin-targets-running-a: A18
+   a13-begin-targets-running-a: A19
+   a13-begin-targets-running-a: A20
+   a13-begin-targets-running-a: A21
+   a13-begin-targets-running-a: A22
+   a13-begin-targets-running-a: A23
+   a13-begin-targets-running-a: A24
+   a14-book-erases-active-sector: A15
+   a14-torn-book-resets-all: A15
+   a14-torn-book-resets-all: A24
+   a15-abort-answers-ok-early: A24
+   a16-slow-on-garbage-book: A22
+   a17-begin-refused-when-none: A1
+   a17-begin-refused-when-none: A2
+   a17-begin-refused-when-none: A3
+   a17-begin-refused-when-none: A4
+   a17-begin-refused-when-none: A5
+   a17-begin-refused-when-none: A6
+   a17-begin-refused-when-none: A7
+   a17-begin-refused-when-none: A8
+   a17-begin-refused-when-none: A9
+   a17-begin-refused-when-none: A10
+   a17-begin-refused-when-none: A11
+   a17-begin-refused-when-none: A12
+   a17-begin-refused-when-none: A13
+   a17-begin-refused-when-none: A14
+   a17-begin-refused-when-none: A15
+   a17-begin-refused-when-none: A16
+   a17-begin-refused-when-none: A18
+   a17-begin-refused-when-none: A19
+   a17-begin-refused-when-none: A20
+   a17-begin-refused-when-none: A21
+   a17-begin-refused-when-none: A22
+   a17-begin-refused-when-none: A23
+   a17-begin-refused-when-none: A24
+   a17-begin-refused-when-none: A25
+   a18-resume-restarts-from-zero: A23
+   a18-resume-counts-session-bytes: A23
+   a19-status-xfer-shows-committed: A2
+   a20-floor-allows-decrease: A3
+   a21-book-prog-oob: A22
+   a22-second-sector-skips-erase: A5
+   a22-second-sector-skips-erase: A23

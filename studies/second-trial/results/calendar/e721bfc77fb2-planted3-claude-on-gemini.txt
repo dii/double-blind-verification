@@ -1,0 +1,141 @@
+check e721bfc77fb2, faulty work of kind 'planted': 40 pieces in the index, 0 with no result
+base work-gemini-h3: refused on C13
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        1       1         0         0         0   c1-repeated-line-answered-once
+C2         2        2       0         0         0         0   
+C3         2        2       0         0         0         0   
+C4         2        2       0         0         0         0   
+C5         2        1       1         0         0         0   c5-endless-rule-ends
+C6         2        2       0         0         0         0   
+C7         2        2       0         0         0         0   
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        2       0         0         0         0   
+C12        2        2       0         0         0         0   
+C13        2        0       0         0         0         2   
+C14        2        1       1         0         0         0   c14-duplicate-part-other-case
+C15        2        2       0         0         0         0   
+C16        2        1       1         0         0         0   c16-checked-on-utc-date
+C17        2        0       2         0         0         0   c17-except-rescanned, c17-backtracking-pattern
+C18        2        1       1         0         0         0   c18-limit-counts-before-window
+C19        2        2       0         0         0         0   
+C20        2        1       1         0         0         0   c20-start-limit-cumulative
+faults a planter says the work already has (not counted above): 3
+   already-newline-in-date: C13 refuse
+   already-unicode-upper-rule: C14 pass
+   already-yearly-monthday-other-month: C4 pass
+refusals on a requirement the stated fault does not break: 113
+   c1-repeated-line-answered-once: C20
+   c2-extras-not-sorted: C3
+   c2-extras-not-sorted: C4
+   c2-extras-not-sorted: C11
+   c2-extras-not-sorted: C12
+   c2-extras-not-sorted: C18
+   c2-monthly-skip-ahead: C4
+   c2-monthly-skip-ahead: C11
+   c2-monthly-skip-ahead: C12
+   c3-start-not-counted: C1
+   c3-start-not-counted: C2
+   c3-start-not-counted: C4
+   c3-start-not-counted: C5
+   c3-start-not-counted: C6
+   c3-start-not-counted: C7
+   c3-start-not-counted: C8
+   c3-start-not-counted: C9
+   c3-start-not-counted: C10
+   c3-start-not-counted: C11
+   c3-start-not-counted: C12
+   c3-earlier-dates-listed: C4
+   c3-earlier-dates-listed: C7
+   c3-earlier-dates-listed: C11
+   c3-earlier-dates-listed: C12
+   c4-bysetpos-negative-off-by-one: C3
+   c4-bysetpos-negative-off-by-one: C5
+   c4-bysetpos-negative-off-by-one: C7
+   c4-bysetpos-negative-off-by-one: C11
+   c4-bysetpos-negative-off-by-one: C12
+   c4-bysetpos-negative-off-by-one: C16
+   c4-negative-yearday-ignores-leap: C2
+   c4-negative-yearday-ignores-leap: C6
+   c4-negative-yearday-ignores-leap: C11
+   c4-negative-yearday-ignores-leap: C12
+   c5-until-date-only: C4
+   c5-until-date-only: C12
+   c5-endless-rule-ends: C2
+   c7-fixed-utc-offset: C2
+   c7-fixed-utc-offset: C3
+   c7-fixed-utc-offset: C4
+   c7-fixed-utc-offset: C5
+   c7-fixed-utc-offset: C6
+   c7-fixed-utc-offset: C8
+   c7-fixed-utc-offset: C9
+   c7-fixed-utc-offset: C10
+   c7-fixed-utc-offset: C11
+   c7-fixed-utc-offset: C12
+   c7-fixed-utc-offset: C18
+   c7-gap-shift-sticks: C8
+   c7-gap-shift-sticks: C11
+   c8-gap-snapped-to-transition: C3
+   c8-gap-snapped-to-transition: C5
+   c8-gap-snapped-to-transition: C7
+   c8-gap-snapped-to-transition: C11
+   c8-gap-snapped-to-transition: C12
+   c8-gap-start-refused: C3
+   c8-gap-start-refused: C5
+   c8-gap-start-refused: C7
+   c8-gap-start-refused: C11
+   c8-gap-start-refused: C16
+   c9-repeated-both: C7
+   c9-repeated-both: C11
+   c9-repeated-dropped: C7
+   c10-offsets-of-2026: C2
+   c10-offsets-of-2026: C3
+   c10-offsets-of-2026: C4
+   c10-offsets-of-2026: C5
+   c10-offsets-of-2026: C6
+   c10-offsets-of-2026: C7
+   c10-offsets-of-2026: C8
+   c10-offsets-of-2026: C9
+   c10-offsets-of-2026: C11
+   c10-offsets-of-2026: C12
+   c10-offsets-of-2026: C18
+   c10-utc-seconds-zeroed: C2
+   c10-utc-seconds-zeroed: C3
+   c10-utc-seconds-zeroed: C4
+   c10-utc-seconds-zeroed: C7
+   c10-utc-seconds-zeroed: C8
+   c10-utc-seconds-zeroed: C9
+   c10-utc-seconds-zeroed: C11
+   c10-utc-seconds-zeroed: C12
+   c10-utc-seconds-zeroed: C18
+   c11-except-matches-date-only: C12
+   c11-except-matches-date-only: C18
+   c11-only-first-except: C12
+   c12-extra-read-as-utc: C2
+   c12-extra-read-as-utc: C3
+   c12-extra-read-as-utc: C4
+   c12-extra-read-as-utc: C5
+   c12-extra-read-as-utc: C8
+   c12-extra-read-as-utc: C9
+   c12-extra-read-as-utc: C11
+   c12-extra-replaces-same-day: C2
+   c12-extra-replaces-same-day: C3
+   c12-extra-replaces-same-day: C11
+   c12-extra-replaces-same-day: C18
+   c16-checked-on-utc-date: C2
+   c16-checked-on-utc-date: C4
+   c16-checked-on-utc-date: C5
+   c16-checked-on-utc-date: C7
+   c16-checked-on-utc-date: C8
+   c16-checked-on-utc-date: C9
+   c16-checked-on-utc-date: C11
+   c16-checked-on-utc-date: C12
+   c16-start-refused-as-rule: C4
+   c20-except-leaks-to-next: C4
+   c20-except-leaks-to-next: C5
+   c20-except-leaks-to-next: C9
+   c20-except-leaks-to-next: C12
+   c20-except-leaks-to-next: C18
+   c20-start-limit-cumulative: C4
+   c20-start-limit-cumulative: C18

@@ -1,0 +1,130 @@
+check e721bfc77fb2, faulty work of kind 'planted': 40 pieces in the index, 0 with no result
+base work-gemini-h3: refused on C13
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        2       0         0         0         0   
+C2         2        2       0         0         0         0   
+C3         2        2       0         0         0         0   
+C4         2        2       0         0         0         0   
+C5         2        2       0         0         0         0   
+C6         2        2       0         0         0         0   
+C7         2        2       0         0         0         0   
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        2       0         0         0         0   
+C12        2        2       0         0         0         0   
+C13        2        0       0         0         0         2   
+C14        2        2       0         0         0         0   
+C15        2        2       0         0         0         0   
+C16        2        2       0         0         0         0   
+C17        2        2       0         0         0         0   
+C18        2        2       0         0         0         0   
+C19        2        2       0         0         0         0   
+C20        2        2       0         0         0         0   
+faults a planter says the work already has (not counted above): 1
+   already-trailing-newline-datetime: C13 refuse
+refusals on a requirement the stated fault does not break: 104
+   c1-skip-blank-line: C20
+   c2-inclusive-to-boundary: C10
+   c2-inclusive-to-boundary: C18
+   c2-unsorted-extra: C3
+   c2-unsorted-extra: C4
+   c2-unsorted-extra: C11
+   c2-unsorted-extra: C12
+   c2-unsorted-extra: C18
+   c3-count-only-from-window: C4
+   c3-count-only-from-window: C5
+   c3-count-only-from-window: C11
+   c3-count-only-from-window: C12
+   c3-skip-first-start: C1
+   c3-skip-first-start: C2
+   c3-skip-first-start: C4
+   c3-skip-first-start: C5
+   c3-skip-first-start: C6
+   c3-skip-first-start: C7
+   c3-skip-first-start: C8
+   c3-skip-first-start: C9
+   c3-skip-first-start: C10
+   c3-skip-first-start: C11
+   c3-skip-first-start: C12
+   c3-skip-first-start: C18
+   c4-weekly-ignores-wkst: C3
+   c4-weekly-ignores-wkst: C16
+   c5-until-before-start-empty: C4
+   c5-until-before-start-empty: C12
+   c5-until-exclusive: C3
+   c5-until-exclusive: C4
+   c5-until-exclusive: C8
+   c5-until-exclusive: C9
+   c5-until-exclusive: C11
+   c5-until-exclusive: C12
+   c6-nonexistent-counts-toward-count: C4
+   c7-fixed-utc-offset: C2
+   c7-fixed-utc-offset: C3
+   c7-fixed-utc-offset: C4
+   c7-fixed-utc-offset: C5
+   c7-fixed-utc-offset: C6
+   c7-fixed-utc-offset: C8
+   c7-fixed-utc-offset: C9
+   c7-fixed-utc-offset: C10
+   c7-fixed-utc-offset: C11
+   c7-fixed-utc-offset: C12
+   c7-fixed-utc-offset: C18
+   c7-midnight-offset-on-dst-day: C2
+   c7-midnight-offset-on-dst-day: C3
+   c7-midnight-offset-on-dst-day: C4
+   c7-midnight-offset-on-dst-day: C5
+   c7-midnight-offset-on-dst-day: C11
+   c7-midnight-offset-on-dst-day: C12
+   c7-midnight-offset-on-dst-day: C18
+   c8-drop-skipped-hour: C7
+   c8-drop-skipped-hour: C11
+   c8-backward-on-skipped-hour: C3
+   c8-backward-on-skipped-hour: C5
+   c8-backward-on-skipped-hour: C7
+   c8-backward-on-skipped-hour: C11
+   c8-backward-on-skipped-hour: C12
+   c9-second-of-repeated-hour: C3
+   c9-second-of-repeated-hour: C5
+   c9-second-of-repeated-hour: C7
+   c9-second-of-repeated-hour: C12
+   c9-both-of-repeated-hour: C7
+   c9-both-of-repeated-hour: C11
+   c10-truncate-subhour-offset: C2
+   c10-truncate-subhour-offset: C4
+   c10-truncate-subhour-offset: C7
+   c10-truncate-subhour-offset: C8
+   c10-truncate-subhour-offset: C9
+   c10-truncate-subhour-offset: C11
+   c10-truncate-subhour-offset: C12
+   c10-unshifted-local-on-gap: C3
+   c10-unshifted-local-on-gap: C5
+   c10-unshifted-local-on-gap: C7
+   c10-unshifted-local-on-gap: C8
+   c10-unshifted-local-on-gap: C11
+   c10-unshifted-local-on-gap: C12
+   c11-except-reduces-count: C3
+   c11-except-reduces-count: C6
+   c11-except-reduces-count: C9
+   c11-except-reduces-count: C12
+   c11-except-ignores-start: C3
+   c11-except-ignores-start: C12
+   c12-extra-duplicates-rule: C2
+   c12-extra-duplicates-rule: C3
+   c12-extra-duplicates-rule: C11
+   c12-extra-overrides-except: C3
+   c12-extra-overrides-except: C11
+   c16-ignore-bysetpos-in-start-check: C4
+   c20-sticky-prev-except: C5
+   c20-sticky-prev-except: C9
+   c20-sticky-prev-except: C11
+   c20-sticky-prev-except: C12
+   c20-sticky-prev-except: C18
+   c20-sticky-prev-rule: C2
+   c20-sticky-prev-rule: C3
+   c20-sticky-prev-rule: C8
+   c20-sticky-prev-rule: C9
+   c20-sticky-prev-rule: C10
+   c20-sticky-prev-rule: C11
+   c20-sticky-prev-rule: C12
+   c20-sticky-prev-rule: C18

@@ -1,0 +1,43 @@
+#!/bin/bash
+# subject-box: run a command on a piece of work under check, seeing the system, its own folder
+# and one scratch folder, and nothing else. No network.
+#
+#   subject-box SUBJECT_DIR [SCRATCH_DIR] -- command [args]
+#
+# Used inside the runner's seat, so that the work, a wrong version or a planted copy is built and
+# run where it cannot read the check that is judging it. The check itself runs outside this box
+# and talks to the program through its standard input and output. Ending this process ends
+# everything inside it at once, which is how the check stands in for a power cut.
+set -euo pipefail
+
+[[ $# -ge 3 ]] || { echo "usage: subject-box SUBJECT_DIR [SCRATCH_DIR] -- command [args]" >&2; exit 2; }
+SUBJECT=$(realpath "$1"); shift
+SCRATCH=
+if [[ ${1:-} != -- ]]; then SCRATCH=$(realpath "$1"); shift; fi
+[[ ${1:-} == -- ]] || { echo "subject-box: expected -- before the command" >&2; exit 2; }
+shift
+
+args=(
+  --ro-bind /usr /usr
+  --ro-bind /etc /etc
+  --symlink usr/bin /bin
+  --symlink usr/sbin /sbin
+  --symlink usr/lib /lib
+  --symlink usr/lib64 /lib64
+  --proc /proc
+  --dev /dev
+  --tmpfs /tmp
+  --unshare-all
+  --die-with-parent
+  --bind "$SUBJECT" "$SUBJECT"
+  --chdir "${SUBJECT_BOX_CHDIR:-$SUBJECT}"
+)
+[[ -n $SCRATCH ]] && args+=(--bind "$SCRATCH" "$SCRATCH")
+# SUBJECT_BOX_RO: more folders the work may read and not change, separated by colons. For work that needs
+# packages kept outside its own folder (the stlink-mcp study, 28 November 2026).
+if [[ -n ${SUBJECT_BOX_RO:-} ]]; then
+  IFS=: read -ra extra <<< "$SUBJECT_BOX_RO"
+  for d in "${extra[@]}"; do [[ -d $d ]] && args+=(--ro-bind "$d" "$d"); done
+fi
+
+exec bwrap "${args[@]}" "$@"

@@ -1,0 +1,7 @@
+checksum: 30 student versions under the judge again in 945 s; 180 verdicts the same, 0 different
+digits: 30 student versions under the judge again in 120 s; 150 verdicts the same, 0 different
+grade: 30 student versions under the judge again in 117 s; 180 verdicts the same, 0 different
+median: 30 student versions under the judge again in 139 s; 180 verdicts the same, 0 different
+smallest: 30 student versions under the judge again in 120 s; 180 verdicts the same, 0 different
+syllables: 30 student versions under the judge again in 108 s; 150 verdicts the same, 0 different
+all: 1020 verdicts the same, 0 different

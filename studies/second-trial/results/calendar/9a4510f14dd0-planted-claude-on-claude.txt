@@ -1,0 +1,67 @@
+check 9a4510f14dd0, faulty work of kind 'planted': 40 pieces in the index, 0 with no result
+base work-claude-h1: refused on C4 C5
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        0       2         0         0         0   c1-last-line-unanswered, c1-lone-cr-splits
+C2         2        2       0         0         0         0   
+C3         2        2       0         0         0         0   
+C4         2        0       0         0         0         2   
+C5         2        0       0         0         0         2   
+C6         2        2       0         0         0         0   
+C7         2        1       1         0         0         0   c7-gap-time-sticks
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        2       0         0         0         0   
+C12        2        1       1         0         0         0   c12-extra-after-until-dropped
+C13        2        1       1         0         0         0   c13-null-field-allowed
+C14        2        2       0         0         0         0   
+C15        2        2       0         0         0         0   
+C16        2        2       0         0         0         0   
+C17        2        1       1         0         0         0   c17-except-list-scan
+C18        2        2       0         0         0         0   
+C19        2        2       0         0         0         0   
+C20        2        1       1         0         0         0   c20-missing-field-hash-order
+faults a planter says the work already has (not counted above): 7
+   already-date-trailing-newline: C13 pass
+   already-rule-trailing-newline: C14 pass
+   already-unicode-case-folding: C14 pass
+   already-long-bylist-slow: C17 pass
+   already-2101-local-dropped: C2 pass
+   already-yearly-bymonth-order: C4 refuse
+   already-duplicate-value-counted: C5 refuse
+refusals on a requirement the stated fault does not break: 35
+   c2-first-period-skipped: C7
+   c2-window-end-inclusive: C12
+   c3-start-not-counted: C2
+   c3-start-not-counted: C6
+   c3-start-not-counted: C19
+   c3-start-not-counted: C20
+   c4-wkst-ignored-weekly: C3
+   c4-wkst-ignored-weekly: C20
+   c7-gap-time-sticks: C8
+   c7-gap-time-sticks: C10
+   c7-gap-time-sticks: C19
+   c7-seconds-dropped: C8
+   c7-seconds-dropped: C10
+   c8-gap-dropped: C10
+   c8-gap-dropped: C19
+   c8-gap-offset-after: C10
+   c8-gap-offset-after: C19
+   c9-both-of-two: C10
+   c9-both-of-two: C19
+   c9-second-of-two: C10
+   c9-second-of-two: C19
+   c10-gap-local-unresolved: C8
+   c10-gap-local-unresolved: C19
+   c10-utc-from-noon-offset: C8
+   c10-utc-from-noon-offset: C9
+   c10-utc-from-noon-offset: C19
+   c11-except-not-counted: C12
+   c11-except-not-counted: C20
+   c11-except-whole-day: C18
+   c12-extra-after-until-dropped: C19
+   c16-setpos-not-checked: C17
+   c16-weekly-any-day-of-week: C1
+   c18-truncated-at-5000: C17
+   c20-except-carried-over: C11
+   c20-except-carried-over: C12

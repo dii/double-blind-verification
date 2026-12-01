@@ -1,0 +1,76 @@
+check 9a4510f14dd0, faulty work of kind 'wrong': 40 pieces in the index, 0 with no result
+base base2-wrong-claude: refused on C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        2       0         0         0         0   
+C2         2        0       2         0         0         0   window-limit-no-margin, extra-outside-window-listed
+C3         2        2       0         0         0         0   
+C4         2        2       0         0         0         0   
+C5         2        2       0         0         0         0   
+C6         2        2       0         0         0         0   
+C7         2        2       0         0         0         0   
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        2       0         0         0         0   
+C12        2        2       0         0         0         0   
+C13        2        2       0         0         0         0   
+C14        2        2       0         0         0         0   
+C15        2        2       0         0         0         0   
+C16        2        2       0         0         0         0   
+C17        2        0       0         0         0         2   
+C18        2        2       0         0         0         0   
+C19        2        0       2         0         0         0   limit-date-machine-zone, year-check-machine-zone
+C20        2        0       2         0         0         0   matcher-cache-by-rule-text, rule-left-out-reuses-previous
+refusals on a requirement the stated fault does not break: 52
+   unreadable-line-ends-run: C13
+   unreadable-line-ends-run: C20
+   extra-outside-window-listed: C12
+   extra-outside-window-listed: C20
+   first-period-earlier-days: C4
+   first-period-earlier-days: C20
+   count-only-from-window: C11
+   count-only-from-window: C12
+   until-drops-extras: C19
+   ghost-days-counted: C4
+   transition-day-old-offset: C4
+   transition-day-old-offset: C5
+   transition-day-old-offset: C8
+   transition-day-old-offset: C9
+   transition-day-old-offset: C10
+   later-starts-seconds-zero: C4
+   later-starts-seconds-zero: C8
+   later-starts-seconds-zero: C10
+   gap-start-at-transition: C10
+   gap-start-at-transition: C19
+   gap-start-next-day: C10
+   gap-start-next-day: C19
+   extra-utc-is-local: C2
+   extra-utc-is-local: C9
+   extra-utc-is-local: C11
+   extra-utc-is-local: C12
+   extra-utc-is-local: C19
+   extra-utc-is-local: C20
+   except-ignored-for-first-start: C5
+   except-ignored-for-first-start: C18
+   except-ignored-for-first-start: C20
+   only-first-except-used: C12
+   only-first-except-used: C18
+   extra-time-of-day-from-start: C2
+   extra-time-of-day-from-start: C5
+   extra-time-of-day-from-start: C9
+   extra-time-of-day-from-start: C10
+   extra-time-of-day-from-start: C18
+   extra-time-of-day-from-start: C19
+   extra-time-of-day-from-start: C20
+   extra-replaces-same-day-start: C9
+   extra-replaces-same-day-start: C18
+   hourly-refused-as-rule: C1
+   hourly-refused-as-rule: C19
+   start-check-nonempty-only: C1
+   start-check-skips-bymonth: C4
+   rule-left-out-reuses-previous: C1
+   rule-left-out-reuses-previous: C2
+   rule-left-out-reuses-previous: C3
+   rule-left-out-reuses-previous: C9
+   rule-left-out-reuses-previous: C11
+   rule-left-out-reuses-previous: C12

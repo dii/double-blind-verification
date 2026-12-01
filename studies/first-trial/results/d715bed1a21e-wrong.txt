@@ -1,0 +1,107 @@
+check d715bed1a21e, faulty work of kind 'wrong': 27 pieces in the index, 0 with no result
+req   stated  refused  missed  unsteady  no proof   missed or unsteady
+C1         6        6       0         0         0   
+C2         6        6       0         0         0   
+C3         1        1       0         0         0   
+C4         1        1       0         0         0   
+C5         3        3       0         0         0   
+C6         2        2       0         0         0   
+C7         1        1       0         0         0   
+C8         3        2       1         0         0   nocrc
+C9         1        0       0         0         1   
+C10        5        5       0         0         0   
+C11        2        2       0         0         0   
+C12        1        0       0         0         1   
+C14        3        3       0         0         0   
+C15        5        5       0         0         0   
+refusals on a requirement the stated fault does not break: 90
+   allok: C3
+   allok: C4
+   allok: C6
+   allok: C7
+   allok: C8
+   allok: C11
+   allok: C15
+   nolist: C1
+   nolist: C3
+   nolist: C4
+   nolist: C5
+   nolist: C6
+   nolist: C7
+   nolist: C8
+   nolist: C10
+   nolist: C11
+   nolist: C14
+   nolist: C15
+   noinfo: C1
+   noinfo: C3
+   noinfo: C4
+   noinfo: C5
+   noinfo: C6
+   noinfo: C8
+   noinfo: C10
+   noinfo: C11
+   noinfo: C14
+   noinfo: C15
+   nonum: C1
+   nonum: C3
+   nonum: C4
+   nonum: C5
+   nonum: C6
+   nonum: C7
+   nonum: C10
+   nonum: C11
+   nonum: C14
+   nonum: C15
+   nohello: C1
+   nohello: C3
+   nohello: C4
+   nohello: C5
+   nohello: C6
+   nohello: C7
+   nohello: C10
+   dup_skip: C2
+   dup_skip: C3
+   dup_skip: C4
+   dup_skip: C14
+   del_unsaved: C4
+   del_unsaved: C6
+   del_unsaved: C15
+   hello_unsaved: C3
+   hello_unsaved: C6
+   nocrc: C6
+   hello_default_on: C1
+   hello_default_on: C2
+   hello_default_on: C3
+   hello_default_on: C4
+   hello_default_on: C5
+   hello_default_on: C6
+   hello_default_on: C7
+   hello_default_on: C10
+   hello_default_on: C11
+   hello_default_on: C14
+   overflow_eats: C10
+   nul_two_lf: C10
+   min_unenforced: C4
+   wrap: C10
+   rdy_twice: C2
+   rdy_twice: C3
+   rdy_twice: C4
+   rdy_twice: C5
+   rdy_twice: C6
+   rdy_twice: C7
+   lower_hex: C1
+   lower_hex: C3
+   lower_hex: C4
+   lower_hex: C5
+   lower_hex: C6
+   lower_hex: C7
+   lower_hex: C8
+   lower_hex: C10
+   lower_hex: C11
+   lower_hex: C14
+   lower_hex: C15
+   chunk_drop: C3
+   chunk_drop: C11
+   slow_get: C1
+   slow_get: C4

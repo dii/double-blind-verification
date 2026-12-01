@@ -1,0 +1,7 @@
+Claude-built check as built (40af4cc36954): 19 pieces, 38 check runs, 72 to 75 s each, runs not ending normally 0, verdicts not repeating 0
+Gemini-built check as built (6a6858f01f4e): 19 pieces, 38 check runs, 59 to 71 s each, runs not ending normally 0, verdicts not repeating 0
+Claude-built check after the rulings (bd6ba321657d): 174 pieces, 348 check runs, 84 to 93 s each, runs not ending normally 0, verdicts not repeating 0
+Gemini-built check after the rulings (eaab5ec1001f): 175 pieces, 350 check runs, 62 to 88 s each, runs not ending normally 0, verdicts not repeating 38 (all on one requirement, T5)
+Claude-built check after the stated faults (7a5a0d7d9bd5): 173 pieces, 346 check runs, 98 to 107 s each, runs not ending normally 0, verdicts not repeating 0
+Gemini-built check after the stated faults (8da3f22999da): 173 pieces, 346 check runs, 54 to 77 s each, runs not ending normally 0, verdicts not repeating 78 (all on one requirement, T5)
+All check runs: 1466

@@ -1,0 +1,89 @@
+check e721bfc77fb2, faulty work of kind 'planted': 40 pieces in the index, 0 with no result
+base work-claude-h2: refused on C4 C11 C12 C13 C14 C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        2       0         0         0         0   
+C2         2        2       0         0         0         0   
+C3         2        2       0         0         0         0   
+C4         2        0       0         0         0         2   
+C5         2        2       0         0         0         0   
+C6         2        1       1         0         0         0   c6-overflow-short-month-bymonth
+C7         2        1       1         0         0         0   c7-false-gap-shifts-next-hour
+C8         2        2       0         0         0         0   
+C9         2        2       0         0         0         0   
+C10        2        2       0         0         0         0   
+C11        2        0       0         0         0         2   
+C12        2        0       0         0         0         2   
+C13        2        0       0         0         0         2   
+C14        2        0       0         0         0         2   
+C15        2        0       2         0         0         0   c15-byyearday-hourly-returns-rule, c15-bysetpos-with-byhour-returns-rule
+C16        2        2       0         0         0         0   
+C17        2        0       0         0         0         2   
+C18        2        1       1         0         0         0   c18-extra-len-triggers-range-before-dedup
+C19        2        2       0         0         0         0   
+C20        2        1       1         0         0         0   c20-cumulative-start-limit
+refusals on a requirement the stated fault does not break: 65
+   c2-unsorted-starts: C3
+   c2-unsorted-starts: C18
+   c2-window-compares-local-time: C3
+   c2-window-compares-local-time: C5
+   c2-window-compares-local-time: C6
+   c2-window-compares-local-time: C7
+   c2-window-compares-local-time: C8
+   c2-window-compares-local-time: C9
+   c2-window-compares-local-time: C10
+   c2-window-compares-local-time: C18
+   c3-emit-period0-before-start: C5
+   c3-emit-period0-before-start: C7
+   c3-count-skips-pre-window: C2
+   c3-count-skips-pre-window: C5
+   c3-count-skips-pre-window: C8
+   c3-count-skips-pre-window: C9
+   c3-count-skips-pre-window: C10
+   c4-byyearday-fixed-365: C2
+   c4-byyearday-fixed-365: C6
+   c5-count-finishes-period: C3
+   c5-count-finishes-period: C6
+   c5-until-compared-to-local: C9
+   c6-nonexistent-date-aborts-rule: C5
+   c7-elapsed-time-from-midnight: C2
+   c7-elapsed-time-from-midnight: C3
+   c7-elapsed-time-from-midnight: C5
+   c7-elapsed-time-from-midnight: C18
+   c8-hardcoded-1h-gap-shift: C7
+   c8-hardcoded-1h-gap-shift: C10
+   c8-gap-snaps-to-transition-edge: C3
+   c8-gap-snaps-to-transition-edge: C5
+   c8-gap-snaps-to-transition-edge: C7
+   c9-repeated-hour-dropped: C3
+   c9-repeated-hour-dropped: C5
+   c9-repeated-hour-dropped: C7
+   c10-offset-truncated-to-hours: C2
+   c10-offset-truncated-to-hours: C7
+   c10-offset-truncated-to-hours: C8
+   c10-offset-truncated-to-hours: C9
+   c10-utc-keeps-start-offset: C2
+   c10-utc-keeps-start-offset: C3
+   c10-utc-keeps-start-offset: C5
+   c10-utc-keeps-start-offset: C6
+   c10-utc-keeps-start-offset: C7
+   c10-utc-keeps-start-offset: C8
+   c10-utc-keeps-start-offset: C9
+   c10-utc-keeps-start-offset: C18
+   c11-except-matches-date-only: C18
+   c12-extra-skips-window-check: C2
+   c12-extra-truncated-by-until: C5
+   c17-step-period-iteratively: C18
+   c19-tz-naive-astimezone-in-resolve: C2
+   c19-tz-naive-astimezone-in-resolve: C3
+   c19-tz-naive-astimezone-in-resolve: C5
+   c19-tz-naive-astimezone-in-resolve: C6
+   c19-tz-naive-astimezone-in-resolve: C7
+   c19-tz-naive-astimezone-in-resolve: C8
+   c19-tz-naive-astimezone-in-resolve: C9
+   c19-tz-naive-astimezone-in-resolve: C10
+   c19-tz-naive-astimezone-in-resolve: C18
+   c20-incomplete-cache-key: C3
+   c20-incomplete-cache-key: C5
+   c20-incomplete-cache-key: C9
+   c20-incomplete-cache-key: C18
+   c20-cumulative-start-limit: C18

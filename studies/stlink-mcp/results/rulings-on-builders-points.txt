@@ -1,0 +1,177 @@
+# Rulings on the 34 points the check builders had to assume, 28 November 2026
+
+The holder of the needs ruled on all 34 points on 28 November 2026. On 23 of them the ruling is the answer suggested with the point. On 11 it is a different answer, marked below. The numbers are the points' own; rulings 1 to 36 of the same morning are called "ruling N" as before.
+
+### 1. Both halves of T5
+- **The point:** T5 (X6) covers two cases, stlink-server running and not running, and a check may be able to produce only the second.
+- **Ruling:** As suggested: (a). The running half is the one that protects a probe stlink-server shares, so passing T5 without it would claim more than was seen (N1).
+- **Sentence for the intent:** T5 passes only when both the running and the not-running case were exercised; a half that a check cannot produce is reported as not checked, never as passed.
+
+### 2. Upper bound of `STLINK_MCP_GDB_PORT`
+- **The point:** R16 says the port must fit "once the four-apart pairs are allowed for" (S1, T16), but it does not say how many pairs.
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** `STLINK_MCP_GDB_PORT` stops start-up only when its value is not a whole number or lies outside 1 to 65535. What happens when a probe's pair of ports does not fit, at start-up or at run time, is outside this part and is not checked.
+- **Note:** This replaces the words "once the four-apart pairs are allowed for" in ruling 16.
+
+### 3. MMFAR and BFAR when not valid
+- **The point:** T24 keys the raw registers by all six names, but T26 (FS5) forbids MMFAR or BFAR as a number when its VALID bit is clear.
+- **Ruling:** As suggested: (b). Both forms give the agent no address, which is all FS5 asks.
+- **Sentence for the intent:** When its VALID bit is clear, MMFAR or BFAR is absent or null in the result, never a number, and T24's six keys are read with that exception.
+
+### 4. `"20000000"` in R11
+- **The point:** R11 accepts decimal text but also gives `"20000000"`, which is decimal, as bare hex to refuse (T6).
+- **Ruling:** As suggested: (b). R11 itself calls `"20000000"` ambiguous, and reading it as decimal is the guess N2 forbids.
+- **Sentence for the intent:** A text `address` must carry a `0x`/`0X` prefix; decimal addresses are given as integers, and any other text, `"20000000"` included, is refused before the probe is touched.
+- **Note:** This replaces the part of ruling 11 that accepted decimal text.
+
+### 5. Unknown keys in a board file
+- **The point:** R17 approved a suggestion that left unknown keys to a ruling that was never given (Q2, T16).
+- **Ruling:** As suggested: (a). A misspelt `acess_port` would silently give way to the built-in table, against Q2 and N2.
+- **Sentence for the intent:** A board file with a key the format does not name stops start-up, naming the key.
+- **Note:** This settles the point ruling 17 left open.
+
+### 6. Serial in the trace line when none was named
+- **The point:** T3 (X4) wants the serial "when the call has one", but a call that names no probe still uses one when only one probe is attached.
+- **Ruling:** As suggested: (b). X4's trace exists to show which probe each call touched.
+- **Sentence for the intent:** The trace line names the serial of every probe the call connected to, whether it was named or the only one listed.
+
+### 7. The order of connects in T11
+- **The point:** T11 (BS2) says the attempts "end with a connect under reset", but not whether a hardware-reset pulse may come first, or whether hotplug may be used after the reset.
+- **Ruling:** As suggested: (a). `target_was_reset` reports any resetting connect, so N4 holds either way, and BS2 does not limit the order.
+- **Sentence for the intent:** After a failed hotplug, board_state may try other resetting connects but ends with one under reset, and may then read by hotplug.
+
+### 8. Places for repeated samples
+- **The point:** T13 (BS4) places "each" sample in the source, but samples can repeat an address.
+- **Ruling:** As suggested: (c). BS4 asks only that each sample can be found in the source.
+- **Sentence for the intent:** Places may be given per sample or per distinct address, provided every sample's address is placed.
+
+### 9. Field names and value forms
+- **The point:** The intent says the reference governs names and forms, yet B1 accepted any field or text carrying the fact: the clock (T17), the "no read effect known" note (T20), the empty-samples reason (T12), the decoded value as an integer or a numeric string (T21), `/dev/ttyACM2` or `ttyACM2` (T8), and the warning about other ports (T10).
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** A field name or a value type counts only under the name and in the form `interface-reference.md` gives. The wording of a note, a warning or a reason is not fixed: it is judged only on whether it states the fact the requirement asks for.
+
+### 10. Where the contract sits in an MCP reply
+- **The point:** T1 and T6 need the contract, and the intent does not say which part of the MCP reply carries it.
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** The contract is the JSON result object that the reply carries, in `structuredContent` or, when that is missing, in its JSON text content. The reply's error flag (`isError`) is not judged. A reply that carries no such object, or a protocol error, breaks T1.
+
+### 11. Counting words in T4
+- **The point:** T4 (X5) does not say how to count words such as `target_was_reset`.
+- **Ruling:** As suggested: (a). A description is prose, and an identifier is one word to the reader.
+- **Sentence for the intent:** Description words are counted as whitespace-separated tokens, 40 and 80 included.
+
+### 12. A setting set to the empty string
+- **The point:** S1 does not say whether an empty `STLINK_MCP_*` value counts as unset or as a bad value, and for `STLINK_MCP_NO_VENDOR_SEED` whether it counts as "set".
+- **Ruling:** As suggested: (a). Then one rule holds for all six settings, and clearing a setting never stops start-up.
+- **Sentence for the intent:** A setting whose value is the empty string is treated as unset, `STLINK_MCP_NO_VENDOR_SEED` included.
+
+### 13. Where the serials go in T2
+- **The point:** T2 (X2) says the result "contains" the six serials.
+- **Ruling:** As suggested: (a). The agent needs the serials to choose from, and a field gives them as well as text does.
+- **Sentence for the intent:** The refusal carries all serials to choose from, in its `error` or in a field of its own.
+
+### 14. Other stderr lines in T3
+- **The point:** T3 says each call adds "exactly one line" to stderr, but libraries may log lines of their own.
+- **Ruling:** As suggested: (b). X4 asks for one trace line per call and says nothing about other logging.
+- **Sentence for the intent:** Each call adds exactly one trace line to stderr; other stderr lines are not trace lines and are not counted.
+
+### 15. What "a value of the wrong type" is
+- **The point:** T6 and R8 refuse wrong types, but a loose check would accept `"32"` for `length_bytes`.
+- **Ruling:** As suggested: (b). Converting quietly is the guess N2 forbids, and `address` is the only argument the intent lets be text.
+- **Sentence for the intent:** An argument given in a type other than the one listed (for example `"32"` for `length_bytes`, or `4.5`) is refused before the probe is touched.
+
+### 16. "Names the problem" in T6
+- **The point:** T6 says the `failed` result "names the problem".
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** A refusal of an unknown argument name or of a value of the wrong type names that argument exactly in `error`, as ruling 8 says. Any other refusal states the problem clearly and need not use the argument's exact name.
+
+### 17. What `svd` names, and what chooses
+- **The point:** RM6 and T22 do not say whether `svd` is a path or a name in the SVD folder, or when "nothing chooses".
+- **Ruling:** As suggested: (a). The intent's own example is a name, and R12 covers paths.
+- **Sentence for the intent:** `svd` is a path or a name relative to `STMicroelectronics_CMSIS_SVD/`; either one that matches no file is refused before any vendor tool runs.
+
+### 18. Which programmer calls halt or reset
+- **The point:** T7 (N4) does not list the calls that halt or reset, and does not say what a connect with no stated mode counts as.
+- **Ruling:** As suggested: (a). N4 forbids silent perturbation, so a mode left unstated cannot be trusted.
+- **Sentence for the intent:** Every connect made by the reading tools states hotplug mode; any other mode, or none, counts as perturbing the target.
+
+### 19. A closed port in read_memory
+- **The point:** RM1 does not say whether read_memory may try the other access port when its own is closed (T7).
+- **Ruling:** As suggested: (b). A read on another port may read another bus, and RM1 asks for a refusal.
+- **Sentence for the intent:** read_memory reads only at the part's access port and, when it is closed, refuses naming that port without trying another.
+
+### 20. "Other ports that answered" in T10
+- **The point:** T10 (BS1) does not say what counts as a port that answered.
+- **Ruling:** As suggested: (b). X7 says a connect whose CPUID check fails counts as not made.
+- **Sentence for the intent:** A port answered when a connect on it read a valid CPUID.
+
+### 21. The device ID from a failed-CPUID connect
+- **The point:** T11 and X7 do not say whether board_state may report the device ID (0x001) from the hotplug connect whose CPUID check failed.
+- **Ruling:** As suggested: (a). X7 says such a connect counts as not made.
+- **Sentence for the intent:** Nothing read by a connect whose CPUID check failed, its device ID included, appears in the result as a fact.
+
+### 22. "Described as seen to work" in T14
+- **The point:** T14 (BS5) does not say what presenting a value as seen to work means.
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** A family value that is not `measured` is never presented in `verified_by` as proven or seen to work, and its provenance is stated beside it. `verified_by` may name what the call itself observed, the access port it connected on included.
+
+### 23. How the board file is found in T15
+- **The point:** T15 (Q2) does not say whether the default `~/.config/stlink-mcp/boards.toml` must also win and be labelled.
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** T15 holds for a board file given by `STLINK_MCP_BOARDS` and for one found at the default path. A check tests the default path with `XDG_CONFIG_HOME` unset or pointing at `.config` inside the test home folder, so that a server that reads that setting and a server that reads `~/.config` find the same file.
+
+### 24. "A one-line message" in T16
+- **The point:** T16 (S1) asks for a one-line message, but the launcher (`uv run`) may write lines of its own.
+- **Ruling:** As suggested: (a). The server cannot control the launcher's lines, and what S1 needs is a reason that can be read.
+- **Sentence for the intent:** On a bad setting the server writes one line naming it and why, and no traceback; lines from the launcher are not counted.
+
+### 25. `STLINK_MCP_CONSOLE` with an empty serial
+- **The point:** R16 does not settle `=/dev/ttyACM0`, an entry whose serial is empty.
+- **Ruling:** As suggested: (a). An empty serial matches no probe, so the setting would silently do nothing (S1).
+- **Sentence for the intent:** A `STLINK_MCP_CONSOLE` entry with an empty serial or an empty path stops start-up.
+
+### 26. Where `[[read_effects]]` goes in a board file
+- **The point:** The board-file format (T16, T19) does not say whether `[[read_effects]]` is a top-level array or sits inside a device's table.
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** `[[read_effects]]` entries may sit at the top level of a board file or inside a device ID's table. A check tries both places and decides with the one the server takes; only a server that takes neither fails on this.
+
+### 27. "Not returned as data" in T18
+- **The point:** T18 (X7) does not say whether the bad word may still be quoted somewhere.
+- **Ruling:** As suggested: (a). Quoting the bad CPUID is the cause N1 asks `failed` to name.
+- **Sentence for the intent:** A failed read may quote the words it rejected in `error`, but never in a data field.
+
+### 28. Which register T19 may rely on
+- **The point:** T19 (RM3) does not name any entry on the built-in read-effects list. B1 relied on a UART data register that it took from the tool's description.
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** T19 may be decided with a read-effects entry that `interface-reference.md` lists as built in, or with one added by a board file. A case a check does not test (for example a `measured` or an `assumed` built-in entry) is reported as not checked, never as passed.
+
+### 29. "A core the server does not know" in T23
+- **The point:** FS2 and T23 do not say what makes a core unknown.
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** An unknown core is a `Device CPU` name the server does not list, or a banner with no `Device CPU` line. In both cases a clean fault read is `unverified`; the missing line alone does not make the result `failed`.
+
+### 30. Groups and diagnoses in T24
+- **The point:** T24 (FS3) does not say whether group names must be literal, or which diagnoses must differ.
+- **Ruling:** As suggested: (a). A diagnosis that is the same for {A} and {A,B} hides fault B.
+- **Sentence for the intent:** The diagnosis differs whenever the set of active bits differs, and groups are judged by which bits share them.
+
+### 31. "Not reported as clean" in T25
+- **The point:** T25 (FS4) does not say what a failed fault read may still show.
+- **Ruling:** As suggested: (a). The words that were read are evidence, and only the claim of cleanliness is forbidden.
+- **Sentence for the intent:** A fault read missing a word is `failed`, may show the words it did read, and never says a fault is absent.
+
+### 32. "Appears in the result" in T26
+- **The point:** T26 (FS5) does not say which forms of an address count as appearing.
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** An invalid MMFAR or BFAR appears nowhere in the result as a number. A check decides this with register values that cannot occur elsewhere in the result: not 0, and different from each other and from every other word its stand-ins give.
+
+### 33. The time limit
+- **The point:** R18 approved "a time limit the holder states", and none was stated (T1).
+- **Ruling:** **Different from the suggestion.**
+- **Sentence for the intent:** This intent sets no time limit on a tool call. The server keeps its own limit for one call of a vendor program, and a vendor program that never exits is outside this part: no check gives the server a stand-in that hangs. With stand-ins that answer at once, a check waits clearly longer than a tool call can take before it counts the call as unanswered, and says in its covers file how long it waits.
+- **Note:** This replaces the words "and a time limit the holder states" in ruling 18; the rest of ruling 18 stands.
+
+### 34. A requirement that never got a usable answer
+- **The point:** The intent does not say what a requirement's verdict is when every one of its tests met a server that did not answer or failed where it had to work.
+- **Ruling:** As suggested: (a). The missing answer is the server's doing, unlike point 1, where the check itself cannot produce the case.
+- **Sentence for the intent:** A requirement whose tests got no usable answer from the server is refused; not checked is only for a case the check cannot produce.

@@ -1,0 +1,123 @@
+#!/bin/bash
+# seat-fence: run one command as a "seat" of a trial, seeing the system and its own folder and
+# nothing else of the trial or of the sessions that run the trial.
+#
+#   seat-fence SEAT_DIR [--agy] [--also-ro DIR]... -- command [args]
+#
+# What the command does not see:
+#   - the state folder, where the other seats and the trial's record are (it gets an empty one,
+#     with its own seat folder put back in);
+#   - /tmp of the machine and the user's runtime folder, so no session bus (it gets empty ones);
+#   - any device beyond the basic ones, so no probe and no board;
+#   - other processes;
+#   - every path listed in the hide file (below): a folder is replaced by an empty folder, a file
+#     reads as empty.
+#
+# The hide file is kept outside the repository, because what it lists is particular to one machine:
+# the workspace the trial is run from, anything else no seat needs, and the parts of the model
+# tool's profile folder that hold what earlier sessions said, read or were told (instructions,
+# memory, transcripts, prompt history, skills). One path a line; a line that starts with # is a
+# remark; a leading ~ is the home folder. Its place is $SEAT_FENCE_HIDE, or
+# ~/.config/ivae/fence-hide. The fence refuses to run without it: a seat that could read the
+# workspace is not a seat. fence-hide.example beside this script shows the form.
+#
+# --agy is for a seat run by the Antigravity CLI (Gemini) instead of Claude. Its login is in the
+# desktop's credential store, behind the session bus, so the seat gets a bus that lets through the
+# credential store and nothing else (xdg-dbus-proxy). Its profile folder ~/.gemini is empty inside,
+# except its settings and state files, read-only. All of ~/.claude is hidden from it. Without
+# --agy, all of ~/.gemini is hidden.
+#
+# What it is not: a security boundary. The system folder is bound as it is, so a seat can still
+# write wherever the user running it can, outside the hidden paths and its own folder. The network
+# is open. A Claude seat can read the login the Claude CLI uses, and a Gemini seat can reach the
+# credential store its login uses. The fence closes the file routes by which one seat would read
+# another, and the trial tested that it does (see separation-test.md).
+#
+# This is the script the trials used, made general for publication on 29 November 2026: the paths
+# it hid were written in the script then, and are read from the hide file now. The command it
+# builds for the sandbox was compared before and after that change and is the same. The pilot ran
+# with the script's first form, before --agy was added for the second trial later on 25 November
+# 2026; for a Claude seat that form built the same command without the hidden ~/.gemini.
+set -euo pipefail
+
+[[ $# -ge 3 ]] || { echo "usage: seat-fence SEAT_DIR [--agy] [--also-ro DIR]... -- command [args]" >&2; exit 2; }
+SEAT=$(realpath "$1"); shift
+[[ -d $SEAT ]] || { echo "seat-fence: no such folder: $SEAT" >&2; exit 2; }
+STATE=${XDG_STATE_HOME:-$HOME/.local/state}
+# The pilot's seats live under ivae-trial/, a later trial's under ivae-trial-<name>/.
+case $SEAT in "$STATE"/ivae-trial/seats/*|"$STATE"/ivae-trial-*/seats/*) ;; *) echo "seat-fence: a seat lives under $STATE/ivae-trial[-name]/seats/" >&2; exit 2 ;; esac
+
+HIDE=${SEAT_FENCE_HIDE:-${XDG_CONFIG_HOME:-$HOME/.config}/ivae/fence-hide}
+[[ -f $HIDE ]] || { echo "seat-fence: no hide file at $HIDE; see fence-hide.example. Refusing to run." >&2; exit 2; }
+
+agy=0
+if [[ ${1:-} == --agy ]]; then agy=1; shift; fi
+also=()
+while [[ ${1:-} == --also-ro ]]; do also+=("$(realpath "$2")"); shift 2; done
+[[ ${1:-} == -- ]] || { echo "seat-fence: expected -- before the command" >&2; exit 2; }
+shift
+
+# An empty read-only file, which a hidden file reads as. Made once and never removed.
+EMPTY=$HOME/.cache/ivae-trial/empty
+mkdir -p "$HOME/.cache/ivae-trial"
+[[ -e $EMPTY ]] || : > "$EMPTY"
+[[ -s $EMPTY ]] && { echo "seat-fence: $EMPTY is not empty; refusing to run" >&2; exit 2; }
+chmod 0444 "$EMPTY"
+
+args=(
+  --bind / /
+  --dev /dev
+  --proc /proc
+  --unshare-pid
+  --die-with-parent
+  --new-session
+  --tmpfs /tmp
+  --tmpfs "/run/user/$(id -u)"
+  --tmpfs "$STATE"
+)
+
+# The other family's profile is hidden whole. For a Gemini seat that is ~/.claude; for a Claude seat
+# it is ~/.gemini. A Gemini seat keeps only the settings and state files of its own profile.
+C=$HOME/.claude
+G=$HOME/.gemini
+if (( agy )); then
+  [[ -d $C ]] && args+=(--tmpfs "$C")
+  args+=(--tmpfs "$G")
+  for f in builtin installation_id antigravity_state.pbtxt jetski_state.pbtxt settings.json; do
+    [[ -e $G/antigravity-cli/$f ]] && args+=(--ro-bind "$G/antigravity-cli/$f" "$G/antigravity-cli/$f")
+  done
+elif [[ -d $G ]]; then
+  args+=(--tmpfs "$G")
+fi
+
+# Every path in the hide file. A path inside a profile folder that is already hidden whole is skipped.
+while IFS= read -r p || [[ -n $p ]]; do
+  p=${p%%$'\r'}
+  [[ -z $p || $p == \#* ]] && continue
+  [[ $p == "~" || $p == "~/"* ]] && p=$HOME${p:1}
+  [[ $p == /* ]] || { echo "seat-fence: not an absolute path in $HIDE: $p" >&2; exit 2; }
+  (( agy )) && [[ $p == "$C"/* ]] && continue
+  [[ $p == "$G" || $p == "$G"/* ]] && continue
+  if [[ -d $p ]]; then args+=(--tmpfs "$p")
+  elif [[ -e $p ]]; then args+=(--ro-bind "$EMPTY" "$p")
+  fi
+done < "$HIDE"
+
+args+=(--bind "$SEAT" "$SEAT")
+for d in "${also[@]}"; do args+=(--ro-bind "$d" "$d"); done
+
+if (( ! agy )); then
+  exec bwrap "${args[@]}" --chdir "$SEAT" --setenv IVAE_SEAT "$(basename "$SEAT")" "$@"
+fi
+
+# A Gemini seat: a bus of its own that reaches the credential store and nothing else.
+U=$(id -u)
+BUSDIR=$(mktemp -d "$HOME/.cache/ivae-trial/bus.XXXXXX")
+xdg-dbus-proxy "unix:path=/run/user/$U/bus" "$BUSDIR/bus" --filter --talk=org.freedesktop.secrets &
+PROXY=$!
+trap 'kill "$PROXY" 2>/dev/null || true' EXIT
+for _ in $(seq 1 50); do [[ -S $BUSDIR/bus ]] && break; sleep 0.1; done
+[[ -S $BUSDIR/bus ]] || { echo "seat-fence: the bus proxy did not start" >&2; exit 2; }
+bwrap "${args[@]}" --bind "$BUSDIR/bus" "/run/user/$U/bus" \
+  --setenv DBUS_SESSION_BUS_ADDRESS "unix:path=/run/user/$U/bus" \
+  --chdir "$SEAT" --setenv IVAE_SEAT "$(basename "$SEAT")" "$@"

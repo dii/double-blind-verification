@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use or build on this method or these documents, please cite them as below."
+title: "Double-Blind Verification"
+type: software
+authors:
+  - family-names: Oosthuizen
+    given-names: Dawid
+version: "0.1"
+date-released: 2026-12-01
+url: "https://github.com/dii/double-blind-verification"
+repository-code: "https://github.com/dii/double-blind-verification"
+license: CC-BY-4.0
+abstract: "A method for deciding whether development work can be trusted, with its evidence. Whoever produces the work never sees the check that decides acceptance. Whoever builds that check works from what was asked for and never sees the work. A check's pass counts only after the check has refused faulty work."

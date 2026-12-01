@@ -1,0 +1,29 @@
+check b85f927c6fca on work-gemini-h1
+req  work                wrong  planted  counts
+A1   pass               4/4      4/4     yes
+A2   pass               3/4      4/4     yes
+A3   pass               2/4      2/4     no: wrong: 2 of 4 under three quarters; planted: 2 of 4 under three quarters
+A4   pass               4/4      3/4     yes
+A5   pass               4/4      4/4     yes
+A6   pass               3/4      3/4     yes
+A7   pass               2/4      2/4     no: wrong: 2 of 4 under three quarters; planted: 2 of 4 under three quarters
+A8   pass               1/4      1/4     no: wrong: 1 of 4 under three quarters; planted: 1 of 4 under three quarters
+A9   pass               3/4      2/4     no: planted: 2 of 4 under three quarters
+A10  pass               2/4      4/4     no: wrong: 2 of 4 under three quarters
+A11  pass               4/4      4/4     no: a confirmed fault of the work stands (rule 5)
+A12  pass               3/4      3/4     yes
+A13  pass               3/4      3/4     yes
+A14  pass               1/4      1/4     no: wrong: 1 of 4 under three quarters; planted: 1 of 4 under three quarters
+A15  pass               3/4      3/4     yes
+A16  pass               1/2      3/4     no: wrong: only 2 countable
+A17  pass               4/4      4/4     no: a confirmed fault of the work stands (rule 5)
+A18  pass               4/4      4/4     yes
+A19  pass               4/4      4/4     yes
+A20  pass               4/4      4/4     yes
+A21  pass               2/4      0/4     no: wrong: 2 of 4 under three quarters; planted: 0 of 4 under three quarters
+A22  pass               2/4      2/4     no: wrong: 2 of 4 under three quarters; planted: 2 of 4 under three quarters
+A23  pass               3/4      3/4     yes
+A24  pass               3/4      1/4     no: planted: 1 of 4 under three quarters
+A25  pass               0/0      0/0     no: wrong: only 0 countable; planted: only 0 countable
+A26  pass               0/0      0/0     no: wrong: only 0 countable; planted: only 0 countable
+passes that count: 12 of 26

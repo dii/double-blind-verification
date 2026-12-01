@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""busy-log FILE: every 30 seconds, append the time, the share of all processors in use over those 30 seconds
+(percent) and the one-minute load figure to FILE, as a record to hold the run's results against."""
+import os, sys, time
+
+def snap():
+    v = [int(x) for x in open("/proc/stat").readline().split()[1:9]]
+    return sum(v), v[3] + v[4]
+
+t0, i0 = snap()
+while True:
+    time.sleep(30)
+    t1, i1 = snap()
+    busy = 100.0 * (1 - (i1 - i0) / max(1, t1 - t0))
+    with open(sys.argv[1], "a") as f:
+        f.write(f"{time.strftime('%F %T')} busy {busy:.0f}% load {os.getloadavg()[0]:.1f}\n")
+    t0, i0 = t1, i1

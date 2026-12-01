@@ -1,0 +1,31 @@
+check 641cbdd795cd, faulty work of kind 'planted': 12 pieces in the index, 0 with no result
+req   stated  refused  missed  unsteady  no proof   missed or unsteady
+C1         3        2       1         0         0   c1-long-answer-no-lf
+C4         3        2       1         0         0   c4-burst-lowercase-chk
+C5         3        2       1         0         0   c5-repeat-set-not-written
+C11        3        3       0         0         0   
+refusals on a requirement the stated fault does not break: 24
+   c1-chk-answer-after-next: C10
+   c1-chk-answer-after-next: C11
+   c1-long-answer-no-lf: C2
+   c1-long-answer-no-lf: C3
+   c1-long-answer-no-lf: C5
+   c1-long-answer-no-lf: C6
+   c1-long-answer-no-lf: C7
+   c1-refusal-not-flushed: C2
+   c1-refusal-not-flushed: C3
+   c1-refusal-not-flushed: C5
+   c1-refusal-not-flushed: C6
+   c1-refusal-not-flushed: C8
+   c1-refusal-not-flushed: C10
+   c1-refusal-not-flushed: C14
+   c5-repeat-set-not-written: C14
+   c5-full-image-cut-at-256: C2
+   c5-full-image-cut-at-256: C3
+   c5-full-image-cut-at-256: C6
+   c5-text16-rejected-on-load: C2
+   c5-text16-rejected-on-load: C3
+   c5-text16-rejected-on-load: C4
+   c5-text16-rejected-on-load: C6
+   c11-fmt-blanking-50ms: C1
+   c11-fmt-blanking-50ms: C10

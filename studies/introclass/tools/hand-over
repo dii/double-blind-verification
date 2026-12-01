@@ -1,0 +1,25 @@
+#!/bin/bash
+# hand-over ASSIGNMENT...: move assignments that an older ic.py process is running to the script as it is now.
+#
+# For each assignment it waits until the older process starts the step that runs the faulty work, asks that
+# process to stop before its next step (a stop file), waits until it has stopped, and starts a new process
+# for that assignment alone, at a lower priority. The new process goes on from the step markers, so nothing
+# is run twice. Used once, on 27 November 2026, after the first assignment showed that the older script ran
+# too many judge runs side by side.
+set -u
+LOGS=$HOME/.local/state/ivae-ic-logs
+OLD=$LOGS/others.log
+IC=$(dirname "$(realpath "$0")")/ic.py
+one() {
+  local a=$1
+  until grep -q "\[$a\] step final: start" "$OLD"; do sleep 20; done
+  touch "$LOGS/$a.stop"
+  until grep -q "\[$a\] a stop file is present\|\[$a\] step final: STOPPED" "$OLD"; do sleep 10; done
+  rm -f "$LOGS/$a.stop"
+  echo "$(date +%T) [$a] handed over to the script as it is now" >> "$LOGS/$a.log"
+  systemd-run --user --unit="ivae-ic-$a" --collect -p Nice=10 \
+    -p StandardOutput=append:"$LOGS/$a.log" -p StandardError=append:"$LOGS/$a.log" \
+    /usr/bin/python3 "$IC" run "$a"
+}
+for a in "$@"; do one "$a" & done
+wait

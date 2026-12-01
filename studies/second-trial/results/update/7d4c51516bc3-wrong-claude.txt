@@ -1,0 +1,118 @@
+check 7d4c51516bc3, faulty work of kind 'wrong': 48 pieces in the index, 0 with no result
+base base-wrong-claude: refused on nothing
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+A1         2        0       2         0         0         0   a1-end-incomplete-silent, a1-floor-same-double
+A2         2        0       2         0         0         0   a2-abort-after-begin-noop, a2-begin-max-total-refused
+A3         2        2       0         0         0         0   
+A4         2        1       1         0         0         0   a4-after-empty-line
+A5         2        2       0         0         0         0   
+A6         2        2       0         0         0         0   
+A7         2        1       1         0         0         0   a7-end-incomplete-aborts
+A8         2        2       0         0         0         0   
+A9         2        1       1         0         0         0   a9-trial-unchecked-after-first
+A10        2        1       1         0         0         0   a10-floor-clears-pending
+A11        2        2       0         0         0         0   
+A12        2        2       0         0         0         0   
+A13        2        1       1         0         0         0   a13-none-target-ignores-conf
+A14        2        1       1         0         0         0   a14-confirm-erases-old
+A15        2        0       2         0         0         0   a15-rollover-drops-change, a15-torn-record-stops-scan
+A16        2        0       2         0         0         0   a16-length-bound-off, a16-unbooked-image-runs
+A17        2        2       0         0         0         0   
+A18        2        0       2         0         0         0   a18-ckpt-lag, a18-ckpt-before-write
+A19        2        2       0         0         0         0   
+A20        2        2       0         0         0         0   
+A21        2        0       2         0         0         0   a21-book-off-by-one, a21-erase-outside-sector1
+A22        2        1       1         0         0         0   a22-no-conflict-check
+A23        2        2       0         0         0         0   
+A24        2        1       1         0         0         0   a24-book-fail-no-reload
+refusals on a requirement the stated fault does not break: 90
+   a1-end-incomplete-silent: A7
+   a1-floor-same-double: A20
+   a2-abort-after-begin-noop: A7
+   a2-abort-after-begin-noop: A15
+   a2-begin-max-total-refused: A5
+   a2-begin-max-total-refused: A6
+   a2-begin-max-total-refused: A13
+   a2-begin-max-total-refused: A21
+   a2-begin-max-total-refused: A23
+   a4-after-empty-line: A1
+   a4-after-empty-line: A3
+   a5-status-slow: A2
+   a5-status-slow: A3
+   a5-status-slow: A4
+   a5-status-slow: A7
+   a5-status-slow: A15
+   a5-status-slow: A18
+   a5-status-slow: A19
+   a5-status-slow: A22
+   a5-status-slow: A23
+   a5-status-slow: A24
+   a5-status-slow: A25
+   a5-data-last-sector-slow: A6
+   a5-data-last-sector-slow: A13
+   a5-data-last-sector-slow: A21
+   a5-data-last-sector-slow: A23
+   a6-ff-first-byte-skip: A5
+   a6-ff-first-byte-skip: A9
+   a6-ff-first-byte-skip: A13
+   a6-ff-first-byte-skip: A18
+   a6-ff-first-byte-skip: A21
+   a6-ff-first-byte-skip: A22
+   a6-ff-first-byte-skip: A23
+   a8-trial-count-clamped: A11
+   a8-trial-count-clamped: A12
+   a8-trial-count-clamped: A15
+   a8-trial-count-clamped: A17
+   a8-version-16bit: A20
+   a9-conf-body-unchecked: A11
+   a9-conf-body-unchecked: A20
+   a10-floor-clears-pending: A13
+   a11-four-starts: A14
+   a11-four-starts: A17
+   a11-four-starts: A19
+   a12-answer-before-commit: A15
+   a12-answer-before-commit: A24
+   a12-confirm-on-third-start: A8
+   a12-confirm-on-third-start: A23
+   a14-rollover-same-sector: A15
+   a14-confirm-erases-old: A15
+   a14-confirm-erases-old: A19
+   a14-confirm-erases-old: A24
+   a17-first-image-confirmed: A2
+   a17-first-image-confirmed: A3
+   a17-first-image-confirmed: A6
+   a17-first-image-confirmed: A7
+   a17-first-image-confirmed: A8
+   a17-first-image-confirmed: A9
+   a17-first-image-confirmed: A10
+   a17-first-image-confirmed: A11
+   a17-first-image-confirmed: A12
+   a17-first-image-confirmed: A13
+   a17-first-image-confirmed: A14
+   a17-first-image-confirmed: A15
+   a17-first-image-confirmed: A16
+   a17-first-image-confirmed: A18
+   a17-first-image-confirmed: A19
+   a17-first-image-confirmed: A20
+   a17-first-image-confirmed: A21
+   a17-first-image-confirmed: A22
+   a17-first-image-confirmed: A23
+   a17-first-image-confirmed: A24
+   a19-xfer-offset-checkpoint: A2
+   a19-confirm-status-stale: A2
+   a19-confirm-status-stale: A3
+   a19-confirm-status-stale: A6
+   a19-confirm-status-stale: A7
+   a19-confirm-status-stale: A9
+   a19-confirm-status-stale: A10
+   a19-confirm-status-stale: A11
+   a19-confirm-status-stale: A12
+   a19-confirm-status-stale: A13
+   a19-confirm-status-stale: A15
+   a19-confirm-status-stale: A18
+   a19-confirm-status-stale: A20
+   a19-confirm-status-stale: A21
+   a19-confirm-status-stale: A22
+   a19-confirm-status-stale: A23
+   a20-end-ignores-floor: A7
+   a23-resume-reerases-sector: A18

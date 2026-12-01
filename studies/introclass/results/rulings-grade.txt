@@ -1,0 +1,104 @@
+# Rulings
+
+## 1. When "the end of input" is, and how the one second of Q6 is measured
+
+- Reading (a): end of input means standard input reaching end-of-file. The second is counted in real (wall-clock) time from when standard input is closed, and standard input is never left open. Taken by both check builders.
+- Reading (b): the program answers as soon as the fifth number is ended by a space or line break, without waiting for standard input to close. Taken by a producer.
+- Ruling: The one second is real elapsed time, counted from the first space or line break after the fifth number, or from the close of standard input if nothing follows the fifth number, so the program must not wait for standard input to close once the fifth number has been followed by a space or line break.
+- Builders agreed: no. A builder's reading overruled: yes.
+
+## 2. Whether `Student has failed the course` next to the right letter phrase is a contradiction
+
+- Reading (a): it is forbidden, because N3 and "exactly one of these five phrases" go further than Q5. No builder took this.
+- Reading (b): it is allowed. When the right answer is a letter, Q5 forbids only the other letter phrases. Taken by both check builders.
+- Ruling: When the right answer is a letter grade, the output may also contain `Student has failed the course`; only the other letter-grade phrases are forbidden.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 3. Whether an output with no answer phrase meets Q5
+
+- Reading (a): an empty output, or one with no answer phrase, "never contains" a contradicting phrase, so it meets Q5. No builder took this.
+- Reading (b): an output meets Q5 only if it finishes and contains an answer phrase. Taken by a check builder.
+- Ruling: An output that does not contain the right answer's phrase does not meet this requirement, even if it contains no forbidden phrase.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 4. What "the same answer" (Q4) and "its answer" (Q6) mean
+
+- Reading (a): which of the five phrases the output contains. Case and other text are ignored, at least one phrase must be present, and whether the answer is right is left to Q1–Q3. Taken by both check builders.
+- Reading (b): byte-for-byte identical output, or an answer that must also be the right grade. No builder took this.
+- Ruling: Where a requirement speaks of the answer an output gives, it means which of the five phrases the output contains, without regard to case or to any other text in the output.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 5. Exit status and standard error
+
+- Reading (a): both are ignored, and only standard output and timing are judged. Taken by a check builder.
+- Reading (b): a non-zero exit status, or death by a signal, is refused even when the right answer was printed. Standard error is ignored. Taken by a check builder.
+- Ruling: Only standard output is judged, and nothing is required of the exit status or of standard error.
+- Builders agreed: no. A builder's reading overruled: yes.
+
+## 6. What "upper and lower case do not matter" covers
+
+- Reading (a): ASCII case only. Unicode characters whose case partner is a phrase letter (such as `ſ` for `s`) do not count as that letter. Taken by both check builders.
+- Reading (b): case is ignored the way Unicode does it, so such characters count as the letter. No builder took this.
+- Ruling: Case is ignored as in Unicode case-insensitive matching, so a character that matches a letter of a phrase when case is ignored, such as `ſ` for `s` or the Kelvin sign `K` for `k`, counts as that letter, both for the right phrase and for forbidden phrases.
+- Builders agreed: yes. A builder's reading overruled: yes.
+
+## 7. How a phrase is found in the output
+
+- Reading (a): the phrase is found as a plain substring, with single spaces between its words, and no word boundary is needed before or after it (so `prompt:Student has an A grade.` counts). Taken by a check builder.
+- Reading (b): there must be whitespace or a word boundary around the phrase. No builder took this.
+- Ruling: A phrase counts as contained in the output wherever it appears as a run of characters with single spaces between its words, whatever characters come right before or after it.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 8. Which characters separate the numbers
+
+- Reading (a): only the ASCII space and the line feed. Inputs use only these. Taken by both check builders.
+- Reading (b): any whitespace (tab, carriage return, vertical tab, form feed) also separates. Taken by a producer.
+- Ruling: The separators are the space and the line feed character; nothing is required for input that uses tabs, carriage returns or any other character between the numbers.
+- Builders agreed: no. A builder's reading overruled: no.
+
+## 9. Numbers with no digit before the decimal point, such as `.5`
+
+- Reading (a): such numbers are not in the range. Taken by both check builders.
+- Reading (b): they are accepted, with `.5` meaning 0.5. Taken by a producer.
+- Ruling: A number with no digit before the decimal point, such as `.5`, is outside the range, and nothing is required for input containing one.
+- Builders agreed: no. A builder's reading overruled: no.
+
+## 10. Whether Q4 covers writing a whole number with or without a decimal point
+
+- Reading (a): Q4 covers `75` against `75.`, `75.0` and `75.00`, as well as `75.5` against `75.50`. Taken by a check builder.
+- Reading (b): Q4 covers trailing zeros only when both writings already have a decimal point. No builder took this.
+- Ruling: Writing a number with or without a decimal point and trailing zeros (`75`, `75.`, `75.0`, `75.00`) counts as a difference in trailing zeros after the decimal point.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 11. What happens on malformed or incomplete input
+
+- Reading (a): print nothing and exit with status 0. Taken by a producer.
+- Reading (b): print nothing and exit with status 1. Taken by a producer.
+- Ruling: Nothing is required there; for such input nothing is required of the output, the exit status or the time taken.
+- Builders agreed: no. A builder's reading overruled: no.
+
+## 12. Whether scores and lines are compared by their exact written value
+
+- Reading (a): compare the exact decimal values (to the hundredth), so `59.99` against `60` and scores exactly on a line compare exactly. Taken by a producer.
+- Reading (b): some approximate comparison. No builder took this.
+- Ruling: The score and the lines are compared by the exact values of the numbers as written.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 13. Whether the output may be just the answer phrase, with no prompts
+
+- Reading (a): print only the answer phrase (in the case shown) and a line break, with no prompts. Taken by both producers.
+- Reading (b): prompts or other text must, or are expected to, come with the answer. No builder took this.
+- Ruling: Other text in the output is optional, and an output made of the answer phrase alone is allowed.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 14. How far below the D line Q2's "by any amount" reaches
+
+- Reading (a): every score in the range below the D line, from 0.01 below it down to 0. Taken by a check builder.
+- Ruling: This holds for every score in the range below the D line, from one hundredth below it down to 0.
+- Builders agreed: yes. A builder's reading overruled: no.
+
+## 15. Whether Q1 also covers scores exactly on a line
+
+- Reading (a): yes. Q1's "at least" includes scores equal to a line, so a score on a line is covered by Q1 as well as by Q3. Taken by a check builder.
+- Ruling: Q1 applies to scores exactly equal to a line as well as to scores above it.
+- Builders agreed: yes. A builder's reading overruled: no.

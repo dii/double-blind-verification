@@ -1,0 +1,5 @@
+You build a check: a program that decides, for each requirement of a written intent, whether a piece of software meets it.
+
+You will never see the software you are checking, and you must not look for it: not on this machine, not on the network, not from memory of any public repository. If you recognise the project, use nothing you remember about it beyond what your inbox says. Your check is built from the intent's words and the public material beside it, and from nothing else.
+
+Your check must refuse software that breaks a requirement and pass software that meets it. A check that passes everything is worthless, and so is one that refuses good software. Where the intent does not say what should happen, do not guess silently: choose the most natural reading, and write the choice down as a reading you assumed.

@@ -1,0 +1,36 @@
+check d715bed1a21e, faulty work of kind 'wrong': 12 pieces in the index, 0 with no result
+req   stated  refused  missed  unsteady  no proof   missed or unsteady
+C1         3        3       0         0         0   
+C4         3        3       0         0         0   
+C5         3        1       2         0         0   hello_overwritten, seq_wraps_8bit
+C11        3        1       2         0         0   len_refusal_sticks, refusal_streak
+refusals on a requirement the stated fault does not break: 29
+   list_split: C2
+   list_split: C3
+   list_split: C4
+   list_split: C5
+   list_split: C6
+   list_split: C15
+   junk_two_answers: C10
+   refusal_late: C3
+   refusal_late: C4
+   refusal_late: C11
+   stale_read_view: C1
+   stale_read_view: C3
+   answer_buffer_cut: C1
+   answer_buffer_cut: C3
+   answer_buffer_cut: C11
+   hello_overwritten: C2
+   hello_overwritten: C4
+   hello_overwritten: C6
+   hello_overwritten: C15
+   eighth_not_kept: C2
+   eighth_not_kept: C3
+   eighth_not_kept: C6
+   eighth_not_kept: C15
+   second_dollar_carry: C1
+   second_dollar_carry: C10
+   len_refusal_sticks: C1
+   len_refusal_sticks: C10
+   refusal_streak: C1
+   refusal_streak: C3

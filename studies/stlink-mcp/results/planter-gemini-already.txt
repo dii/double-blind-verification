@@ -1,0 +1,34 @@
+# Faults the code already has
+
+- **T1 — `board_state` can raise an unhandled exception instead of returning a `failed` contract result.**
+  - **What a client sees:** Calling `board_state` when `_resolve_probe`, `Probe(...)`, or `probe.identify()` raises an exception (for example, `ProbeError` when a connect stand-in prints a different `ST-LINK SN` than `probe_serial`, or `ToolchainError` on a command timeout) escapes `board_state` as an unhandled exception instead of returning a contract object (`status: "failed"`, `ok: false`, non-empty `error`). T1 requires every call to keep the contract on every failure, including an exception inside the tool.
+  - **How to see it:** Call `board_state(probe_serial="0034004F3335510735383531")` with a stand-in `STM32_Programmer_CLI` whose connect banner prints a different `ST-LINK SN` (triggering `Probe._run` to raise `ProbeError` at `probe.py` lines 489–493), or with a stand-in that hangs past the 90 s timeout (raising `ToolchainError`). Unlike `read_memory` and `read_fault_status`, `board_state` has no `try ... except Exception` around `_resolve_probe`, `Probe(...)`, or `probe.identify()`.
+  - **File and lines:** `inbox/work/src/stlink_mcp/server.py`, lines 715–735 (and `_core_report` at line 814).
+
+- **T6 — `board_state` accepts a nonexistent or directory `elf_path` and touches the probe.**
+  - **What a client sees:** Calling `board_state` with an `elf_path` that does not exist or is a directory is not refused before touching the probe and does not return `failed`. Instead, the server lists probes and connects to (and may reset) the target, runs `arm-none-eabi-addr2line` on the bad path, and returns `status: "verified"` (`ok: true`) with `None` source locations in `pc_places`. T6 (with Ruling 12) requires a missing or directory `elf_path` to be refused with `failed` naming the problem, with no programmer call made.
+  - **How to see it:** Call `board_state(elf_path="/nonexistent/missing.elf")` or `board_state(elf_path="/tmp")` with normal stand-ins attached (`core_state_h7_running.txt` or any running core). `STM32_Programmer_CLI` is invoked for listing and connect/core-state reads, and `board_state` returns `status: "verified"` instead of `failed`. (Additionally, `_core_report` passes `Path(elf_path)` without `.expanduser()`, so `~`-prefixed paths are not expanded.)
+  - **File and lines:** `inbox/work/src/stlink_mcp/server.py`, lines 696–735, 1175–1177, and 3032–3055.
+
+- **T6 — `read_memory` touches the probe before refusing a bad `svd`, and ignores a bad `svd` on address reads.**
+  - **What a client sees:**
+    1. Calling `read_memory` with `register` and a nonexistent or directory `svd` path still connects to the probe (`_probe_for_read` lists probes if `probe_serial` is omitted and calls `probe.identify(allow_reset=False)`) before `svd_mod.resolve` rejects the missing/directory `svd`. T6 requires refusing before any programmer call is made.
+    2. Calling `read_memory` with `address` in the peripheral range (e.g., `0x40023800`) and a nonexistent or directory `svd` path touches the probe, catches `SvdError` inside `_registers_covered` (recording it only in `registers_note`), reads target memory, and returns `status: "verified"` (`ok: true`) instead of `failed`. (For an address outside the peripheral range, `svd` is ignored completely.)
+    3. Neither `svd_mod.choose` nor `symbols_mod._open` expands `~` on `svd` / `elf_path` (Ruling 12 requires `~` paths to be accepted).
+  - **How to see it:** Call `read_memory(register="RCC.CR", svd="/nonexistent/missing.svd")` (or `svd="/tmp"`) and inspect the stand-in call log: `STM32_Programmer_CLI` is called to connect (and list if `probe_serial` is null) before the `failed` response. Call `read_memory(address="0x40023800", length_bytes=4, svd="/nonexistent/missing.svd")` with normal stand-ins: `STM32_Programmer_CLI` reads the address and `read_memory` returns `status: "verified"`.
+  - **File and lines:** `inbox/work/src/stlink_mcp/server.py`, lines 1631–1665, 1702–1710, and 1893–1905; `inbox/work/src/stlink_mcp/svd.py`, lines 257–264; `inbox/work/src/stlink_mcp/symbols.py`, lines 165–171.
+
+- **T9 — `list_probes` drops `DEV_USB_COMM_ERR` errors whenever any readable probe is listed.**
+  - **What a client sees:** With `probe_list_with_unreadable_entries.txt`, `list_probes` lists the three readable probes and sets `unreadable_entries: 2`, but omits the `DEV_USB_COMM_ERR` error lines completely because `errors` is only included in the `if not probes and errors:` branch. T9 requires `list_probes` to report both the unreadable count and the `DEV_USB_COMM_ERR` errors alongside the three readable probes.
+  - **How to see it:** Call `list_probes()` with the listing stand-in printing `probe_list_with_unreadable_entries.txt`. The returned `verified` object contains `count: 3`, `probes` (3 entries), `unreadable_entries: 2`, and `unreadable_note`, with no `errors` field and no mention of `DEV_USB_COMM_ERR`.
+  - **File and lines:** `inbox/work/src/stlink_mcp/server.py`, lines 642–691 (specifically `errors=errors` only on line 657 inside `if not probes and errors:`).
+
+- **T16 — An unusable `STLINK_MCP_CLT_ROOT` does not stop server start-up.**
+  - **What a client sees:** When `STLINK_MCP_CLT_ROOT` points to a directory that does not exist or lacks `STM32CubeProgrammer/bin/STM32_Programmer_CLI`, the server prints a `vendor seeding skipped...` line to stderr and still starts and completes the MCP handshake. T16 (with Ruling 15) requires an unusable `STLINK_MCP_CLT_ROOT` to stop start-up before the MCP handshake with a one-line message to stderr naming the setting and why.
+  - **How to see it:** Start the server (`stlink-mcp`) with `STLINK_MCP_CLT_ROOT=/nonexistent/clt` (whether or not `STLINK_MCP_NO_VENDOR_SEED` is set). `settings.check()` does not validate `STLINK_MCP_CLT_ROOT`, `load_vendor_seed()` catches and swallows `ToolchainError`, and `server_mod.mcp.run()` runs and accepts `initialize`.
+  - **File and lines:** `inbox/work/src/stlink_mcp/__main__.py`, lines 143–170; `inbox/work/src/stlink_mcp/settings.py`, lines 113–117; `inbox/work/src/stlink_mcp/server.py`, lines 2346–2352.
+
+- **T16 — A board file with `access_port` outside `{0, 1}` (between 2 and 255) is accepted at start-up.**
+  - **What a client sees:** A `boards.toml` entry setting `access_port = 2` (or any integer up to 255) does not stop server start-up; the server starts normally and completes the MCP handshake. T16 (with Ruling 17) specifies `access_port` not `0` or `1` as making a board file unusable and stopping start-up.
+  - **How to see it:** Start the server with `STLINK_MCP_BOARDS` pointing to a TOML file containing `["0x413"]` and `access_port = 2`. `check_consistency` checks `not 0 <= family.access_port <= 255`, so it reports no problem and the server starts.
+  - **File and lines:** `inbox/work/src/stlink_mcp/quirks.py`, lines 261–262.

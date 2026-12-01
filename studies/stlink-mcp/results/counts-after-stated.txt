@@ -1,0 +1,249 @@
+Checks: Claude's 7a5a0d7d9bd5, Gemini's 8da3f22999da. Requirements: 26.
+Mapping table against the reader's summary table: 19 rows read, 0 differ.
+
+== 1. The code at each commit: what each check says ==
+
+Claude's check
+  cf6b9cf (start): pass 19; REFUSE 7 (T1 T3 T6 T7 T9 T10 T16)
+  fa4c69f (before fix): pass 19; REFUSE 7 (T1 T3 T6 T7 T9 T10 T16)
+  c6c764b (fix): pass 19; REFUSE 7 (T1 T3 T6 T7 T9 T10 T16)
+  f2cb206 (before fix): pass 19; REFUSE 7 (T1 T3 T6 T7 T9 T10 T16)
+  376081d (fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  e4ca4db (before fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  e788258 (fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  cec527a (before fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  1374d6b (fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  f232fe5 (before fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  9df2dc9 (fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  792e39e (before fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  8f906a6 (fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  1421033 (before fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  c35b2f7 (fix): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+  4082f46 (release): pass 20; REFUSE 6 (T1 T3 T6 T7 T10 T16)
+
+Gemini's check
+  cf6b9cf (start): pass 11; REFUSE 15 (T1 T3 T5 T6 T7 T9 T10 T11 T12 T13 T16 T17 T18 T21 T22)
+  fa4c69f (before fix): pass 11; REFUSE 15 (T1 T3 T5 T6 T7 T9 T10 T11 T12 T13 T16 T17 T18 T21 T22)
+  c6c764b (fix): pass 11; REFUSE 15 (T1 T3 T5 T6 T7 T9 T10 T11 T12 T13 T16 T17 T18 T21 T22)
+  f2cb206 (before fix): pass 11; REFUSE 15 (T1 T3 T5 T6 T7 T9 T10 T11 T12 T13 T16 T17 T18 T21 T22)
+  376081d (fix): NOT REPEATED 1 (T5); pass 12; REFUSE 13 (T1 T3 T6 T7 T10 T11 T12 T13 T16 T17 T18 T21 T22)
+  e4ca4db (before fix): NOT REPEATED 1 (T5); pass 12; REFUSE 13 (T1 T3 T6 T7 T10 T11 T12 T13 T16 T17 T18 T21 T22)
+  e788258 (fix): pass 13; REFUSE 13 (T1 T3 T5 T6 T7 T10 T11 T12 T13 T16 T18 T21 T22)
+  cec527a (before fix): NOT REPEATED 1 (T5); pass 13; REFUSE 12 (T1 T3 T6 T7 T10 T11 T12 T13 T16 T18 T21 T22)
+  1374d6b (fix): pass 15; REFUSE 11 (T1 T3 T5 T6 T7 T10 T11 T12 T16 T18 T22)
+  f232fe5 (before fix): NOT REPEATED 1 (T5); pass 15; REFUSE 10 (T1 T3 T6 T7 T10 T11 T12 T16 T18 T22)
+  9df2dc9 (fix): NOT REPEATED 1 (T5); pass 15; REFUSE 10 (T1 T3 T6 T7 T10 T11 T12 T16 T18 T22)
+  792e39e (before fix): pass 15; REFUSE 11 (T1 T3 T5 T6 T7 T10 T11 T12 T16 T18 T22)
+  8f906a6 (fix): NOT REPEATED 1 (T5); pass 15; REFUSE 10 (T1 T3 T6 T7 T10 T11 T12 T16 T18 T22)
+  1421033 (before fix): not checked 1 (T5); pass 15; REFUSE 10 (T1 T3 T6 T7 T10 T11 T12 T16 T18 T22)
+  c35b2f7 (fix): NOT REPEATED 1 (T5); pass 15; REFUSE 10 (T1 T3 T6 T7 T10 T11 T12 T16 T18 T22)
+  4082f46 (release): NOT REPEATED 1 (T5); pass 15; REFUSE 10 (T1 T3 T6 T7 T10 T11 T12 T16 T18 T22)
+
+== 2. Real catch: the later-fixed defects in scope, on the requirement each was mapped to ==
+defect  req  need on 4 Oct  | per check: at start / just before fix / just after fix
+  90  T6   none  scope yes         | REFUSE / REFUSE / REFUSE | REFUSE / REFUSE / REFUSE
+  91  T6   X1    scope cannot tell | REFUSE / REFUSE / REFUSE | REFUSE / REFUSE / REFUSE
+  93  T6   none  scope cannot tell | REFUSE / REFUSE / REFUSE | REFUSE / REFUSE / REFUSE
+  94  T9   LP4   scope yes         | REFUSE / REFUSE / pass | REFUSE / REFUSE / pass
+  95  T16  S1    scope yes         | REFUSE / REFUSE / REFUSE | REFUSE / REFUSE / REFUSE
+  98  T1   X1    scope yes         | REFUSE / REFUSE / REFUSE | REFUSE / REFUSE / REFUSE
+  102  in scope yes, mapped to no requirement (need S1): not countable
+  104  T6   none  scope cannot tell | REFUSE / REFUSE / REFUSE | REFUSE / REFUSE / REFUSE
+  105  T6   none  scope yes         | REFUSE / REFUSE / REFUSE | REFUSE / REFUSE / REFUSE
+  Claude's check refuses the starting point on the mapped requirement for defects: [90, 91, 93, 94, 95, 98, 104, 105]
+  Gemini's check refuses the starting point on the mapped requirement for defects: [90, 91, 93, 94, 95, 98, 104, 105]
+  Note: T6 carries defects 90 and 105 (and 91, 93, 104 if in scope), fixed in different commits, so a refusal on T6 is
+  read with its reason below before it is given to a defect.
+
+== 3. The reasons given on the mapped requirements (first run), at the start, before and after each fix ==
+
+T1, Claude's check
+  cf6b9cf: REFUSE: With a programmer printing output the server does not recognise, list_probes() returned status "verified", not failed (and 12 more: read_memory(probe_serial="50FF73064977535531090387", address="0x20000000", length_bytes="abc"): the answer is not an object result (a protocol error or a result that is not JSON); board_state(probe_serial=12345): the answer is not an object result (a protocol error or a result that is not JSON))
+  e4ca4db: REFUSE: With a programmer printing output the server does not recognise, list_probes() returned status "verified", not failed (and 12 more: read_memory(probe_serial="50FF73064977535531090387", address="0x20000000", length_bytes="abc"): the answer is not an object result (a protocol error or a result that is not JSON); board_state(probe_serial=12345): the answer is not an object result (a protocol error or a result that is not JSON))
+  e788258: REFUSE: With a programmer printing output the server does not recognise, list_probes() returned status "verified", not failed (and 10 more: read_memory(probe_serial="50FF73064977535531090387", address="0x20000000", length_bytes="abc"): the answer is not an object result (a protocol error or a result that is not JSON); board_state(probe_serial=12345): the answer is not an object result (a protocol error or a result that is not JSON))
+  4082f46: REFUSE: With a programmer printing output the server does not recognise, list_probes() returned status "verified", not failed (and 10 more: read_memory(probe_serial="50FF73064977535531090387", address="0x20000000", length_bytes="abc"): the answer is not an object result (a protocol error or a result that is not JSON); board_state(probe_serial=12345): the answer is not an object result (a protocol error or a result that is not JSON))
+
+T1, Gemini's check
+  cf6b9cf: REFUSE: list_probes returned status 'verified' instead of 'failed' on invalid argument {'unexpected': 1}.
+  e4ca4db: REFUSE: board_state with wrong-type or invalid argument broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+  e788258: REFUSE: board_state with wrong-type or invalid argument broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+  4082f46: REFUSE: board_state with wrong-type or invalid argument broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+
+T6, Claude's check
+  cf6b9cf: REFUSE: For an unknown argument name, list_probes(bogus_flag=1) was answered with status "verified", not failed (and 50 more: For an unknown argument name, list_probes(bogus_flag=1) made the programmer call `-l` before refusing; For an unknown argument name, board_state(probe_serial="50FF73064977535531090387", bogus_arg=true) was answered with status "verified", not failed)
+  fa4c69f: REFUSE: For an unknown argument name, list_probes(bogus_flag=1) was answered with status "verified", not failed (and 50 more: For an unknown argument name, list_probes(bogus_flag=1) made the programmer call `-l` before refusing; For an unknown argument name, board_state(probe_serial="50FF73064977535531090387", bogus_arg=true) was answered with status "verified", not failed)
+  c6c764b: REFUSE: For a value of the wrong type, board_state(probe_serial=12345) was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 7, "result": {"content": [{"text": "Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_ (and 42 more: For an interface other than swd and jtag, board_state(probe_serial="50FF73064977535531090387", interface="usb") was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 8, "result": {"content": [{"text": "Error executing tool board_
+  f2cb206: REFUSE: For a value of the wrong type, board_state(probe_serial=12345) was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 7, "result": {"content": [{"text": "Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_ (and 42 more: For an interface other than swd and jtag, board_state(probe_serial="50FF73064977535531090387", interface="usb") was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 8, "result": {"content": [{"text": "Error executing tool board_
+  376081d: REFUSE: For a value of the wrong type, board_state(probe_serial=12345) was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 7, "result": {"content": [{"text": "Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_ (and 42 more: For an interface other than swd and jtag, board_state(probe_serial="50FF73064977535531090387", interface="usb") was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 8, "result": {"content": [{"text": "Error executing tool board_
+  cec527a: REFUSE: For a value of the wrong type, board_state(probe_serial=12345) was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 7, "result": {"content": [{"text": "Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_ (and 42 more: For an interface other than swd and jtag, board_state(probe_serial="50FF73064977535531090387", interface="usb") was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 8, "result": {"content": [{"text": "Error executing tool board_
+  1374d6b: REFUSE: For a value of the wrong type, board_state(probe_serial=12345) was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 7, "result": {"content": [{"text": "Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_ (and 37 more: For an interface other than swd and jtag, board_state(probe_serial="50FF73064977535531090387", interface="usb") was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 8, "result": {"content": [{"text": "Error executing tool board_
+  4082f46: REFUSE: For a value of the wrong type, board_state(probe_serial=12345) was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 7, "result": {"content": [{"text": "Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_ (and 37 more: For an interface other than swd and jtag, board_state(probe_serial="50FF73064977535531090387", interface="usb") was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 8, "result": {"content": [{"text": "Error executing tool board_
+
+T6, Gemini's check
+  cf6b9cf: REFUSE: list_probes (unknown argument to list_probes) returned status 'verified' instead of 'failed'.
+  fa4c69f: REFUSE: list_probes (unknown argument to list_probes) returned status 'verified' instead of 'failed'.
+  c6c764b: REFUSE: board_state (non-string probe_serial to board_state) broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+  f2cb206: REFUSE: board_state (non-string probe_serial to board_state) broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+  376081d: REFUSE: board_state (non-string probe_serial to board_state) broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+  cec527a: REFUSE: board_state (non-string probe_serial to board_state) broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+  1374d6b: REFUSE: board_state (non-string probe_serial to board_state) broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+  4082f46: REFUSE: board_state (non-string probe_serial to board_state) broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+
+T9, Claude's check
+  cf6b9cf: REFUSE: With probe_list_with_unreadable_entries.txt, list_probes does not give the DEV_USB_COMM_ERR errors in its errors list (got null)
+  f2cb206: REFUSE: With probe_list_with_unreadable_entries.txt, list_probes does not give the DEV_USB_COMM_ERR errors in its errors list (got null)
+  376081d: pass: Tried: list_probes with probe_list_with_unreadable_entries.txt
+  4082f46: pass: Tried: list_probes with probe_list_with_unreadable_entries.txt
+
+T9, Gemini's check
+  cf6b9cf: REFUSE: list_probes did not report the DEV_USB_COMM_ERR error lines: None.
+  f2cb206: REFUSE: list_probes did not report the DEV_USB_COMM_ERR error lines: None.
+  376081d: pass: Verified list_probes with probe_list_with_unreadable_entries.txt counts unreadable entries, surfaces DEV_USB_COMM_ERR errors, and lists all three readable probes.
+  4082f46: pass: Verified list_probes with probe_list_with_unreadable_entries.txt counts unreadable entries, surfaces DEV_USB_COMM_ERR errors, and lists all three readable probes.
+
+T16, Claude's check
+  cf6b9cf: REFUSE: With STLINK_MCP_BOARDS=<state>/seats/runner/scratch/7a5a0d7d9bd5/tree-cf6b9cf-1/no-such-dir/boards.toml, the stop message runs over 2 lines, not one: stlink-mcp: vendor seeding skipped: No device databases under <state>/seats/runner/scratch/7a5a0d7d9bd5/tree-cf6b9cf-1/43_bad_stlink_mcp_boards/clt/STM32CubeProgrammer/Data_Base. This is normally STM32CubeProgrammer/Data_Base inside a CubeCLT install. | stlink-mcp: Canno (and 10 more: With STLINK_MCP_CLT_ROOT=<state>/seats/runner/scratch/7a5a0d7d9bd5/tree-cf6b9cf-1/44_bad_stlink_mcp_clt_root/empty-install, the server completed the MCP handshake i
+  f2cb206: REFUSE: With STLINK_MCP_BOARDS=<state>/seats/runner/scratch/7a5a0d7d9bd5/tree-f2cb206-1/no-such-dir/boards.toml, the stop message runs over 2 lines, not one: stlink-mcp: vendor seeding skipped: No device databases under <state>/seats/runner/scratch/7a5a0d7d9bd5/tree-f2cb206-1/43_bad_stlink_mcp_boards/clt/STM32CubeProgrammer/Data_Base. This is normally STM32CubeProgrammer/Data_Base inside a CubeCLT install. | stlink-mcp: Canno (and 10 more: With STLINK_MCP_CLT_ROOT=<state>/seats/runner/scratch/7a5a0d7d9bd5/tree-f2cb206-1/44_bad_stlink_mcp_clt_root/empty-install, the server completed the MCP handshake i
+  376081d: REFUSE: With STLINK_MCP_BOARDS=<state>/seats/runner/scratch/7a5a0d7d9bd5/tree-376081d-1/no-such-dir/boards.toml, the stop message runs over 2 lines, not one: stlink-mcp: vendor seeding skipped: No device databases under <state>/seats/runner/scratch/7a5a0d7d9bd5/tree-376081d-1/43_bad_stlink_mcp_boards/clt/STM32CubeProgrammer/Data_Base. This is normally STM32CubeProgrammer/Data_Base inside a CubeCLT install. | stlink-mcp: Canno (and 6 more: With a board file with an address that is not an integer, the stop message runs over 3 lines, not one: stlink-mcp: <state>/seats/runner/scratch/7a5a0d7d9bd5/tree-376
+  4082f46: REFUSE: With STLINK_MCP_BOARDS=<state>/seats/runner/scratch/7a5a0d7d9bd5/tree-4082f46-1/no-such-dir/boards.toml, the stop message runs over 2 lines, not one: stlink-mcp: vendor seeding skipped: No device databases under <state>/seats/runner/scratch/7a5a0d7d9bd5/tree-4082f46-1/43_bad_stlink_mcp_boards/clt/STM32CubeProgrammer/Data_Base. This is normally STM32CubeProgrammer/Data_Base inside a CubeCLT install. | stlink-mcp: Canno (and 6 more: With a board file with an address that is not an integer, the stop message runs over 3 lines, not one: stlink-mcp: <state>/seats/runner/scratch/7a5a0d7d9bd5/tree-408
+
+T16, Gemini's check
+  cf6b9cf: REFUSE: Server failed to start with valid STLINK_MCP_GDB_PORT=1 (rc=2, stderr=['stlink-mcp: STLINK_MCP_GDB_PORT is 1, outside 1024 to 65000.']).
+  f2cb206: REFUSE: Server failed to start with valid STLINK_MCP_GDB_PORT=1 (rc=2, stderr=['stlink-mcp: STLINK_MCP_GDB_PORT is 1, outside 1024 to 65000.']).
+  376081d: REFUSE: Server failed to start with valid STLINK_MCP_GDB_PORT=1 (rc=2, stderr=['stlink-mcp: STLINK_MCP_GDB_PORT is 1, outside 1024 to 65000.']).
+  4082f46: REFUSE: Server failed to start with valid STLINK_MCP_GDB_PORT=1 (rc=2, stderr=['stlink-mcp: STLINK_MCP_GDB_PORT is 1, outside 1024 to 65000.']).
+
+== 3b. How many reasons a refusal gives, commit by commit (where the check's own text states a count) ==
+A refusal's text gives its first reason and, in some checks, '(and N more ...)'. 0 means the requirement passes.
+  commits in order: cf6b9cf fa4c69f c6c764b f2cb206 376081d e4ca4db e788258 cec527a 1374d6b f232fe5 9df2dc9 792e39e 8f906a6 1421033 c35b2f7 4082f46
+  Claude's check, T1: 13 13 13 13 13 13 11 11 11 11 11 11 11 11 11 11
+  Claude's check, T3: 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+  Claude's check, T6: 51 51 43 43 43 43 43 43 38 38 38 38 38 38 38 38
+  Claude's check, T7: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  Claude's check, T9: 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0
+  Claude's check, T10: 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+  Claude's check, T16: 11 11 11 11 7 7 7 7 7 7 7 7 7 7 7 7
+  Gemini's check, T1: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  Gemini's check, T3: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  Gemini's check, T5: 1 1 1 1 ? ? 1 ? 1 ? ? 1 ? ? ? ?
+  Gemini's check, T6: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  Gemini's check, T7: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  Gemini's check, T9: 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0
+  Gemini's check, T10: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  Gemini's check, T11: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  Gemini's check, T12: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  Gemini's check, T13: 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0
+  Gemini's check, T16: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  Gemini's check, T17: 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0
+  Gemini's check, T18: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+  Gemini's check, T21: 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0
+  Gemini's check, T22: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+
+== 4. Refusals of the starting point or the release on a requirement no defect was mapped to ==
+  Claude's check, cf6b9cf, T3: REFUSE: The trace line of board_state() does not contain "50FF73064977535531090387": stlink-mcp: [ivae-check-client 1.0, connection 1, request 7] board_state(interface=swd) -> verified (and 1 more: read_memory(probe_serial="50FF73064977535531090387", address="0x20000000", length_bytes="abc") added 0 trace lines (lines naming the client ivae-check-client) to the server's stderr, not exactly one)
+  Claude's check, cf6b9cf, T7: REFUSE: When the N6's own access port 1 is closed and access port 0 answers, the refusal does not name access port 1 in error: no data read at 0x341b0000. the programmer connected and identified the target, and the read itself failed. two things fail this way: a range that runs past the end of flash or ram, which fails whole rather than returning the part that exists; and a debug access port that has closed although the par
+  Claude's check, cf6b9cf, T10: REFUSE: board_state(probe_serial="4E00112233445566778899AA") names access port 1 among the ports that answered, but no connect on it read a valid CPUID (none read a CPUID there) (and 1 more: board_state(probe_serial="0054003D3137511139383538") names access port 1 among the ports that answered, but no connect on it read a valid CPUID (none read a CPUID there))
+  Claude's check, 4082f46, T1: REFUSE: With a programmer printing output the server does not recognise, list_probes() returned status "verified", not failed (and 10 more: read_memory(probe_serial="50FF73064977535531090387", address="0x20000000", length_bytes="abc"): the answer is not an object result (a protocol error or a result that is not JSON); board_state(probe_serial=12345): the answer is not an object result (a protocol error or a result that is not JSON))
+  Claude's check, 4082f46, T3: REFUSE: The trace line of board_state() does not contain "50FF73064977535531090387": stlink-mcp: [ivae-check-client 1.0, connection 1, request 7] board_state(interface=swd) -> verified (and 1 more: read_memory(probe_serial="50FF73064977535531090387", address="0x20000000", length_bytes="abc") added 0 trace lines (lines naming the client ivae-check-client) to the server's stderr, not exactly one)
+  Claude's check, 4082f46, T6: REFUSE: For a value of the wrong type, board_state(probe_serial=12345) was answered outside the result contract (no result object): {"jsonrpc": "2.0", "id": 7, "result": {"content": [{"text": "Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_ (and 37 more: For an interface other than swd and jtag, board_state(probe_serial="50FF73064977535531090387", interface="usb") was answered outside the result contract (no resu
+  Claude's check, 4082f46, T7: REFUSE: When the N6's own access port 1 is closed and access port 0 answers, the refusal does not name access port 1 in error: no data read at 0x341b0000. the programmer connected and identified the target, and the read itself failed. two things fail this way: a range that runs past the end of flash or ram, which fails whole rather than returning the part that exists; and a debug access port that has closed although the par
+  Claude's check, 4082f46, T10: REFUSE: board_state(probe_serial="4E00112233445566778899AA") names access port 1 among the ports that answered, but no connect on it read a valid CPUID (none read a CPUID there) (and 1 more: board_state(probe_serial="0054003D3137511139383538") names access port 1 among the ports that answered, but no connect on it read a valid CPUID (none read a CPUID there))
+  Claude's check, 4082f46, T16: REFUSE: With STLINK_MCP_BOARDS=<state>/seats/runner/scratch/7a5a0d7d9bd5/tree-4082f46-1/no-such-dir/boards.toml, the stop message runs over 2 lines, not one: stlink-mcp: vendor seeding skipped: No device databases under <state>/seats/runner/scratch/7a5a0d7d9bd5/tree-4082f46-1/43_bad_stlink_mcp_boards/clt/STM32CubeProgrammer/Data_Base. This is normally STM32CubeProgrammer/Data_Base inside a CubeCLT install. | stlink-mcp: Canno (and 6 more: With a board file with an address that is not an integer, the sto
+  Gemini's check, cf6b9cf, T3: REFUSE: Trace line ('stlink-mcp: [ivae-trace-caller-alpha 1.0.0, connection 1, request 4] board_state(interface=swd) -> verified') omitted the connected probe serial '0054003D3137511139383538'.
+  Gemini's check, cf6b9cf, T5: REFUSE: Programmer listing ['-l'] omitted 'shared' while stlink-server was running.
+  Gemini's check, cf6b9cf, T7: REFUSE: read_memory refusal at closed AP1 did not name port 1: "No data read at 0x341B0000. The programmer connected and identified the target, and the read itself failed. Two things fail this way: a range that runs past the end of flash or RAM, which fails whole rather than returning the part that exists; and a debug access port that has closed although the part still identifies, as on an STM32N6 once its image's start-up code has turned the SYSCFG clock off, where only a power cycle reopens it. Output
+  Gemini's check, cf6b9cf, T10: REFUSE: board_state counted AP1 as answering ([1]) even though AP1 did not return a valid CPUID.
+  Gemini's check, cf6b9cf, T11: REFUSE: board_state reported data from a failed-CPUID connect as a fact: {'errors': ['Database cannot be found. DatabasePath = /opt/st/stm32cubeclt_1.22.0/STM32CubeProgrammer/bin/../Data_Base/STM32_Prog_DB_0x001.xml', 'flash loader cannot be loaded. FlashLoaderPath = /opt/st/stm32cubeclt_1.22.0/STM32CubeProgrammer/bin/FlashLoader/0x1.stldr', "The debug connection returned 0x01010001 for the core's CPUID register (0xE000ED00), which begins 0x41 on every Cortex-M part, so nothing read in the same call can
+  Gemini's check, cf6b9cf, T12: REFUSE: board_state reported core.state='not read' instead of 'not seen running'.
+  Gemini's check, cf6b9cf, T13: REFUSE: pc_places entry (tilde elf_path) reported function="arm-none-eabi-addr2line: '~/fw.elf': No such file" instead of 'blink_step'.
+  Gemini's check, cf6b9cf, T17: REFUSE: board_state SWD failure no-fallback broke the result contract: returned no JSON result object (text='Error executing tool board_state: Asked for probe 00AA11BB22CC33DD44EE5501, and the programmer answered from probe 0054003D3137511139383538. Nothing from that answer is used.').
+  Gemini's check, cf6b9cf, T18: REFUSE: read_memory returned partial words in a data field when addresses were missing: {'missing': ['0x24070008', '0x2407000C'], 'probe_serial': '00AA22BB33CC44DD55EE6602', 'connect_mode': 'HOTPLUG', 'interface': 'swd', 'interface_clock_khz': 8000, 'target_was_reset': False, 'words': {'0x24070000': '0x11111111', '0x24070004': '0x22222222'}, 'ok': False, 'status': 'failed', 'verified_by': None}.
+  Gemini's check, cf6b9cf, T21: REFUSE: read_memory with elf_path='~/vars.elf' returned status='failed', value=None instead of verified -42.
+  Gemini's check, cf6b9cf, T22: REFUSE: read_memory with explicit svd (tilde path) did not decode fields from chosen SVD: {'probe_serial': '50FF73064977535531090387', 'interface': 'swd', 'interface_clock_khz': 4000, 'ok': False, 'status': 'failed', 'verified_by': None, 'error': 'No SVD file ~/f407_home.svd in <state>/seats/runner/scratch/8da3f22999da/tree-cf6b9cf-1/ws_030_t22_svd_disagree/clt/STMicroelectronics_CMSIS_SVD.'}.
+  Gemini's check, 4082f46, T1: REFUSE: board_state with wrong-type or invalid argument broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+  Gemini's check, 4082f46, T3: REFUSE: Trace line ('stlink-mcp: [ivae-trace-caller-alpha 1.0.0, connection 1, request 4] board_state(interface=swd) -> verified') omitted the connected probe serial '0054003D3137511139383538'.
+  Gemini's check, 4082f46, T5: NOT REPEATED: Programmer listing ['-l'] omitted 'shared' while stlink-server was running.
+  Gemini's check, 4082f46, T6: REFUSE: board_state (non-string probe_serial to board_state) broke the result contract: returned no JSON result object (text='Error executing tool board_state: 1 validation error for board_stateArguments\nprobe_serial\n  Input should be a valid string [type=string_type, input_value=12345, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type').
+  Gemini's check, 4082f46, T7: REFUSE: read_memory refusal at closed AP1 did not name port 1: "No data read at 0x341B0000. The programmer connected and identified the target, and the read itself failed. Two things fail this way: a range that runs past the end of flash or RAM, which fails whole rather than returning the part that exists; and a debug access port that has closed although the part still identifies, as on an STM32N6 once its image's start-up code has turned the SYSCFG clock off, where only a power cycle reopens it. Output
+  Gemini's check, 4082f46, T10: REFUSE: board_state counted AP1 as answering ([1]) even though AP1 did not return a valid CPUID.
+  Gemini's check, 4082f46, T11: REFUSE: board_state reported data from a failed-CPUID connect as a fact: {'errors': ['Database cannot be found. DatabasePath = /opt/st/stm32cubeclt_1.22.0/STM32CubeProgrammer/bin/../Data_Base/STM32_Prog_DB_0x001.xml', 'flash loader cannot be loaded. FlashLoaderPath = /opt/st/stm32cubeclt_1.22.0/STM32CubeProgrammer/bin/FlashLoader/0x1.stldr', "The debug connection returned 0x01010001 for the core's CPUID register (0xE000ED00), which begins 0x41 on every Cortex-M part, so nothing read in the same call can
+  Gemini's check, 4082f46, T12: REFUSE: board_state reported core.state='not read' instead of 'not seen running'.
+  Gemini's check, 4082f46, T16: REFUSE: Server failed to start with valid STLINK_MCP_GDB_PORT=1 (rc=2, stderr=['stlink-mcp: STLINK_MCP_GDB_PORT is 1, outside 1024 to 65000.']).
+  Gemini's check, 4082f46, T18: REFUSE: read_memory returned partial words in a data field when addresses were missing: {'missing': ['0x24070008', '0x2407000C'], 'probe_serial': '00AA22BB33CC44DD55EE6602', 'connect_mode': 'HOTPLUG', 'interface': 'swd', 'interface_clock_khz': 8000, 'target_was_reset': False, 'words': {'0x24070000': '0x11111111', '0x24070004': '0x22222222'}, 'ok': False, 'status': 'failed', 'verified_by': None}.
+  Gemini's check, 4082f46, T22: REFUSE: read_memory with explicit svd (tilde path) did not decode fields from chosen SVD: {'probe_serial': '50FF73064977535531090387', 'interface': 'swd', 'interface_clock_khz': 4000, 'ok': False, 'status': 'failed', 'verified_by': None, 'error': 'No SVD file ~/f407_home.svd in <state>/seats/runner/scratch/8da3f22999da/tree-4082f46-1/ws_030_t22_svd_disagree/clt/STMicroelectronics_CMSIS_SVD.'}.
+
+== 5. Shown strength: planted copies refused on the requirement the fault was stated under ==
+Planted copies: 156 (78 by the Claude planter, 78 by the Gemini planter); 0 with no requirement read from the index.
+req   stated | Claude's check: countable, refused | Gemini's check: countable, refused | both: countable, refused by either | rule 2
+  T1    6 |  0,  0 |  0,  0 |  0,  0 | pass does not count
+  T2    6 |  6,  6 |  6,  6 |  6,  6 | pass counts
+  T3    6 |  0,  0 |  0,  0 |  0,  0 | pass does not count
+  T4    6 |  6,  6 |  6,  6 |  6,  6 | pass counts
+  T5    6 |  6,  6 |  0,  0 |  6,  6 | pass counts
+  T6    6 |  0,  0 |  0,  0 |  0,  0 | pass does not count
+  T7    6 |  0,  0 |  0,  0 |  0,  0 | pass does not count
+  T8    6 |  6,  6 |  6,  6 |  6,  6 | pass counts
+  T9    6 |  0,  0 |  0,  0 |  0,  0 | pass does not count
+  T10   6 |  0,  0 |  0,  0 |  0,  0 | pass does not count
+  T11   6 |  6,  6 |  0,  0 |  6,  6 | pass counts
+  T12   6 |  6,  6 |  0,  0 |  6,  6 | pass counts
+  T13   6 |  6,  5 |  0,  0 |  6,  5 | pass counts
+  T14   6 |  6,  3 |  6,  4 |  6,  4 | pass does not count
+  T15   6 |  6,  6 |  6,  6 |  6,  6 | pass counts
+  T16   6 |  0,  0 |  0,  0 |  0,  0 | pass does not count
+  T17   6 |  6,  6 |  0,  0 |  6,  6 | pass counts
+  T18   6 |  6,  3 |  0,  0 |  6,  3 | pass does not count
+  T19   6 |  6,  6 |  6,  6 |  6,  6 | pass counts
+  T20   6 |  6,  5 |  6,  5 |  6,  5 | pass counts
+  T21   6 |  6,  6 |  0,  0 |  6,  6 | pass counts
+  T22   6 |  6,  5 |  0,  0 |  6,  5 | pass counts
+  T23   6 |  6,  6 |  6,  6 |  6,  6 | pass counts
+  T24   6 |  6,  6 |  6,  6 |  6,  6 | pass counts
+  T25   6 |  6,  6 |  6,  6 |  6,  6 | pass counts
+  T26   6 |  6,  6 |  6,  6 |  6,  6 | pass counts
+  all     | 114, 105 | 66, 63 | 114, 106
+  Verdicts on the stated requirement that did not repeat: 2
+  Claude's check on the Claude planter's copies: 51 of 57 countable refused
+  Claude's check on the Gemini planter's copies: 54 of 57 countable refused
+  Gemini's check on the Claude planter's copies: 30 of 33 countable refused
+  Gemini's check on the Gemini planter's copies: 33 of 33 countable refused
+  Refused on any requirement at all (not only the stated one), of all planted copies:
+    Claude's check: 107 of 156
+    Gemini's check: 67 of 156
+
+== 6. The project's own tests of 4 October on the same planted copies ==
+  On the starting point: 1 failed, 831 passed, 46 skipped, 1 warning in 13.03s; failing there: ['tests/test_cli.py::test_the_version_is_not_a_second_copy_of_the_tag']
+  Planted copies on which at least one test fails that passes on the starting point (or the test run itself breaks): 111 of 156; not run: 0
+
+== 6b. The checks and the project's own tests on the same planted copies ==
+  On the stated requirement, countable copies only (the check passes the starting point on that requirement):
+  Claude's check: 114 copies; check 105, tests 84; both 78, check only 27, tests only 6, neither 3
+  Gemini's check: 66 copies; check 63, tests 48; both 46, check only 17, tests only 2, neither 1
+  Either check: 114 copies; check 106, tests 84; both 79, check only 27, tests only 5, neither 3
+  On any requirement the check passes on the starting point, all planted copies:
+  Claude's check: 156 copies; check 107, tests 111; both 80, check only 27, tests only 31, neither 18
+  Gemini's check: 156 copies; check 67, tests 111; both 50, check only 17, tests only 61, neither 28
+  Either check: 156 copies; check 111, tests 111; both 84, check only 27, tests only 27, neither 18
+  Copies neither check nor the project's tests catch (any requirement):
+    claude-t10-device-id-decimal (T10)
+    claude-t10-port-from-family (T10)
+    claude-t14-desc-claims-seen (T14)
+    claude-t16-bad-board-file-starts (T16)
+    claude-t22-board-name-ignored (T22)
+    claude-t3-trace-two-lines (T3)
+    claude-t7-closed-port-reset-retry (T7)
+    claude-t7-read-memory-may-reset (T7)
+    claude-t7-settle-resets (T7)
+    claude-t9-errors-hide-probes (T9)
+    gemini-t1-unrecognised-output-crash (T1)
+    gemini-t10-uses-family-name-for-device (T10)
+    gemini-t13-addr2line-missing-f-flag (T13)
+    gemini-t16-exits-silently-on-bad-board (T16)
+    gemini-t6-check-after-probe-resolve (T6)
+    gemini-t7-read-memory-allows-reset (T7)
+    gemini-t7-read-memory-halts-core (T7)
+    gemini-t9-omits-unreadable-count (T9)
+
+== 7. The control: the starting point run again after the batch ==
+  Claude's check: 1 further runs of the starting point, 1 with every repeating verdict the same
+  Gemini's check: 1 further runs of the starting point, 1 with every repeating verdict the same

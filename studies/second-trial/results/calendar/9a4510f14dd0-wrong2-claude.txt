@@ -1,0 +1,12 @@
+check 9a4510f14dd0, faulty work of kind 'wrong': 6 pieces in the index, 0 with no result
+base base2-wrong-claude: refused on C17
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C4         2        2       0         0         0         0   
+C5         2        2       0         0         0         0   
+C12        2        1       1         0         0         0   extra-before-start-dropped
+refusals on a requirement the stated fault does not break: 5
+   monthday-negative-off-by-one: C2
+   monthday-negative-off-by-one: C6
+   until-date-only: C4
+   until-date-only: C19
+   extra-ignored-without-rule: C9

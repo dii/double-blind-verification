@@ -1,0 +1,16 @@
+# An example of the hide file that seat-fence reads. Copy it to ~/.config/ivae/fence-hide (or point
+# SEAT_FENCE_HIDE at your copy) and make it fit your machine. A folder listed here is replaced by an
+# empty folder inside the fence; a file reads as empty. One path a line; ~ is the home folder.
+
+# The workspace the trial is run from, and anything else no seat needs.
+~/work
+
+# Under the Claude CLI's profile folder: what holds what earlier sessions said, read or were told.
+# The names differ between versions of the CLI: list the folder and hide all but what a login needs.
+~/.claude/CLAUDE.md
+~/.claude/projects
+~/.claude/history.jsonl
+~/.claude/skills
+~/.claude/commands
+~/.claude/hooks
+~/.claude/plugins

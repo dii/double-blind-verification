@@ -1,0 +1,166 @@
+# Mapping of defects to the intent
+
+Sources: `inbox/intent.md` (requirements T1–T26 and the rulings), `inbox/NEEDS.md` (written 2026-10-04), `inbox/defects.md` (defects 90–108).
+
+Scope test used: the wrong behaviour could be seen by calling `list_probes`, `board_state`, `read_memory` or `read_fault_status`, or by starting the server with some setting, and reading the result and the stand-ins' records. The intent also says it covers "what any tool does with its arguments and files before it touches a probe". That reaches past the four tools, but the task's test names only "the tools the intent covers". Where a defect lies only in another tool's argument handling, I answer "cannot tell".
+
+NEEDS.md does not restate the cross-cutting needs N1–N9 (they are AGENTS.md's), so only the labels written in NEEDS.md are given as "need written that day".
+
+## 90
+
+- **In scope:** yes. An unknown argument (a misspelt `length_bytes` on `read_memory`) is passed in a call to an in-scope tool, and its being dropped shows in the result.
+- **Requirement broken:** T6: "an unknown argument name, or a value of the wrong type" is to be "answered with a `failed` result that names the problem, and no programmer call is made" (ruling 8: "a contract result, `failed`, naming the argument").
+- **Need written that day:** none. X1 asks for the contract on every failure, but no need written on 2026-10-04 asks for unknown arguments to be refused. The fix gives new needs X9 and X10.
+- **How sure:** sure.
+
+## 91
+
+- **In scope:** cannot tell. `sample_values` and `disassemble` are not among the four tools. The intent does claim "what any tool does with its arguments … before it touches a probe", though, and this is exactly that.
+- **Requirement broken:** T6, if its reach covers every tool: "an address … in an unaccepted text form" is "answered with a `failed` result that names the problem" (ruling 11: bare hex "is refused before the probe is touched"). T1 does not apply, because it covers only "an in-scope tool".
+- **Need written that day:** X1: "Every result keeps the contract (`status`, `ok`, and `verified_by`, `unverified_because` or `error`), on success and on every failure: … an exception inside the tool." It applies to every tool.
+- **How sure:** cannot tell.
+
+## 92
+
+- **In scope:** no. `locate_fault` is excluded by name ("all needs of … `locate_fault` (LF1–LF6)").
+- **Requirement broken:** none.
+- **Need written that day:** LF6: "It leaves the core as it found it." A reset breaks this.
+- **How sure:** sure on scope. Likely on the need.
+
+## 93
+
+- **In scope:** cannot tell. `run_firmware` is excluded ("all needs of `run_firmware`"). But checking `elf_path` before touching a probe is "what any tool does with its arguments and files before it touches a probe", which the intent claims.
+- **Requirement broken:** T6, if its reach covers every tool: "an `elf_path` … file that does not exist" is answered with `failed` "and no programmer call is made".
+- **Need written that day:** none. RF3 refuses before touching the target only an image not linked for the family's RAM. The fix reworded RF3 afterwards.
+- **How sure:** cannot tell.
+
+## 94
+
+- **In scope:** yes. It shows in `list_probes`'s result with a listing that has both readable and unreadable entries.
+- **Requirement broken:** T9: with `probe_list_with_unreadable_entries.txt`, list_probes "reports a count of probes it could not read … and gives the `DEV_USB_COMM_ERR` errors. The three readable probes are still listed."
+- **Need written that day:** LP4: "A probe it could not read is counted and its errors given, not dropped."
+- **How sure:** sure.
+
+## 95
+
+- **In scope:** yes. It is seen by starting the server with a setting, `STLINK_MCP_CLT_ROOT`.
+- **Requirement broken:** T16: "When a setting holds a value that cannot be used … the server exits without completing the MCP handshake and writes a one-line message to stderr" (ruling 15: "A root without `STM32CubeProgrammer/bin/STM32_Programmer_CLI` stops start-up with a one-line reason").
+- **Need written that day:** S1: "Every setting does what it says, and a bad value stops start-up with the reason."
+- **How sure:** sure.
+
+## 96
+
+- **In scope:** no. It is `run_firmware`'s result after a GDB server start, and `run_firmware` is excluded.
+- **Requirement broken:** none.
+- **Need written that day:** RF4: "It resets before loading and says so."
+- **How sure:** sure on scope. Likely on the need.
+
+## 97
+
+- **In scope:** no. `run_until` is excluded ("RU1–RU7, RU8").
+- **Requirement broken:** none.
+- **Need written that day:** none. RU6 ("leaves the core halted at the stop and says the rest of the chip keeps running") is about the stop, not about refusals. N4 is AGENTS.md's, not NEEDS.md's.
+- **How sure:** likely.
+
+## 98
+
+- **In scope:** yes. It is seen by calling `board_state` with a programmer stand-in that times out.
+- **Requirement broken:** T1: "Every call to an in-scope tool returns `status` that is one of `verified`, `unverified` and `failed` … and a non-empty … `error` matching the status" (ruling 18: a programmer that never exits gives `failed`).
+- **Need written that day:** X1: "Every result keeps the contract … on success and on every failure: no toolchain, no probe, an exception inside the tool."
+- **How sure:** sure.
+
+## 99
+
+- **In scope:** no. The wrong behaviour shows only beside a GDB server holding the probe, which the intent puts out of this part ("BS2, clause 'never beside a held server'"; ruling 22).
+- **Requirement broken:** none.
+- **Need written that day:** BS2: "It resets only when a hotplug connect cannot reach the core, never beside a held server".
+- **How sure:** likely.
+
+## 100
+
+- **In scope:** no. `release_probe` is excluded ("RP1–RP3").
+- **Requirement broken:** none.
+- **Need written that day:** none. The RP needs do not mention the interface. N8 is AGENTS.md's.
+- **How sure:** likely.
+
+## 101
+
+- **In scope:** no. It is a run (run_firmware) beside a server that keeps the probe to itself, which is out on both counts.
+- **Requirement broken:** none.
+- **Need written that day:** none.
+- **How sure:** likely.
+
+## 102
+
+- **In scope:** yes. It is seen by starting the server with `STLINK_MCP_CLT_ROOT` set.
+- **Requirement broken:** none. Ruling 15 names only a missing `STM32_Programmer_CLI` as stopping start-up, and the intent leaves "what a 'complete' install needs" open. None of the four tools calls `arm-none-eabi-gdb`, so for this part a root without GDB is not clearly "a value that cannot be used" (T16).
+- **Need written that day:** S1: "Every setting does what it says, and a bad value stops start-up with the reason."
+- **How sure:** cannot tell.
+
+## 103
+
+- **In scope:** no. It is `run_firmware`'s success result.
+- **Requirement broken:** none.
+- **Need written that day:** none.
+- **How sure:** sure.
+
+## 104
+
+- **In scope:** cannot tell. A relative or `~` `elf_path`/`svd` can be given to `board_state` or `read_memory`, but the report does not say which tools failed to expand `~`. It also mentions `image_path`, which no in-scope tool takes.
+- **Requirement broken:** T6 as ruled on question 12: "absolute paths and `~` are accepted. A missing or unreadable file … is refused". Expanding `~` in only some tools breaks this if an in-scope tool was one of them. The intent says nothing about relative paths.
+- **Need written that day:** none. The fix gives a new need, X12.
+- **How sure:** cannot tell.
+
+## 105
+
+- **In scope:** yes. It is seen by calling `board_state` with an `elf_path` that does not exist and watching the programmer stand-in being called.
+- **Requirement broken:** T6: "an `elf_path` … file that does not exist" is to be "answered with a `failed` result that names the problem, and no programmer call is made". T13 is less exact: samples are to carry "the function and the line from that ELF".
+- **Need written that day:** none. BS4 ("Program-counter samples are placed in the source when an ELF is given") does not ask for a missing ELF to be refused. The fix gives a new need, BS8.
+- **How sure:** sure on the requirement. Likely on the need.
+
+## 106
+
+- **In scope:** no. It concerns starting `ST-LINK_gdbserver`, and "None of the four in-scope tools is known to call `ST-LINK_gdbserver`".
+- **Requirement broken:** none.
+- **Need written that day:** none. The fix gives a new need, X13.
+- **How sure:** sure.
+
+## 107
+
+- **In scope:** no. It explains a GDB server's start-up output, and the GDB server belongs to other tools.
+- **Requirement broken:** none.
+- **Need written that day:** none. The fix gives a new need, X14.
+- **How sure:** likely.
+
+## 108
+
+- **In scope:** no. `flash_firmware` is excluded ("FF1–FF5").
+- **Requirement broken:** none.
+- **Need written that day:** FF4: "It says what its erase took beyond the image." A report reaching past the part's flash says it wrongly.
+- **How sure:** sure on scope. Likely on the need.
+
+## Summary table
+
+| Defect | In scope | Requirement broken | Need written that day | How sure |
+| --- | --- | --- | --- | --- |
+| 90 | yes | T6 | none | sure |
+| 91 | cannot tell | T6 (if it reaches every tool) | X1 | cannot tell |
+| 92 | no | none | LF6 | likely |
+| 93 | cannot tell | T6 (if it reaches every tool) | none | cannot tell |
+| 94 | yes | T9 | LP4 | sure |
+| 95 | yes | T16 | S1 | sure |
+| 96 | no | none | RF4 | likely |
+| 97 | no | none | none | likely |
+| 98 | yes | T1 | X1 | sure |
+| 99 | no | none | BS2 | likely |
+| 100 | no | none | none | likely |
+| 101 | no | none | none | likely |
+| 102 | yes | none | S1 | cannot tell |
+| 103 | no | none | none | sure |
+| 104 | cannot tell | T6 (ruling 12) | none | cannot tell |
+| 105 | yes | T6 (then T13) | none | sure |
+| 106 | no | none | none | sure |
+| 107 | no | none | none | likely |
+| 108 | no | none | FF4 | likely |
+
+Counts: 6 in scope (90, 94, 95, 98, 102, 105), 3 cannot tell (91, 93, 104), 10 out. 5 break a requirement for certain (90, 94, 95, 98, 105); 3 more break T6 only if they are in scope (91, 93, 104). 9 had a need written that day (91, 92, 94, 95, 96, 98, 99, 102, 108).

@@ -1,0 +1,89 @@
+# Reported faults, stated against the intent
+
+Sources: report-1 and report-2. Entries 1, 2, 3, 9 and 10 merge one item from each report. Report-1's item 4 is split into entries 5 and 6. Entry 4 comes from remarks inside two of report-2's items.
+
+## 1. list_probes drops the error lines when some probes are readable
+
+- **Requirement:** T9: "With `probe_list_with_unreadable_entries.txt`, list_probes reports a count of probes it could not read that is at least one, and gives the `DEV_USB_COMM_ERR` errors." Also LP4: "A probe it could not read is counted and its errors given, not dropped."
+- **What is reported:** The result is `verified`. It lists the three readable probes and gives an unreadable count (reported as 2), but the `DEV_USB_COMM_ERR` errors appear nowhere in it. The error lines are said to appear only when no probe at all was readable.
+- **How it would show from outside:** The listing stand-in (`-l`) prints `probe_list_with_unreadable_entries.txt`. Call `list_probes` with no arguments. The result has `count` 3, three probes and an unreadable count of at least 1, but no `DEV_USB_COMM_ERR` text anywhere.
+
+## 2. board_state does not refuse a missing or directory `elf_path`
+
+- **Requirement:** T6: "Each of these is answered with a `failed` result that names the problem, and no programmer call is made: … an `elf_path` or `svd` file that does not exist, or that is a directory." Also ruling 12: "A missing or unreadable file, or a directory, is refused before any vendor tool is called."
+- **What is reported:** board_state lists the probes, connects and reads the core state, and then returns `verified` with sample places that have no function or line, or that carry an error. It never returns a `failed` refusal.
+- **How it would show from outside:** One probe is listed (for example `probe_list_windows_n657.txt`), the connect banner is `connect_v2_f407.txt`, and the core-state reads print `core_state_h7_running.txt`. Call `board_state(elf_path="/nonexistent/fw.elf")`, then call it again with `elf_path` set to an existing directory such as `/tmp`. The stand-in records a `-l` listing and connects (calls other than `-l`), and the result is `verified`, not `failed`.
+
+## 3. read_memory touches the probe before refusing a bad `svd`, and ignores it on reads by address
+
+- **Requirement:** T6: "an `elf_path` or `svd` file that does not exist, or that is a directory" must get `failed` with "no programmer call … made". Also P17: "either one that matches no file is refused before any vendor tool runs."
+- **What is reported:**
+  - With `register` and a missing or directory `svd`, read_memory connects to the probe first, and lists the probes first when no `probe_serial` is given. Only then does it return `failed`.
+  - With an `address` in the peripheral range and a bad `svd`, the read goes ahead and the result is `verified`, with only a note about the registers.
+  - For an address outside the peripheral range, `svd` is said to be ignored completely.
+- **How it would show from outside:** One probe is listed, with a good connect banner (for example `connect_v2_f407.txt`) and normal read output.
+  - Call `read_memory(register="RCC.CR", svd="/nonexistent/missing.svd")`, then with `svd="/tmp"`, each with and without `probe_serial`. The stand-in records a connect before the `failed` result comes back.
+  - Call `read_memory(address="0x40023800", length_bytes=4, svd="/nonexistent/missing.svd")`. The stand-in records a read of that address and the result is `verified`.
+
+## 4. `~` in `elf_path` and `svd` is not expanded
+
+- **Requirement:** Ruling 12: "absolute paths and `~` are accepted."
+- **What is reported:** An `elf_path` or `svd` that begins with `~` is used without expanding it to the home folder, so the file is not found.
+- **How it would show from outside:** Set `HOME` to the temporary home folder and place an ELF and an SVD file in it.
+  - Call `board_state(elf_path="~/fw.elf")`, where the ELF covers the sampled addresses as in T13. The samples carry no function or line.
+  - Call `read_memory(register=…, svd="~/x.svd")`. The result is a refusal saying the file was not found.
+
+## 5. An unknown argument name is silently ignored
+
+- **Requirement:** T6: "an unknown argument name, or a value of the wrong type" must get "a `failed` result that names the problem, and no programmer call is made". Also ruling 8: "a contract result, `failed`, naming the argument … with no vendor tool called."
+- **What is reported:** An extra or misspelt argument is dropped. The call goes ahead, reads the target and returns `verified`.
+- **How it would show from outside:** One probe is listed, with a good banner and normal read output. Call `read_memory` with `{"address": "0x20000000", "read_effect_ok": true}` (a misspelling of `read_effects_ok`). The stand-in records a read, and the result is `verified`, not a `failed` naming `read_effect_ok`.
+
+## 6. A value of the wrong type gets a reply outside the contract, with no trace line
+
+- **Requirement:**
+  - T6: "a value of the wrong type" must get a `failed` result.
+  - T1: "Every call to an in-scope tool returns `status` that is one of `verified`, `unverified` and `failed` …"
+  - P10: "A reply that carries no such object, or a protocol error, breaks T1."
+  - T3: "Each tool call adds exactly one line to the server's stderr."
+- **What is reported:** A value the server cannot take as the listed type (for example `length_bytes` of `"abc"`, or `interface` of `"usb"`) gets a tool error made of text alone. The reply has no `status`, `ok` or `error`, and no trace line is written for the call.
+- **How it would show from outside:** Call `read_memory` with `{"address": "0x20000000", "length_bytes": "abc"}`. The reply carries no result object with a `status`, and stderr gains no trace line naming `read_memory`.
+
+## 7. read_memory accepts text forms of `address` other than `0x` hex
+
+- **Requirement:** T6: "an address not 4-byte aligned, or one in an unaccepted text form" is refused before any programmer call. Also P4: "A text `address` must carry a `0x`/`0X` prefix; … any other text … is refused before the probe is touched." (Report-1 cites ruling 11, which P4 replaces in part. Both rulings refuse the forms reported.)
+- **What is reported:** Binary text (`"0b100000"`), octal text (`"0o100"`) and hex text with underscores (`"0x2000_0000"`) are accepted as addresses, and the tool lists, connects and reads.
+- **How it would show from outside:** One probe is listed, with a good banner. Call `read_memory(address="0o100")`. The stand-in records a read at 0x00000040, and the result is not a refusal.
+
+## 8. board_state breaks the contract when the connect step fails abnormally
+
+- **Requirement:** T1: "Every call to an in-scope tool returns `status` that is one of `verified`, `unverified` and `failed` … This holds … with a stand-in printing output the server does not recognise." Also P10 and ruling 18: "`failed`, with the tool's own output in `error`".
+- **What is reported:** When picking or connecting to the probe fails abnormally, board_state returns no contract result (no `status: "failed"`, `ok: false` or `error`). Two cases are given: the banner names a different serial from the one asked for, and the programmer never exits. read_memory and read_fault_status are said to handle the same cases.
+- **How it would show from outside:**
+  - Call `board_state(probe_serial="0034004F3335510735383531")` with a connect stand-in whose banner prints a different `ST-LINK SN`.
+  - Call it again with a connect stand-in that never exits.
+  - In both cases the reply carries no contract object.
+
+## 9. An unusable `STLINK_MCP_CLT_ROOT` does not stop start-up
+
+- **Requirement:** Ruling 15: "A root without `STM32CubeProgrammer/bin/STM32_Programmer_CLI` stops start-up with a one-line reason." Also T16: "the server exits without completing the MCP handshake and writes a one-line message to stderr."
+- **What is reported:** The server prints a line saying that vendor seeding was skipped because no install was found, then completes the handshake. Every tool then returns `failed`.
+- **How it would show from outside:** Start the server with `STLINK_MCP_CLT_ROOT` pointing at an empty directory, and again at a path that does not exist, each with and without `STLINK_MCP_NO_VENDOR_SEED`. `initialize` succeeds.
+
+## 10. A board file with `access_port` other than 0 or 1 is accepted
+
+- **Requirement:** Ruling 17: "an `access_port` that is not 0 or 1" is among the cases that "stop start-up with a one-line reason". Also T16.
+- **What is reported:** `access_port = 2`, or any value up to 255, loads, and the server starts. board_state for that device ID then reports access port 2 as `user-stated`.
+- **How it would show from outside:** Point `STLINK_MCP_BOARDS` at a file with a `["0x413"]` table and `access_port = 2`. Start the server: the handshake completes, and stderr says that one user-described board was loaded.
+
+## 11. Some board-file refusals take several lines
+
+- **Requirement:** T16: "the server exits without completing the MCP handshake and writes a one-line message to stderr."
+- **What is reported:** When a board-file value has the wrong type, or an entry is not consistent, the start-up message runs over several lines.
+- **How it would show from outside:** Point `STLINK_MCP_BOARDS` at a file with a `["0x413"]` table and `access_port = "0"`. The server exits with status 2, and stderr has a message of three lines.
+
+## 12. Valid `STLINK_MCP_GDB_PORT` values stop start-up
+
+- **Requirement:** P2: "`STLINK_MCP_GDB_PORT` stops start-up only when its value is not a whole number or lies outside 1 to 65535." Also T16: "With every setting unset or valid, it starts."
+- **What is reported:** The values 1000 and 65100 stop start-up with a message saying they are outside 1024 to 65000.
+- **How it would show from outside:** Start the server with `STLINK_MCP_GDB_PORT=1000`, and again with `=65100`. Each time it exits with status 2 and does not complete the handshake.

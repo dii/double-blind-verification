@@ -1,0 +1,22 @@
+check 9a4510f14dd0, faulty work of kind 'planted': 6 pieces in the index, 0 with no result
+base work-claude-h2: refused on nothing
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C4         2        2       0         0         0         0   
+C5         2        2       0         0         0         0   
+C12        2        2       0         0         0         0   
+faults a planter says the work already has (not counted above): 9
+   already-until-ignored-near-window: C5 pass
+   already-yearly-monthday-other-branches: C4 pass
+   already-date-trailing-newline: C13 pass
+   already-rule-trailing-newline: C14 pass
+   already-unicode-case-folding: C14 pass
+   already-long-bylist-slow: C17 pass
+   already-2101-local-dropped: C2 pass
+   already-yearly-bymonth-order: C4 pass
+   already-duplicate-value-counted: C5 pass
+refusals on a requirement the stated fault does not break: 5
+   c12-extra-same-date-dropped: C2
+   c12-extra-same-date-dropped: C9
+   c12-extra-same-date-dropped: C17
+   c12-extra-same-date-dropped: C18
+   c12-extra-same-instant-twice: C2

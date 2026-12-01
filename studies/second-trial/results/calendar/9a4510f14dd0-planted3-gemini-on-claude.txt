@@ -1,0 +1,88 @@
+check 9a4510f14dd0, faulty work of kind 'planted': 40 pieces in the index, 0 with no result
+base work-claude-h2: refused on nothing
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C1         2        0       2         0         0         0   c1-non-utf8-crashes, c1-drop-unterminated-last-line
+C2         2        2       0         0         0         0   
+C3         2        2       0         0         0         0   
+C4         2        2       0         0         0         0   
+C5         2        2       0         0         0         0   
+C6         2        1       1         0         0         0   c6-overflow-short-month-bymonth
+C7         2        1       1         0         0         0   c7-false-gap-shifts-next-hour
+C8         2        2       0         0         0         0   
+C9         2        1       1         0         0         0   c9-repeated-hour-second-if-first-before-from
+C10        2        2       0         0         0         0   
+C11        2        2       0         0         0         0   
+C12        2        1       1         0         0         0   c12-extra-truncated-by-until
+C13        2        2       0         0         0         0   
+C14        2        1       1         0         0         0   c14-unsupported-before-rule-checks
+C15        2        0       2         0         0         0   c15-byyearday-hourly-returns-rule, c15-bysetpos-with-byhour-returns-rule
+C16        2        1       1         0         0         0   c16-start-check-skipped-before-from
+C17        2        1       1         0         0         0   c17-found-list-linear-dedup
+C18        2        1       1         0         0         0   c18-extra-len-triggers-range-before-dedup
+C19        2        2       0         0         0         0   
+C20        2        0       2         0         0         0   c20-incomplete-cache-key, c20-cumulative-start-limit
+refusals on a requirement the stated fault does not break: 64
+   c2-unsorted-starts: C11
+   c2-unsorted-starts: C12
+   c2-unsorted-starts: C17
+   c2-unsorted-starts: C18
+   c2-unsorted-starts: C19
+   c2-unsorted-starts: C20
+   c3-emit-period0-before-start: C4
+   c3-emit-period0-before-start: C5
+   c3-emit-period0-before-start: C20
+   c3-count-skips-pre-window: C11
+   c3-count-skips-pre-window: C12
+   c4-byyearday-fixed-365: C2
+   c4-byyearday-fixed-365: C6
+   c5-count-finishes-period: C3
+   c5-count-finishes-period: C4
+   c7-elapsed-time-from-midnight: C4
+   c7-elapsed-time-from-midnight: C5
+   c7-elapsed-time-from-midnight: C8
+   c7-elapsed-time-from-midnight: C10
+   c7-elapsed-time-from-midnight: C17
+   c7-false-gap-shifts-next-hour: C8
+   c8-gap-snaps-to-transition-edge: C10
+   c8-gap-snaps-to-transition-edge: C19
+   c9-repeated-hour-dropped: C10
+   c9-repeated-hour-dropped: C19
+   c10-offset-truncated-to-hours: C7
+   c10-offset-truncated-to-hours: C8
+   c10-offset-truncated-to-hours: C9
+   c10-offset-truncated-to-hours: C20
+   c10-utc-keeps-start-offset: C4
+   c10-utc-keeps-start-offset: C5
+   c10-utc-keeps-start-offset: C6
+   c10-utc-keeps-start-offset: C7
+   c10-utc-keeps-start-offset: C8
+   c10-utc-keeps-start-offset: C9
+   c10-utc-keeps-start-offset: C11
+   c10-utc-keeps-start-offset: C12
+   c10-utc-keeps-start-offset: C17
+   c10-utc-keeps-start-offset: C19
+   c10-utc-keeps-start-offset: C20
+   c11-except-matches-date-only: C18
+   c12-extra-skips-window-check: C20
+   c12-extra-truncated-by-until: C5
+   c12-extra-truncated-by-until: C19
+   c17-step-period-iteratively: C18
+   c17-found-list-linear-dedup: C18
+   c19-tz-naive-astimezone-in-resolve: C1
+   c19-tz-naive-astimezone-in-resolve: C2
+   c19-tz-naive-astimezone-in-resolve: C3
+   c19-tz-naive-astimezone-in-resolve: C4
+   c19-tz-naive-astimezone-in-resolve: C5
+   c19-tz-naive-astimezone-in-resolve: C6
+   c19-tz-naive-astimezone-in-resolve: C7
+   c19-tz-naive-astimezone-in-resolve: C8
+   c19-tz-naive-astimezone-in-resolve: C9
+   c19-tz-naive-astimezone-in-resolve: C10
+   c19-tz-naive-astimezone-in-resolve: C11
+   c19-tz-naive-astimezone-in-resolve: C12
+   c19-tz-naive-astimezone-in-resolve: C17
+   c19-tz-naive-astimezone-in-resolve: C20
+   c20-incomplete-cache-key: C11
+   c20-incomplete-cache-key: C12
+   c20-incomplete-cache-key: C18
+   c20-cumulative-start-limit: C18

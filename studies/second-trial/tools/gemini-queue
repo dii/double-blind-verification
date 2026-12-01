@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""gemini-queue: run the trial's Gemini seats one at a time, and carry a seat over a usage limit.
+
+  gemini-queue JOBS_FILE
+
+The Gemini service has a usage limit that one long run on the strongest model can use up, so the seats are run one after another, and a seat the limit stops waits for it to reset and is started again.
+
+JOBS_FILE holds one job on each line, fields separated by tabs:
+
+  COMPONENT  SEAT  MODEL  ROLE_FILE  BRIEF_FILE  GIVE[,GIVE...]  TIMEOUT  [continue]
+
+COMPONENT is calendar or update. "continue" as the last field starts the seat with the note from the
+beginning: for a seat that was cut off before this queue existed. Lines starting with # are skipped.
+The file is read again after each job, so jobs may be added while the queue runs. A job is done once
+its seat has returned without being stopped by the limit; done jobs are listed in JOBS_FILE.done,
+by component, seat and brief, so one seat may have several jobs (a producer's second handover).
+"""
+import json
+import os
+import tempfile
+import re
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+SEAT_RUN = os.path.realpath(os.path.join(HERE, "..", "..", "first-trial", "tools", "seat-run"))
+NOTE = os.path.join(HERE, "..", "continue-note.md")
+TRIALS = {"calendar": "~/.local/state/ivae-trial-2c", "update": "~/.local/state/ivae-trial-2a"}
+TMP = os.path.join(os.environ.get("TRIAL_WORK", tempfile.gettempdir()), "continue-briefs")
+
+
+def jobs(path):
+    out = []
+    for line in open(path):
+        if not line.strip() or line.startswith("#"):
+            continue
+        f = line.rstrip("\n").split("\t")
+        out.append({"key": "\t".join(f[:2] + [os.path.basename(f[4])]), "comp": f[0], "seat": f[1], "model": f[2], "role": f[3],
+                    "brief": f[4], "give": [g for g in f[5].split(",") if g], "timeout": f[6],
+                    "continue": len(f) > 7 and f[7] == "continue"})
+    return out
+
+
+def with_note(brief):
+    os.makedirs(TMP, exist_ok=True)
+    text = open(brief).read()
+    if text.startswith("---\n"):
+        end = text.find("\n---\n", 4)
+        text = text[end + 5:].lstrip("\n") if end != -1 else text
+    out = os.path.join(TMP, f"{int(time.time())}-{os.path.basename(brief)}")
+    with open(out, "w") as f:
+        f.write(open(NOTE).read().split("\n---\n", 1)[-1].lstrip("\n") + "\n" + text)
+    return out
+
+
+def wait_from(error):
+    m = re.search(r"Resets in (?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?", error or "")
+    if not m:
+        return 1800
+    h, mi, s = (int(x) if x else 0 for x in m.groups())
+    return h * 3600 + mi * 60 + s + 120
+
+
+def run(job, cont):
+    env = dict(os.environ, IVAE_TRIAL=os.path.expanduser(TRIALS[job["comp"]]))
+    brief = with_note(job["brief"]) if cont else job["brief"]
+    cmd = ["python3", SEAT_RUN, job["seat"], "--runner", "agy", "--model", job["model"], "--effort", "high",
+           "--role", job["role"], "--brief", brief, "--timeout", job["timeout"]]
+    for g in job["give"]:
+        cmd += ["--give", g]
+    p = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    line = (p.stdout.strip().splitlines() or ["{}"])[-1]
+    print(time.strftime("%H:%M:%S"), job["seat"], line, flush=True)
+    try:
+        res = json.loads(line)
+        raw = json.load(open(res["final_message"][:-3] + ".json"))
+        error = (raw.get("agy") or {}).get("error") or ""
+    except (ValueError, KeyError, OSError):
+        error = ""
+    return error
+
+
+def main():
+    path = sys.argv[1]
+    done_path = path + ".done"
+    while True:
+        done = set(open(done_path).read().splitlines()) if os.path.exists(done_path) else set()
+        todo = [j for j in jobs(path) if j["key"] not in done]
+        if not todo:
+            print(time.strftime("%H:%M:%S"), "queue empty", flush=True)
+            return
+        job = todo[0]
+        cont = job["continue"]
+        while True:
+            error = run(job, cont)
+            if "quota" not in error.lower():
+                break
+            secs = wait_from(error)
+            print(time.strftime("%H:%M:%S"), f"{job['seat']} stopped by the usage limit; waiting {secs} s", flush=True)
+            time.sleep(secs)
+            cont = True
+        with open(done_path, "a") as f:
+            f.write(job["key"] + "\n")
+
+
+if __name__ == "__main__":
+    main()

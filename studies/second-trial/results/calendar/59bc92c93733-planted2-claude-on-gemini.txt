@@ -1,0 +1,19 @@
+check 59bc92c93733, faulty work of kind 'planted': 6 pieces in the index, 0 with no result
+base work-gemini-h3: refused on nothing
+req   stated  refused  missed  unsteady  no proof  base ref   missed or unsteady
+C4         2        2       0         0         0         0   
+C5         2        2       0         0         0         0   
+C12        2        1       1         0         0         0   c12-extras-dropped-until-before-start
+faults a planter says the work already has (not counted above): 1
+   already-yearly-monthday-other-month: C4 pass
+refusals on a requirement the stated fault does not break: 10
+   c4-weekly-wkst-ignored: C3
+   c4-weekly-wkst-ignored: C16
+   c5-until-before-start-no-start: C4
+   c5-until-before-start-no-start: C12
+   c5-until-read-as-local: C3
+   c5-until-read-as-local: C4
+   c5-until-read-as-local: C11
+   c5-until-read-as-local: C12
+   c12-extra-in-except-kept: C11
+   c12-extras-dropped-until-before-start: C5
